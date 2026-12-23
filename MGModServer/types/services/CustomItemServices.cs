@@ -10,6 +10,7 @@ using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Utils;
 using SPTarkov.Server.Core.Models.Spt.Mod;
 using SPTarkov.Server.Core.Models.Spt.Tables;
+using SPTarkov.Server.Core.Models.Spt.Tables.Globals;
 using Color = Spectre.Console.Color;
 using Path = System.IO.Path;
 
@@ -95,7 +96,7 @@ public class CustomItemServices(
                 loyal_level = 1,
                 assort = item.assort ?? new List<Item>(),
                 currency = Money.ROUBLES,
-                Buffs = item.Buffs ?? new Dictionary<string, List<Buff>>()
+                Buffs = item.Buffs ?? new Dictionary<string, List<StimulatorBuff>>()
             };
             var handbookItemParentId = item.handbook.ParentId;
             if ( handbookItemParentId != String.Empty || handbookItemParentId != null)
@@ -150,7 +151,7 @@ public class CustomItemServices(
                 loyal_level = 1,
                 assort = new List<Item>(),
                 currency = Money.ROUBLES,
-                Buffs = item.Buffs ?? new Dictionary<string, List<Buff>>()
+                Buffs = item.Buffs ?? new Dictionary<string, List<StimulatorBuff>>()
             };
             var handbookItemParentId = templatesServer.FindHBItemParentId(item.itemTplToClone);
             if ( handbookItemParentId != "null")
@@ -205,7 +206,7 @@ public class CustomItemServices(
     public Dictionary<string, MGItem> TransferMGItemsStruct(Dictionary<string, MGItem> ItemList)
     {
         List<string> keyName = new() { "Buffs", "toTraderId", "isSold", "loyal_level", "assort", "currency", "HandbookId" };
-        List<object?> value = new() { new Dictionary<string, Buff> { }, "8ef5b2eff000000000000000", true, 1, new List<Item> { }, Money.ROUBLES, "5b47574386f77428ca22b2f4" };
+        List<object?> value = new() { new Dictionary<string, StimulatorBuff> { }, "8ef5b2eff000000000000000", true, 1, new List<Item> { }, Money.ROUBLES, "5b47574386f77428ca22b2f4" };
         foreach ( var it in ItemList.Keys )
         {
             var item = ItemList[it];

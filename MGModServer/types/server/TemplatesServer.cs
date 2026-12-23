@@ -408,7 +408,7 @@ public class TemplatesServer(
                     // 功能：子弹堆叠 AmmoStack
                     ItemProps.StackMaxSize *= TemplatesSetting.AmmoStack;
                     ItemProps.Weight = 0;
-                    int StackMaxRandom = ItemProps.StackMaxSize ?? 60;
+                    int StackMaxRandom = ItemProps.StackMaxSize;
                     if (TemplatesSetting.AmmoStack > 5)
                     {
                         StackMaxRandom = 300;

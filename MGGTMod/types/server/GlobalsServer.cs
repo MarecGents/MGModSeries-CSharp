@@ -5,6 +5,7 @@ using SPTarkov.Common.Logger;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Models.Spt.Tables;
+using SPTarkov.Server.Core.Models.Spt.Tables.Globals;
 
 namespace _MGGTmod.types.server;
 
@@ -18,7 +19,7 @@ public class GlobalsServer(
     {
         return databaseServices.GetGlobals();
     }
-    public void AddBuff(string buffName, List<Buff> buff)
+    public void AddBuff(string buffName, List<StimulatorBuff> buff)
     {
         var Buffs = GetGlobals().Configuration.Health.Effects.Stimulator.Buffs;
         if (!Buffs.ContainsKey(buffName))
@@ -30,7 +31,7 @@ public class GlobalsServer(
         return;
 
     }
-    public void AddBuffs(Dictionary<string,List<Buff>> Buffs)
+    public void AddBuffs(Dictionary<string,List<StimulatorBuff>> Buffs)
     {
         foreach( var buff in Buffs)
         {

@@ -2,6 +2,7 @@
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Spt.Mod;
 using SPTarkov.Server.Core.Models.Spt.Tables;
+using SPTarkov.Server.Core.Models.Spt.Tables.Globals;
 
 namespace _MGGTmod.types.models.EFT.templetes;
 
@@ -12,7 +13,7 @@ public class BrothersItem : ICustomItemBuffs
     public TemplateItemProperties overrideProperties { get; set; }
     public double? fleaPriceRoubles { get; set; }
     public BroLocal locales { get; set; }
-    public Dictionary<string, List<Buff>>? Buffs { get; set; }
+    public Dictionary<string, List<StimulatorBuff>>? Buffs { get; set; }
 }
 public class BroLocal
 {
@@ -24,7 +25,7 @@ public class SuperItem : ICustomItemBuffs
     public SuperItems items { get; set; }
     public HandbookItem handbook { get; set; }
     public List<Item>? assort {  get; set; }
-    public Dictionary<string, List<Buff>>? Buffs { get; set ; }
+    public Dictionary<string, List<StimulatorBuff>>? Buffs { get; set ; }
 }
 public class SuperItems
 {
@@ -45,7 +46,7 @@ public class MGItem : ICustomItemBuffs
     public int? loyal_level { get; set; }
     public List<Item>? assort { get; set; }
     public MongoId? currency { get; set; }
-    public Dictionary<string, List<Buff>>? Buffs { get; set; }
+    public Dictionary<string, List<StimulatorBuff>>? Buffs { get; set; }
     public MongoId? HandbookId { get; set; }
 }
 public class MGItems
