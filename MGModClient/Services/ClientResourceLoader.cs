@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using BepInEx.Logging;
 using MGModClient.Framework;
+using SPTushonka.Reflection.Il2Cpp;
 using UnityEngine;
 
 namespace MGModClient.Services;
@@ -92,13 +93,17 @@ public static class ClientResourceLoader
 
         bool any = false;
         // ① 布局预制体（ContainedGridsView → UI/Rig Layouts/）——弹挂/背包自定义布局
-        foreach (var prefab in bundle.LoadAllAssets<GameObject>())
+        // 5.0 interop 没有 AssetBundle.LoadAllAssets<T>()；按 asset name 逐个加载并 Cast。
+        var assetNames = bundle.GetAllAssetNames();
+        for (int i = 0; i < assetNames.Length; i++)
         {
+            var prefab = bundle.LoadAsset<GameObject>(assetNames[i]);
+            if (prefab == null) continue;
+            prefab.KeepLoaded();
             if (RigLayoutInjector.TryInjectPrefab(prefab, logger)) any = true;
         }
-        // ② 预留：槽位图标（Sprite → Slots/）、语音（AudioClip → Voices/）等
-        //    var sprites = bundle.LoadAllAssets<Sprite>();   → SlotIconInjector.Inject(sprites, logger)
-        //    var clips   = bundle.LoadAllAssets<AudioClip>(); → VoiceInjector.Inject(clips, logger)
+        // ② 预留：槽位图标（Sprite → Slots/）、语音（AudioClip → Voices/）等；
+        //    后续同样按 asset name 逐个加载（bundle.LoadAsset<T>(assetName)），不要使用 5.0 不存在的 LoadAllAssets<T>()。
 
         bundle.Unload(false); // 资源已注入 ResourcesCache，卸载 bundle 本体保留资源
         return any;

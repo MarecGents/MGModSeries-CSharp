@@ -1,64 +1,24 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>netstandard2.1</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
     <LangVersion>latest</LangVersion>
     <AssemblyName>MGModClient</AssemblyName>
     <RootNamespace>MGModClient</RootNamespace>
-    <Version>0.2.3.040106</Version>
+    <Version>0.3.0.050000</Version>
     <PluginGuid>com.mgmod.client</PluginGuid>
     <PluginName>MGModClient</PluginName>
     <ReleaseOutputDir>$(MGModPluginsOutputDir)MGModClient\</ReleaseOutputDir>
+    <!-- 即使从仓库根目录还原整个解决方案，也强制本工程使用项目内的 NuGet 源映射。 -->
+    <RestoreConfigFile>$(MSBuildThisFileDirectory)NuGet.config</RestoreConfigFile>
   </PropertyGroup>
 
-  <!-- 客户端版 MGModEditor：只做配置镜像编辑 + 文件写回，不打游戏逻辑补丁。
-       因此仅依赖 BepInEx + 0Harmony（ConfigurationManager 走反射调用），
-       不引用 Assembly-CSharp / hollowed / spt-* —— 版本脆弱性最低（落地方案报告 §一）。 -->
+  <!-- SPT 5.0 / Unity 6 / IL2CPP：客户端包只用于编译，不随 mod 发布。 -->
   <ItemGroup>
-    <Reference Include="BepInEx">
-      <HintPath>..\Reference\BepInEx\core\BepInEx.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="0Harmony">
-      <HintPath>..\Reference\BepInEx\core\0Harmony.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="UnityEngine">
-      <HintPath>..\Reference\Managed\UnityEngine.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="UnityEngine.CoreModule">
-      <HintPath>..\Reference\Managed\UnityEngine.CoreModule.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Newtonsoft.Json">
-      <HintPath>..\Reference\Managed\Newtonsoft.Json.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <!-- Rig Layouts 注入用：AssetBundle API + ContainedGridsView/ResourcesCache（Assembly-CSharp） -->
-    <Reference Include="UnityEngine.AssetBundleModule">
-      <HintPath>..\Reference\Managed\UnityEngine.AssetBundleModule.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Assembly-CSharp">
-      <HintPath>..\Reference\Managed\Assembly-CSharp.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <!-- ContainedGridsView 基类链依赖 Odin 序列化 -->
-    <Reference Include="Sirenix.Serialization">
-      <HintPath>..\Reference\Managed\Sirenix.Serialization.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Sirenix.Serialization.Config">
-      <HintPath>..\Reference\Managed\Sirenix.Serialization.Config.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <!-- 中文名称支持：ValidationInputField 基类 TMP_InputField + LocalizationManager 的字体 Fallback -->
-    <Reference Include="Unity.TextMeshPro">
-      <HintPath>..\Reference\Managed\Unity.TextMeshPro.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.94" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="EscapeFromTushonka.GameLibs" Version="1.3.5.1-48982.8" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="SPTushonka.Modules" Version="5.0.0" IncludeAssets="compile" PrivateAssets="all" />
   </ItemGroup>
 
   <!-- Generate constants from MSBuild properties so [BepInPlugin] stays in sync -->

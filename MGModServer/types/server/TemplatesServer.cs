@@ -736,15 +736,46 @@ public class TemplatesServer(
             if (ItemParent == "5a2c3a9486f774688b05e574"
                 && TemplatesSetting.T7ThermalImaging)
             {
-                var T7Json = mGUtils.GetJsonDataFromFile<TemplateItem>(Paths.T7Json);
-                ItemProps = mGUtils.AssignNonNullProps(T7Json.Properties, ItemProps);
+                // var GPNVGJson = mGUtils.GetJsonDataFromFile<TemplateItem>(Paths.GPNVGJson);
+                // ItemProps = mGUtils.AssignNonNullProps(GPNVGJson.Properties, ItemProps);
+                ItemProps.Intensity = 2.0;
+                ItemProps.Mask = "Anvis";
+                ItemProps.MaskSize = 3;
+                ItemProps.NoiseIntensity = 0;
+                ItemProps.NoiseScale = 0;
+                ItemProps.Color = new SPTarkov.Server.Core.Models.Eft.Common.Tables.Color()
+                {
+                    R = 0,
+                    G = 200,
+                    B = 200,
+                    A = 255,
+                };
+                ItemProps.DiffuseIntensity = 0.1;
+                ItemProps.HasHinge = true;
             }
 
             if (ItemParent == "5d21f59b6dbe99052b54ef83"
                 && TemplatesSetting.T7ThermalImaging)
             {
-                var GPNVGJson = mGUtils.GetJsonDataFromFile<TemplateItem>(Paths.GPNVGJson);
-                ItemProps = mGUtils.AssignNonNullProps(GPNVGJson.Properties, ItemProps);
+                // var T7Json = mGUtils.GetJsonDataFromFile<TemplateItem>(Paths.T7Json);
+                // ItemProps = mGUtils.AssignNonNullProps(T7Json.Properties, ItemProps);
+                ItemProps.DepthFade = 0;
+                ItemProps.RoughnessCoef = 0;
+                ItemProps.SpecularCoef = 1.1;
+                ItemProps.MainTexColorCoef = 0.25;
+                ItemProps.MinimumTemperatureValue = 0.35;
+                ItemProps.RampShift = 0;
+                ItemProps.HeatMin = 0.55;
+                ItemProps.ColdMax = 0.462;
+                ItemProps.IsNoisy = false;
+                ItemProps.NoiseIntensity = 0;
+                ItemProps.IsFpsStuck = false;
+                ItemProps.IsGlitch = false;
+                ItemProps.IsMotionBlurred = false;
+                ItemProps.Mask = "Thermal";
+                ItemProps.MaskSize = 3;
+                ItemProps.IsPixelated = false;
+                ItemProps.PixelationBlockCount = 256;
             }
         }
     }
@@ -870,19 +901,18 @@ public class TemplatesServer(
         List<string> pmcroarFiles = mGUtils.GetFiles(BotSystemPathsType.PmcRoarPath);
         foreach (var pmcroarFile in pmcroarFiles)
         {
-            string fileName = $"{mGUtils.StripExtension(pmcroarFile)}.json";
-            string serverFile = Path.Combine(Paths.SPTServerLocalsPath, fileName);
-            if (!mGUtils.FileExists(serverFile)) continue;
-            PMCRoarMessageType pmcroar = mGUtils.GetJsonDataFromFile<PMCRoarMessageType>(new PathType
+            string lang = mGUtils.StripExtension(pmcroarFile);
+            string fileName = $"{lang}.json";
+
+            Dictionary<string, string>? server = localesServer.GetLocaleDictionary(lang);
+            if (server == null) continue;
+            
+            PMCRoarMessageType? pmcroar = mGUtils.GetJsonDataFromFile<PMCRoarMessageType>(new PathType
             {
                 FileName = fileName,
                 Path = BotSystemPathsType.PmcRoarPath
             });
-            Dictionary<string, string> server = mGUtils.GetJsonDataFromFile<Dictionary<string, string>>(new PathType
-            {
-                FileName = fileName,
-                Path = Paths.SPTServerLocalsPath
-            });
+            
             int ModKeyStart = 100000;
             if (pmcroar?.killer != null)
             {
@@ -937,9 +967,7 @@ public class TemplatesServer(
                     server.TryAdd(response_suffix_Key + (it + ModKeyStart), responses_suffix[it]);
                 }
             }
-
-            mGUtils.DeleteFile(serverFile);
-            mGUtils.WriteFile(serverFile, mGUtils.Serialize(server));
+            
         }
     }
 }

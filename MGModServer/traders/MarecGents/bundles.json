@@ -4,7 +4,6 @@
 			"key": "assets/content/mg/items/mods/scopes/scope_30mm_eotech_vudu_1_6x24_002.bundle",
 			"dependencyKeys": [
 				"assets/commonassets/physics/physicsmaterials.bundle",
-				"assets/content/textures/holemanager/round_spec_mask.bundle",
 				"assets/systems/effects/opticsight/opticsightsmasks.bundle",
 				"cubemaps",
 				"shaders"

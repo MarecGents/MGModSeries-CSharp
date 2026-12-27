@@ -1,6 +1,6 @@
 using System;
-using BepInEx;
-using BepInEx.Bootstrap;
+using System.Reflection;
+using BepInEx.Unity.IL2CPP;
 
 namespace MGModClient.Services;
 
@@ -12,12 +12,37 @@ public static class ConfigurationManagerBridge
 {
     public static void BuildSettingList()
     {
-        object cm = null;
-        if (Chainloader.PluginInfos.TryGetValue("BepInEx.cfg", out var info))
-            cm = info.Instance;
-        if (cm == null)
-            cm = UnityEngine.Object.FindObjectOfType(
-                Type.GetType("ConfigurationManager.ConfigurationManager, ConfigurationManager"));
-        cm?.GetType().GetMethod("BuildSettingList")?.Invoke(cm, null);
+        try
+        {
+            var chainloader = IL2CPPChainloader.Instance;
+            if (chainloader == null) return;
+
+            object cm = null;
+            if (chainloader.Plugins.TryGetValue("BepInEx.cfg", out var info))
+                cm = info.Instance;
+
+            if (cm == null)
+            {
+                foreach (var plugin in chainloader.Plugins.Values)
+                {
+                    var instance = plugin?.Instance;
+                    if (instance != null &&
+                        instance.GetType().FullName == "ConfigurationManager.ConfigurationManager")
+                    {
+                        cm = instance;
+                        break;
+                    }
+                }
+            }
+
+            cm?.GetType()
+                .GetMethod("BuildSettingList", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance,
+                    null, Type.EmptyTypes, null)
+                ?.Invoke(cm, null);
+        }
+        catch (Exception)
+        {
+            // ConfigurationManager 是可选插件；桥接失败不应影响游戏主流程。
+        }
     }
 }

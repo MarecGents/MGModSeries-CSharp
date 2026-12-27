@@ -1,23 +1,31 @@
 using System;
 using System.IO;
-using Newtonsoft.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 
 namespace MGModClient.Services;
 
 /// <summary>
-/// JSON 读写封装（Newtonsoft.Json，与游戏/桌面版生态一致）。
+/// JSON 读写封装（.NET 10 System.Text.Json；不引用游戏自带 Newtonsoft）。
 /// 原子写：写 .tmp 后 File.Replace，避免半写文件被服务端读到（落地方案 §3.3）。
 /// </summary>
 public static class JsonUtils
 {
-    private static readonly JsonSerializerSettings Settings = new() { Formatting = Formatting.Indented };
+    private static readonly JsonSerializerOptions Settings = new()
+    {
+        WriteIndented = true,
+        PropertyNameCaseInsensitive = true,
+        ReadCommentHandling = JsonCommentHandling.Skip,
+        AllowTrailingCommas = true,
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+    };
 
     public static T Read<T>(string path) where T : class, new()
     {
         try
         {
             if (!File.Exists(path)) return null;
-            return JsonConvert.DeserializeObject<T>(File.ReadAllText(path), Settings);
+            return JsonSerializer.Deserialize<T>(File.ReadAllText(path), Settings);
         }
         catch (Exception)
         {
@@ -28,7 +36,7 @@ public static class JsonUtils
     public static void WriteAtomic<T>(string path, T value)
     {
         var tmp = path + ".tmp";
-        File.WriteAllText(tmp, JsonConvert.SerializeObject(value, Settings));
+        File.WriteAllText(tmp, JsonSerializer.Serialize(value, Settings));
         if (File.Exists(path))
             File.Replace(tmp, path, null);
         else

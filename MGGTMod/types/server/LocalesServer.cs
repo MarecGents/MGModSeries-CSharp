@@ -1,16 +1,21 @@
-﻿using _MGGTmod.types.models.EFT.locales;
+﻿using System.Reflection;
+using _MGGTmod.types.models.EFT.locales;
 using _MGGTmod.types.services;
+using _MGGTmod.types.utils;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Services;
 using SPTarkov.Server.Core.Models.Spt.Tables;
+using SPTarkov.Server.Core.Services.Locales;
 using SPTarkov.Server.Core.Utils.Json;
 
 namespace _MGGTmod.types.server;
 
 [Injectable(TypePriority = OnLoadOrder.Preload + 1)]
 public class LocalesServer(
-    DatabaseServices databaseServices
+    DatabaseServices databaseServices,
+    ServerLocalisationService serverLocalisationService,
+    MGUtils  mgUtils
     )
 {
     
@@ -43,6 +48,33 @@ public class LocalesServer(
     {
         return GetLocales().Global;
     }
+    
+    public Dictionary<string, LazyLoad<Dictionary<string, string>>> GetLoadedLocales()
+    {
+        // 触发 EnsureLocalesLoaded()：只读加载 SPT_Data/database/locales/server/*.json
+        serverLocalisationService.GetLocaleKeys();
+
+        // LoadedLocales 定义在 AbstractLocalisationService<T> 中是 protected 属性
+        var property = typeof(AbstractLocalisationService<ServerLocalisationService>)
+                           .GetProperty("LoadedLocales", BindingFlags.Instance | BindingFlags.NonPublic)
+                       ?? throw new InvalidOperationException(
+                           "SPT 5.0 ServerLocalisationService.LoadedLocales not found");
+
+        return (Dictionary<string, LazyLoad<Dictionary<string, string>>>?)property.GetValue(serverLocalisationService)
+               ?? throw new InvalidOperationException(
+                   "ServerLocalisationService.LoadedLocales is null");
+    }
+
+    /// <summary>
+    /// 取指定语言的服务器端内存词典；该语言没有 server locale 时返回 null。
+    /// 返回的 Dictionary 被修改后，ServerLocalisationService 后续读取会直接使用内存值。
+    /// </summary>
+    public Dictionary<string, string>? GetLocaleDictionary(string language)
+    {
+        var locales = GetLoadedLocales();
+        if (!locales.TryGetValue(language, out var lazyLoad)) return null;
+        return lazyLoad.Value;
+    }
 
     public string GetLocale(string lang)
     {
@@ -51,6 +83,24 @@ public class LocalesServer(
         if (global != null) return global[lang];
         
         return "null";
+    }
+    
+    /// <summary>
+    /// 给所有已加载语言的服务器端 locale 写入同一个 key。
+    /// 用于独立存档描述，等价于原来往 30 个 server locale 文件里 TryAdd。
+    /// </summary>
+    public void SetAllLanguages(string key, string value)
+    {
+        var locales = GetLoadedLocales();
+        foreach (var lazyLoad in locales.Values)
+        {
+            var localeData = lazyLoad.Value;
+            if (localeData != null)
+            {
+                localeData[key] = value;
+            }
+            
+        }
     }
     
     public string GetInfoByKey(string key, string lang = "ch")

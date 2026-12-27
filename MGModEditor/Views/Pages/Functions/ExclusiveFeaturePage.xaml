@@ -52,10 +52,10 @@
                     ButtonContent="{DynamicResource Feature.Button.BulletData}"
                     Description="{DynamicResource Feature.Desc.BulletData}"
                     IsChecked="{Binding ViewModel.ConfigJson.Templates.AmmoInfo}"/>
-                <controls:CheckButtonFrame
-                    ButtonContent="{DynamicResource Feature.Button.KeyCategory}"
-                    Description="{DynamicResource Feature.Desc.KeyCategory}"
-                    IsChecked="{Binding ViewModel.ConfigJson.MGCustom.KeyClassfy}"/>
+                <!-- <controls:CheckButtonFrame -->
+                <!--     ButtonContent="{DynamicResource Feature.Button.KeyCategory}" -->
+                <!--     Description="{DynamicResource Feature.Desc.KeyCategory}" -->
+                <!--     IsChecked="{Binding ViewModel.ConfigJson.MGCustom.KeyClassfy}"/> -->
                 <controls:CheckButtonFrame
                     ButtonContent="{DynamicResource Feature.Button.RealTimeFlea}"
                     Description="{DynamicResource Feature.Desc.RealTimeFlea}"

@@ -2,15 +2,17 @@ using System;
 using System.Collections.Generic;
 using BepInEx;
 using BepInEx.Configuration;
+using BepInEx.Unity.IL2CPP;
 using MGModClient.Framework;
 using MGModClient.Models;
 using MGModClient.Resources;
 using MGModClient.Services;
+using SPTushonka.Reflection.Il2Cpp;
 
 namespace MGModClient;
 
 /// <summary>
-/// 客户端基础库（BepInEx 5 插件）。作为可复用的 base library 设计：
+/// 客户端基础库（SPT 5.0 / BepInEx 6 IL2CPP 插件）。作为可复用的 base library 设计：
 /// 其它商人作者可直接 clone 仓库，改 <c>MGModClient/Framework/ModRegistry.cs</c> 的 <c>Known</c> 数组
 /// （以及 csproj 的 PluginGuid/PluginName）即可完成改名，业务代码无需改动。
 ///
@@ -22,12 +24,16 @@ namespace MGModClient;
 ///
 /// 设计约束：
 ///  - 核心功能（配置编辑）不打游戏逻辑补丁 → 只做文件编辑 + Config 镜像；
-///  - 【例外】ThermalScopePatch 为「热成像下瞄具可用」引入 Harmony 补丁；
-///  - 唯一运行时依赖 BepInEx + 0Harmony；ConfigurationManager 通过反射调用。
+///  - 【例外】ThermalScopePatch / ChineseNameSupport 通过 SPTushonka 的 ModulePatch 打补丁；
+///  - 编译依赖 BepInEx.Unity.IL2CPP、EscapeFromTushonka.GameLibs、SPTushonka.Modules；
+///    ConfigurationManager 是可选的运行时插件，通过反射调用。
 /// </summary>
 [BepInPlugin(PluginInfo.GUID, PluginInfo.NAME, PluginInfo.VERSION)]
-public class MGModClientPlugin : BaseUnityPlugin
+[BepInDependency("com.sptushonka.core")]
+public sealed class MGModClientPlugin : BasePlugin
 {
+    public static MGModClientPlugin Instance { get; private set; }
+
     /// <summary>BepInEx 配置分区名（= 插件名，改名时随 csproj 的 PluginName 一起变）。</summary>
     private const string Section = PluginInfo.NAME;
 
@@ -66,8 +72,13 @@ public class MGModClientPlugin : BaseUnityPlugin
     private ConfigMirror _mirror;
     private SyncService _syncService;
 
-    private void Awake()
+    public override void Load()
     {
+        Instance = this;
+
+        // 0) 先注册程序集内的 IL2CPP 派生类，再接触游戏类型/资源。
+        Il2CppInjection.RegisterAll(typeof(MGModClientPlugin).Assembly, Log);
+
         // ① 最先绑定 Language（Locales.Get 依赖它；RadarConfig.cs:66-69 同款约束）
         Language = Config.Bind(Section, "Language", "EN",
             new ConfigDescription("Menu language",
@@ -80,11 +91,11 @@ public class MGModClientPlugin : BaseUnityPlugin
             modsRootOverride: _modsRootOverride.Value,
             extraDirNames: _extraModDirectories.Value,
             autoDiscover: _autoDiscoverMods.Value,
-            log: Logger.LogInfo,
-            warn: Logger.LogWarning);
+            log: Log.LogInfo,
+            warn: Log.LogWarning);
 
-        Logger.LogInfo($"{LogPrefix} mods 根: {ModRegistry.ModsRoot}（layout={ModRegistry.LayoutId}）");
-        Logger.LogInfo($"{LogPrefix} 已识别: {ModRegistry.Describe()}");
+        Log.LogInfo($"{LogPrefix} mods 根: {ModRegistry.ModsRoot}（layout={ModRegistry.LayoutId}）");
+        Log.LogInfo($"{LogPrefix} 已识别: {ModRegistry.Describe()}");
 
         // ③ 配置编辑主链路：自动挑选「提供 config.json 的 mod」
         _configLocator = new ServerConfigLocator();
@@ -95,35 +106,35 @@ public class MGModClientPlugin : BaseUnityPlugin
             _mirror.BindAll(Config, LoadModelFromDisk());
             _syncService = new SyncService(_mirror, _configLocator);
             Config.SettingChanged += _syncService.OnEntryChanged;
-            Logger.LogInfo($"{LogPrefix} 配置编辑已启用: {_configLocator.ConfigPath}" +
+            Log.LogInfo($"{LogPrefix} 配置编辑已启用: {_configLocator.ConfigPath}" +
                            $"（来源={_configLocator.LastReason}, mod={_configLocator.ModId ?? "手动路径"}）");
         }
         else
         {
-            Logger.LogWarning($"{LogPrefix} 未找到服务端 config.json，配置编辑跳过：{_configLocator.LastReason}");
+            Log.LogWarning($"{LogPrefix} 未找到服务端 config.json，配置编辑跳过：{_configLocator.LastReason}");
         }
 
         // ④ 客户端资源加载：遍历所有提供 bundles/resources/ 的 mod
-        ClientResourceLoader.LoadAll(Logger);
+        ClientResourceLoader.LoadAll(Log);
 
         // ⑤ 热成像 × 瞄具：白名单 = 服务端插件产物 ∪ 手动追加
         BindThermalScopeConfigs();
-        ThermalScopeProbeService.Logger = Logger;
+        ThermalScopeProbeService.Logger = Log;
         ThermalScopeProbeService.Mode = ThermalScope.Value;
 
-        ThermalScopeAllowListProvider.Init(Logger);
+        ThermalScopeAllowListProvider.Init(Log);
         ThermalScopeAllowListProvider.Changed += OnEffectiveAllowListChanged;
         ThermalScopeAllowListProvider.SetManual(ThermalScopeAllowList.Value);
         ThermalScopeAllowListProvider.SetUseServerPlugins(ThermalScopeUseServerPlugins.Value);
         ThermalScopeAllowListProvider.ReloadServerPlugins(force: true);
 
-        ThermalScopePatch.Install(Logger);
+        ThermalScopePatch.Install(Log);
 
         // ⑥ 中文名称支持：枪械/装备/弹匣预设名 + 玩家昵称
         BindChineseNameConfigs();
-        ChineseNameSupport.Install(Logger);
+        ChineseNameSupport.Install(Log);
 
-        Logger.LogInfo($"{LogPrefix} v{PluginInfo.VERSION} 初始化完成");
+        Log.LogInfo($"{LogPrefix} v{PluginInfo.VERSION} 初始化完成");
     }
 
     // ==================== 配置绑定 ====================
@@ -170,7 +181,7 @@ public class MGModClientPlugin : BaseUnityPlugin
     {
         ChineseNameSupport.RegexEnabled = ChineseNamesEnable.Value;
         ChineseNameSupport.FontFallbackEnabled = ChineseNamesForceFontFallback.Value;
-        Logger.LogInfo($"{LogPrefix} ChineseNames: 字符校验={(ChineseNamesEnable.Value ? "放开" : "原版")}, " +
+        Log.LogInfo($"{LogPrefix} ChineseNames: 字符校验={(ChineseNamesEnable.Value ? "放开" : "原版")}, " +
                        $"字体fallback={(ChineseNamesForceFontFallback.Value ? "开" : "关")}");
     }
 
@@ -210,7 +221,7 @@ public class MGModClientPlugin : BaseUnityPlugin
         else
         {
             // 文件存在但解析失败 → 损坏；打日志警告，而非静默回退默认
-            Logger.LogWarning($"{LogPrefix} config.json 读取失败或损坏，已使用默认配置：{_configLocator.ConfigPath}");
+            Log.LogWarning($"{LogPrefix} config.json 读取失败或损坏，已使用默认配置：{_configLocator.ConfigPath}");
         }
         return cfg;
     }
@@ -228,7 +239,7 @@ public class MGModClientPlugin : BaseUnityPlugin
     {
         ThermalScopeProbeService.Mode = ThermalScope.Value;
         ThermalScopeProbeService.ResetState();
-        Logger.LogInfo($"[ThermalScope] 模式切换为 {ThermalScope.Value}");
+        Log.LogInfo($"[ThermalScope] 模式切换为 {ThermalScope.Value}");
     }
 
     private void OnThermalScopeAllowListChanged(object sender, EventArgs e)
@@ -244,12 +255,8 @@ public class MGModClientPlugin : BaseUnityPlugin
     private void OnLanguageChanged(object sender, EventArgs e)
     {
         // 值保真收集 → 移除重建 → Save → CM.BuildSettingList() 刷新（见落地方案 §5.3）
-        Logger.LogInfo($"语言切换为 {Language.Value}（重建 ConfigEntry + 刷新菜单，待实现）");
+        Log.LogInfo($"语言切换为 {Language.Value}（重建 ConfigEntry + 刷新菜单，待实现）");
         // TODO(M1): ConfigEntryRegistry.CollectValues → 移除重建 → Config.Save() → ConfigurationManagerBridge.BuildSettingList()
     }
 
-    private void Update()
-    {
-        // 主流程无 Update 逻辑；热成像瞄具探针走 Harmony 补丁（见 ThermalScopePatch），不在此驱动。
-    }
 }

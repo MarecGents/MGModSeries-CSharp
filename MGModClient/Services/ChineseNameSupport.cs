@@ -5,24 +5,26 @@ using BepInEx.Logging;
 using EFT;
 using EFT.UI;
 using HarmonyLib;
+using Il2CppSystem.Text.RegularExpressions;
+using SPTushonka.Reflection.Patching;
 using TMPro;
 
 namespace MGModClient.Services;
 
 /// <summary>
-/// 中文名称支持（预设名 / 玩家昵称）。
+/// 中文名称支持（预设名 / 玩家昵称）——SPT 5.0 / IL2CPP 版。
 ///
 /// 背景：
 ///  - 枪械预设、装备预设、弹匣预设的改名窗口，以及昵称输入，都使用 <see cref="ValidationInputField"/>；
 ///  - 其实例上的 <c>_validationType</c> 为 <see cref="EValidationType.BuildName"/> / <see cref="EValidationType.NickName"/>，
-///    白名单只含 Latin（a-zA-Z）等，不含 <c>\w</c>（.NET 的 \w 本身包含汉字）；
-///  - 输入不匹配时 <c>_replacer</c> 会把非法字符直接删掉 → 表现为"中文打不进去"。
+///    白名单只含 Latin（a-zA-Z）等，不含 CJK；
+///  - 输入不匹配时 <c>_replacer</c> 会把非法字符删掉 → 表现为“中文打不进去”。
 ///
 /// 补丁：
-///  P1：<see cref="ValidationInputField.GetRegexStringFrom"/> 后置追加 CJK 范围
-///      （仅对含 Latin 位的文本类字段生效，纯数字输入框不受影响）；
-///  P2：<see cref="LocalizationManager.UpdateFonts"/> 后置，在"当前语言非中文"时把 SimSun
-///      挂到所有 UI 字体（语言=简体中文时游戏自身已挂好，无需干预）。
+///  P1：<see cref="ValidationInputField.Init"/> 后置，仅在含 Latin 位的文本类字段上重建
+///      <c>_validator</c>/<c>_replacer</c>，追加 CJK 范围（5.0 的 GetRegexStringFrom 已内联进 Init，不能直接补）。
+///  P2：<see cref="LocalizationManager.UpdateFonts(string)"/> 后置，在“当前语言非中文”时把 SimSun
+///      挂到所有 UI 字体的 fallback 表（语言=简体中文时游戏自身已挂好，无需干预）。
 ///
 /// 设计约束：只改内存态正则/字体 fallback，不修改任何文件与资源；异常绝不上抛。
 /// </summary>
@@ -31,7 +33,8 @@ public static class ChineseNameSupport
     private const string CjkRange = "\\u4e00-\\u9fff";   // CJK 统一表意文字（BMP）
 
     private static ManualLogSource _logger;
-    private static Harmony _harmony;
+    private static bool _installed;
+    private static readonly HashSet<string> LoggedValidationTypes = new(StringComparer.Ordinal);
 
     /// <summary>是否放开字符校验（对应配置项 Chinese Names Enable）。</summary>
     public static bool RegexEnabled { get; set; } = true;
@@ -51,130 +54,145 @@ public static class ChineseNameSupport
         else Console.WriteLine("[ChineseNames][WARN] " + m);
     }
 
-    /// <summary>安装全部补丁。逐条独立，返回成功安装的数量。</summary>
+    /// <summary>安装全部模块补丁。逐条独立，返回成功安装的数量。</summary>
     public static int Install(ManualLogSource logger)
     {
         _logger = logger;
-        if (_harmony != null)
+        if (_installed)
         {
             Log("补丁已安装过，跳过重复安装");
             return 0;
         }
 
-        _harmony = new Harmony(PluginInfo.GUID + ".ChineseNames");
+        _installed = true;
         int ok = 0;
 
-        // P1：字符白名单
-        try
-        {
-            var target = typeof(ValidationInputField).GetMethod(
-                "GetRegexStringFrom",
-                BindingFlags.Public | BindingFlags.Static,
-                null,
-                new[] { typeof(EValidationType) },
-                null);
-            var postfix = typeof(ChineseNameSupport).GetMethod(
-                nameof(OnGetRegexStringFromPostfix),
-                BindingFlags.NonPublic | BindingFlags.Static);
-            if (target == null)
-            {
-                Warn("P1: 未找到 ValidationInputField.GetRegexStringFrom（可能已被移除/改名）");
-            }
-            else if (postfix == null)
-            {
-                Warn("P1: 未找到后置方法 OnGetRegexStringFromPostfix");
-            }
-            else
-            {
-                _harmony.Patch(target, postfix: new HarmonyMethod(postfix));
-                Log($"P1: 安装成功 → ValidationInputField.GetRegexStringFrom({typeof(EValidationType).Name})");
-                ok++;
-            }
-        }
-        catch (Exception e)
-        {
-            Warn($"P1: 安装失败 {e.GetType().Name}: {e.Message}");
-        }
+        // P1：字符白名单（5.0 走 Init postfix；GetRegexStringFrom 已被内联，不能作目标）
+        ok += TryEnable(new ValidationRegexInitPatch(), "P1.ValidationInputField.Init");
 
         // P2：字体 fallback
-        try
-        {
-            var target = typeof(LocalizationManager).GetMethod(
-                nameof(LocalizationManager.UpdateFonts),
-                BindingFlags.Public | BindingFlags.Instance,
-                null,
-                new[] { typeof(string) },
-                null);
-            var postfix = typeof(ChineseNameSupport).GetMethod(
-                nameof(OnUpdateFontsPostfix),
-                BindingFlags.NonPublic | BindingFlags.Static);
-            if (target == null)
-            {
-                Warn("P2: 未找到 LocalizationManager.UpdateFonts(string)（可能已被移除/改名）");
-            }
-            else if (postfix == null)
-            {
-                Warn("P2: 未找到后置方法 OnUpdateFontsPostfix");
-            }
-            else
-            {
-                _harmony.Patch(target, postfix: new HarmonyMethod(postfix));
-                Log("P2: 安装成功 → LocalizationManager.UpdateFonts(string)");
-                ok++;
-            }
-        }
-        catch (Exception e)
-        {
-            Warn($"P2: 安装失败 {e.GetType().Name}: {e.Message}");
-        }
+        ok += TryEnable(new LocalizationFontPatch(), "P2.LocalizationManager.UpdateFonts");
 
         Log($"补丁安装结果：{ok}/2 成功");
         return ok;
     }
 
-    // ---------- Postfix 实现 ----------
-
-    /// <summary>
-    /// 白名单后置：仅对"文本类"字段（含 Latin 位）追加 CJK 范围。
-    /// 这样 BuildName / NickName 能输中文，而纯数字（如只允许 0-9）的输入框行为不变。
-    /// </summary>
-    private static void OnGetRegexStringFromPostfix(EValidationType validationType, ref string __result)
+    private static int TryEnable(ModulePatch patch, string tag)
     {
-        if (!RegexEnabled) return;
         try
         {
-            // 没有 Latin 位 = 非文本字段，保持原白名单
-            if ((validationType & EValidationType.Latin) == 0) return;
-
-            if (string.IsNullOrEmpty(__result))
-            {
-                __result = CjkRange;
-                return;
-            }
-
-            // 幂等：避免重复追加（Init 可能对同一实例多次调用）
-            if (__result.IndexOf("\\u4e00", StringComparison.Ordinal) >= 0) return;
-
-            __result += CjkRange;
+            patch.Enable();
+            Log($"{tag}: 安装成功");
+            return 1;
         }
         catch (Exception e)
         {
-            Warn("白名单追加失败: " + e.GetType().Name + ": " + e.Message);
+            Warn($"{tag}: 安装失败 {e.GetType().Name}: {e.Message}");
+            return 0;
         }
     }
 
-    /// <summary>
-    /// 字体后置：当前语言不是中文时，把 SimSun 挂到所有 UI 字体的 fallback 表。
-    /// 语言=简体中文（ch）时游戏自身的 UpdateFonts 已经处理，直接跳过。
-    /// </summary>
-    private static void OnUpdateFontsPostfix(string localeType)
+    // ---------- P1：ValidationInputField.Init postfix ----------
+
+    /// <summary>由 ValidationRegexInitPatch 调用。异常已被 TryEnable 隔离一层，这里再兜底。</summary>
+    internal static void OnInitPostfix(ValidationInputField field)
+    {
+        if (!RegexEnabled || field == null) return;
+
+        try
+        {
+            var validationType = field._validationType;
+
+            // 只影响“文本类”字段（含 Latin 位）；纯数字输入框保持原白名单。
+            if ((validationType & EValidationType.Latin) == 0) return;
+
+            // 幂等：Init 可能被多次调用；已追加过 CJK 就不再重建。
+            string existingPattern = null;
+            var existingValidator = field._validator;
+            if (existingValidator != null) existingPattern = existingValidator.ToString();
+            if (!string.IsNullOrEmpty(existingPattern) &&
+                existingPattern.IndexOf(CjkRange, StringComparison.Ordinal) >= 0)
+            {
+                return;
+            }
+
+            string allowed = BuildAllowedPattern(validationType);
+
+            // 兜底：从现成 validator pattern（^[...]+$）里取出字符类；若 5.0 的 _regexPairs 不适用。
+            if (string.IsNullOrEmpty(allowed) && !string.IsNullOrEmpty(existingPattern))
+            {
+                int open = existingPattern.IndexOf('[');
+                int close = existingPattern.LastIndexOf(']');
+                if (open >= 0 && close > open)
+                {
+                    allowed = existingPattern.Substring(open + 1, close - open - 1);
+                }
+            }
+
+            if (string.IsNullOrEmpty(allowed))
+            {
+                Warn($"P1: 无法得到 {validationType} 的原始白名单，保持原正则");
+                return;
+            }
+
+            if (allowed.IndexOf(CjkRange, StringComparison.Ordinal) < 0)
+            {
+                allowed += CjkRange;
+            }
+
+            // 与游戏原逻辑一致：validator 校验整串，replacer 删除非法字符。
+            // 5.0 的 Regex 是 Il2CppSystem.Text.RegularExpressions.Regex（不是 .NET 的 Regex）。
+            field._validator = new Regex("^[" + allowed + "]+$");
+            field._replacer = new Regex("[^" + allowed + "]");
+
+            if (LoggedValidationTypes.Add(validationType.ToString()))
+            {
+                Log($"P1: 已为 {validationType} 追加 CJK 白名单");
+            }
+
+            // Init 内原本已按旧正则校验过文本；重建后重新校验一次。
+            field.ValidateCurrentInput();
+        }
+        catch (Exception e)
+        {
+            Warn("P1: Init postfix 异常已吞掉: " + e.GetType().Name + ": " + e.Message);
+        }
+    }
+
+    /// <summary>按 5.0 ValidationInputField._regexPairs 拼出当前 validationType 的字符类。</summary>
+    private static string BuildAllowedPattern(EValidationType validationType)
+    {
+        var pairs = ValidationInputField._regexPairs;
+        if (pairs == null || pairs.Length == 0) return null;
+
+        var builder = new System.Text.StringBuilder();
+        for (int i = 0; i < pairs.Length; i++)
+        {
+            var pair = pairs[i];
+            if (pair == null || string.IsNullOrEmpty(pair.Regex)) continue;
+
+            // 对应旧版 validationType.HasFlagNoBox(pair.Type)；_regexPairs 的 Type 为独立位。
+            if ((validationType & pair.Type) == pair.Type)
+            {
+                builder.Append(pair.Regex);
+            }
+        }
+
+        return builder.ToString();
+    }
+
+    // ---------- P2：LocalizationManager.UpdateFonts postfix ----------
+
+    /// <summary>由 LocalizationFontPatch 调用。</summary>
+    internal static void OnUpdateFontsPostfix(LocalizationManager instance, string localeType)
     {
         if (!FontFallbackEnabled) return;
+
         try
         {
             if (string.Equals(localeType, "ch", StringComparison.OrdinalIgnoreCase)) return;
 
-            var lm = LocalizationManager.Instance;
+            var lm = instance ?? LocalizationManager.Instance;
             if (lm == null) return;
 
             var languageFallbacks = lm._languageSpecificFallBacks;
@@ -196,7 +214,8 @@ public static class ChineseNameSupport
                 var list = font.fallbackFontAssetTable;
                 if (list == null)
                 {
-                    list = new List<TMP_FontAsset>();
+                    // 5.0 属性类型是 Il2CppSystem.Collections.Generic.List<TMP_FontAsset>，不能赋 .NET List。
+                    list = new Il2CppSystem.Collections.Generic.List<TMP_FontAsset>();
                     font.fallbackFontAssetTable = list;
                 }
 
@@ -214,8 +233,30 @@ public static class ChineseNameSupport
         }
         catch (Exception e)
         {
-            Warn("字体 fallback 失败: " + e.GetType().Name + ": " + e.Message);
+            Warn("P2: UpdateFonts postfix 异常已吞掉: " + e.GetType().Name + ": " + e.Message);
         }
     }
 }
 
+/// <summary>5.0：ValidationInputField.Init postfix（GetRegexStringFrom 已内联，不可补）。</summary>
+internal sealed class ValidationRegexInitPatch : ModulePatch
+{
+    protected override MethodBase GetTargetMethod()
+        => AccessTools.Method(typeof(ValidationInputField), nameof(ValidationInputField.Init), Type.EmptyTypes);
+
+    [PatchPostfix]
+    private static void Postfix(ValidationInputField __instance)
+        => ChineseNameSupport.OnInitPostfix(__instance);
+}
+
+/// <summary>5.0：LocalizationManager.UpdateFonts(string) postfix。</summary>
+internal sealed class LocalizationFontPatch : ModulePatch
+{
+    protected override MethodBase GetTargetMethod()
+        => AccessTools.Method(typeof(LocalizationManager), nameof(LocalizationManager.UpdateFonts),
+            new[] { typeof(string) });
+
+    [PatchPostfix]
+    private static void Postfix(LocalizationManager __instance, string localeType)
+        => ChineseNameSupport.OnUpdateFontsPostfix(__instance, localeType);
+}

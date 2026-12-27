@@ -8,6 +8,18 @@ Github链接：https://github.com/MarecGents/MG-GT-Mod/releases/latest
 夸克网盘链接：https://pan.quark.cn/s/47cd989d2a57?pwd=MzAt 提取码：MzAt
 123 网盘链接：https://1827650002.share.123pan.cn/123pan/txrKjv-Q6Gy3?pwd=MGYY# 提取码：MGYY
 
+# MG-GT-Mod v0.5.5.050000
+## 新增
+0. x
+## 修复
+0. 【修复】[独立商人]：修复商人配置未填写保险或维修项目时，商人的保险、维修功能被意外关闭的问题。✅
+## 变更
+0. 【版本】版本号更新至 v0.5.5.050000，适配 SPT 5.0.0 / EFT 5.0.X。✅
+1. 【资源】适配并重新制作 5.0 版本的 FG_Alpha、FG_RBAV 弹挂布局资源。✅
+## 优化
+0. x
+## 移出
+0. x
 
 # MG-GT-Mod v0.5.4.040106
 ## 新增

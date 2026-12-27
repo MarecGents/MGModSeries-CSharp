@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace MGModClient.Models;
 
@@ -336,12 +336,12 @@ public class EnableValueAny<T>
 
 /// <summary>MinMax 双值模型（与服务端/桌面版同构）。
 /// 注意：JSON 键必须为小写 min/max —— 服务端 System.Text.Json 大小写敏感（SPT MinMax 的 JsonPropertyName 为小写），
-/// 桌面版亦按小写读写；Newtonsoft 读取本身不区分大小写，此处 JsonProperty 保证写回为小写。</summary>
+/// 桌面版亦按小写读写；System.Text.Json 读取配置了 PropertyNameCaseInsensitive，此处 JsonPropertyName 保证写回为小写。</summary>
 public class MinMax<T>
 {
-    [JsonProperty("min")]
+    [JsonPropertyName("min")]
     public T Min { get; set; }
 
-    [JsonProperty("max")]
+    [JsonPropertyName("max")]
     public T Max { get; set; }
 }

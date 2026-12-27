@@ -24,7 +24,7 @@ public class ConfigSettingServices
     private TradersServer tradersServer;
 
     private CustomItemServices customItemServices;
-    private KeyClassfyServices keyClassfyServices;
+    // private KeyClassfyServices keyClassfyServices;
     private SyncFleaMarketServices syncFleaMarketServices;
     private CustomTraderServices  customTraderServices;
     private CustomProfileServices  customProfileServices;
@@ -45,7 +45,7 @@ public class ConfigSettingServices
         CustomItemServices _customItemServices,
         CustomProfileServices _customProfileServices,
         CustomAssortServices _customAssortServices,
-        KeyClassfyServices _keyClassfyServices,
+        // KeyClassfyServices _keyClassfyServices,
         SyncFleaMarketServices _syncFleaMarketServices,
             
         TestServices _testServices
@@ -65,7 +65,7 @@ public class ConfigSettingServices
         customItemServices = _customItemServices;
         customProfileServices = _customProfileServices;
         customAssortServices = _customAssortServices;
-        keyClassfyServices = _keyClassfyServices;
+        // keyClassfyServices = _keyClassfyServices;
         syncFleaMarketServices = _syncFleaMarketServices;
         
         testServices = _testServices;
@@ -119,7 +119,7 @@ public class ConfigSettingServices
             if (CustomSetting.SyncFlea) await syncFleaMarketServices.Start();
             if (CustomSetting.CustomTrader) customTraderServices.Start();
             if (CustomSetting.CustomItem) customItemServices.Start();
-            if (CustomSetting.KeyClassfy) keyClassfyServices.Start();
+            // if (CustomSetting.KeyClassfy) keyClassfyServices.Start();
             if (CustomSetting.CustomProfile) customProfileServices.Start();
             if (CustomSetting.CustomAssort) customAssortServices.Start();
         }

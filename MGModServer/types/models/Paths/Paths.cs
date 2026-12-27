@@ -107,8 +107,6 @@ public static class Paths
     public static readonly string TestPath = "./db/test/";
 
     public static readonly string Traders = "./traders";
-    
-    public static readonly string SPTServerLocalsPath = "../../../SPT_Data/database/locales/server/";
 }
 
 public static class TraderPathsType

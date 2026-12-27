@@ -1,9 +1,7 @@
 {
   "newId": "4d337cb683ae7c1b9e184c3c",
   "itemTplToClone": "5b7c710788a4506dec015957",
-  "overrideProperties": {
-    "Height": 3,
-    "Width": 3,
+  "overrideProperties":{
     "Grids": [
       {
         "_id": "5b6d9ce188a4501afc1b2b27",
@@ -15,18 +13,18 @@
           "filters": [
             {
               "ExcludedFilter": [],
-                "Filter": [
-                    "5447b5cf4bdc2d65278b4567",
-                    "5447b6254bdc2dc3278b4568",
-                    "5447bee84bdc2dc3278b4569",
-                    "5447b5fc4bdc2d87278b4567",
-                    "5447b6094bdc2dc3278b4567",
-					"5447b5f14bdc2d61278b4567",
-					"5447bedf4bdc2d87278b4568",
-					"5447b5e04bdc2d62278b4567",
-					"5447bed64bdc2d97278b4568",
-					"5447b6194bdc2d67278b4567"
-                ]
+              "Filter": [
+                "5447b5cf4bdc2d65278b4567",
+                "5447b6254bdc2dc3278b4568",
+                "5447bee84bdc2dc3278b4569",
+                "5447b5fc4bdc2d87278b4567",
+                "5447b6094bdc2dc3278b4567",
+                "5447b5f14bdc2d61278b4567",
+                "5447bedf4bdc2d87278b4568",
+                "5447b5e04bdc2d62278b4567",
+                "5447bed64bdc2d97278b4568",
+                "5447b6194bdc2d67278b4567"
+              ]
             }
           ],
           "isSortingTable": false,
@@ -37,7 +35,71 @@
         "_proto": "55d329c24bdc2d892f8b4567"
       }
     ],
-    "ExaminedByDefault": true
+    "Slots": [],
+    "AnimationVariantsNumber": 0,
+    "BackgroundColor": "yellow",
+    "CanRequireOnRagfair": false,
+    "CanSellOnRagfair": false,
+    "ConflictingItems": [],
+    "Description": "item_container_junk",
+    "DiscardLimit": 0,
+    "DiscardingBlock": false,
+    "ExamineExperience": 10,
+    "ExamineTime": 1,
+    "ExaminedByDefault": true,
+    "ExtraSizeDown": 0,
+    "ExtraSizeForceAdd": false,
+    "ExtraSizeLeft": 0,
+    "ExtraSizeRight": 0,
+    "ExtraSizeUp": 0,
+    "Height": 3,
+    "HideEntrails": true,
+    "InsuranceDisabled": false,
+    "IsAlwaysAvailableForInsurance": false,
+    "IsLockedafterEquip": false,
+    "IsNotDeletableFromQuestStashAfterQuestComplete": false,
+    "IsSecretExitRequirement": false,
+    "IsSpecialSlotOnly": false,
+    "IsUnbuyable": false,
+    "IsUndiscardable": false,
+    "IsUngivable": false,
+    "IsUnremovable": false,
+    "IsUnsaleable": false,
+    "ItemSound": "container_plastic",
+    "LeftHandItem": false,
+    "LootExperience": 30,
+    "MergesWithChildren": false,
+    "Name": "item_container_junk",
+    "NotShownInSlot": false,
+    "Prefab": {
+      "path": "assets/content/items/containers/item_container_junkbox/item_container_junkbox.bundle",
+      "rcid": ""
+    },
+    "QuestItem": false,
+    "QuestStashMaxCount": 0,
+    "RagFairCommissionModifier": 1,
+    "RagfairLevelToTrade": 0,
+    "RarityPvE": "Not_exist",
+    "RepairCost": 0,
+    "RepairSpeed": 0,
+    "ShortName": "item_container_junk",
+    "StackMaxSize": 1,
+    "StackObjectsCount": 1,
+    "Unlootable": false,
+    "UnlootableFromSide": [],
+    "UnlootableFromSlot": "FirstPrimaryWeapon",
+    "UsePrefab": {
+      "path": "",
+      "rcid": ""
+    },
+    "Weight": 15,
+    "Width": 3,
+    "CanPutIntoDuringTheRaid": true,
+    "CantRemoveFromSlotsDuringRaid": [],
+    "ForbidMissingVitalParts": false,
+    "ForbidNonEmptyContainers": false,
+    "TagColor": 0,
+    "TagName": ""
   },
   "fleaPriceRoubles": 1000,
   "locales": {

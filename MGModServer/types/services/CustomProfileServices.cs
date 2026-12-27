@@ -13,6 +13,7 @@ namespace _MGMod.types.services;
 
 public class CustomProfileServices(
 	TemplatesServer templatesServer,
+	LocalesServer localesServer,
 	MGUtils mGUtils
 	)
 {
@@ -28,26 +29,12 @@ public class CustomProfileServices(
 
 	private void AddProfileToServer(List<MGProfile> mgProfiles)
 	{
-		string serverPath = "..\\..\\..\\SPT_Data\\database\\locales\\server";
-		List<string> serverFiles = mGUtils.GetFiles(serverPath);
-		foreach (var serverFile in serverFiles)
+		foreach (var mgProfile in mgProfiles)
 		{
-			var fileName = mGUtils.StripExtension(serverFile);
-			var serverTypePath = new PathType
-			{
-				FileName = $"{fileName}.json",
-				Path = serverPath
-			};
-			Dictionary<string, string> server = mGUtils.GetJsonDataFromFile<Dictionary<string, string>>(serverTypePath);
-			int flag = 0;
-			foreach (var mgProfile in mgProfiles)
-			{
-				bool v = server.TryAdd(mgProfile.profileSides.DescriptionLocaleKey, mgProfile.description);
-				if (v) flag += 1;
-			}
-			if (flag == 0) continue;
-			mGUtils.DeleteFile(serverFile, false);
-			mGUtils.WriteFile(serverFile, mGUtils.Serialize(server),false);
+			string key = mgProfile.profileSides.DescriptionLocaleKey;
+			if (string.IsNullOrWhiteSpace(key)) continue;
+
+			localesServer.SetAllLanguages(key, mgProfile.description ?? string.Empty);
 		}
 	}
 

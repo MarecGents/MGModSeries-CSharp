@@ -2,7 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Newtonsoft.Json.Linq;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 
 namespace MGModClient.Framework;
 
@@ -75,10 +76,17 @@ public static class ModPluginFile
                 return result;
             }
 
-            JToken root;
+            JsonNode root;
             try
             {
-                root = JToken.Parse(StripBom(text));
+                root = JsonNode.Parse(
+                    StripBom(text),
+                    new JsonNodeOptions { PropertyNameCaseInsensitive = true },
+                    new JsonDocumentOptions
+                    {
+                        CommentHandling = JsonCommentHandling.Skip,
+                        AllowTrailingCommas = true,
+                    });
             }
             catch (Exception ex)
             {
@@ -97,8 +105,8 @@ public static class ModPluginFile
 
             foreach (var token in array)
             {
-                var raw = token?.Type == JTokenType.String
-                    ? (string)token
+                var raw = token?.GetValueKind() == JsonValueKind.String
+                    ? token.GetValue<string>()
                     : token?.ToString();
 
                 var id = Normalize(raw);
@@ -141,10 +149,10 @@ public static class ModPluginFile
     // ==================== 内部实现 ====================
 
     /// <summary>取出 id 数组：根数组，或对象里与文件名同名 / ids / items 的属性。</summary>
-    private static JArray ExtractArray(JToken root, string fileName)
+    private static JsonArray ExtractArray(JsonNode root, string fileName)
     {
-        if (root is JArray array) return array;
-        if (root is not JObject obj) return null;
+        if (root is JsonArray array) return array;
+        if (root is not JsonObject obj) return null;
 
         var candidates = new[]
         {
@@ -156,13 +164,27 @@ public static class ModPluginFile
 
         foreach (var name in candidates)
         {
-            if (obj.TryGetValue(name, StringComparison.OrdinalIgnoreCase, out var value) && value is JArray found)
+            if (TryGetPropertyIgnoreCase(obj, name, out var value) && value is JsonArray found)
                 return found;
         }
 
         // 只有一个数组属性时也接受
-        var arrays = obj.Properties().Where(p => p.Value is JArray).Select(p => (JArray)p.Value).ToList();
+        var arrays = obj.Where(p => p.Value is JsonArray).Select(p => (JsonArray)p.Value).ToList();
         return arrays.Count == 1 ? arrays[0] : null;
+    }
+
+    private static bool TryGetPropertyIgnoreCase(JsonObject obj, string name, out JsonNode value)
+    {
+        foreach (var kv in obj)
+        {
+            if (string.Equals(kv.Key, name, StringComparison.OrdinalIgnoreCase))
+            {
+                value = kv.Value;
+                return true;
+            }
+        }
+        value = null;
+        return false;
     }
 
     /// <summary>规范化单个 id：去空白/引号，必须是 24 位十六进制（EFT MongoId）。</summary>
