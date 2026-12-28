@@ -1,0 +1,84 @@
+﻿{
+  "assort": [
+    {
+      "_id": "6a5f8182948bfbabc30b0666",
+      "_tpl": "6a3bffbebc377285900b85cf",
+      "parentId": "hideout",
+      "slotId": "hideout",
+      "upd": {
+        "UnlimitedCount": true,
+        "StackObjectsCount": 9999999
+      }
+    },
+    {
+      "_id": "6a5f8182948bfbabc30b0667",
+      "_tpl": "6a3cea0d277d1c54b5008e27",
+      "parentId": "6a5f8182948bfbabc30b0666",
+      "slotId": "mod_pistol_grip"
+    },
+    {
+      "_id": "6a5f8182948bfbabc30b0668",
+      "_tpl": "6a3ce9c28ce058e3a2059b15",
+      "parentId": "6a5f8182948bfbabc30b0666",
+      "slotId": "mod_reciever"
+    },
+    {
+      "_id": "6a5f8182948bfbabc30b0669",
+      "_tpl": "6a3cea4494a96a17e00c4b69",
+      "parentId": "6a5f8182948bfbabc30b0668",
+      "slotId": "mod_barrel"
+    },
+    {
+      "_id": "6a5f8182948bfbabc30b066a",
+      "_tpl": "6a3cea5e94a96a17e00c4b6f",
+      "parentId": "6a5f8182948bfbabc30b0669",
+      "slotId": "mod_gas_block"
+    },
+    {
+      "_id": "6a5f8182948bfbabc30b066b",
+      "_tpl": "6a3cea96194a2625b40c863d",
+      "parentId": "6a5f8182948bfbabc30b0669",
+      "slotId": "mod_muzzle"
+    },
+    {
+      "_id": "6a5f8182948bfbabc30b066c",
+      "_tpl": "6a3cea2b9768ff15af06d5e9",
+      "parentId": "6a5f8182948bfbabc30b0668",
+      "slotId": "mod_handguard"
+    },
+    {
+      "_id": "6a5f8182948bfbabc30b066d",
+      "_tpl": "6a3ceadb6280cb85bc03f99a",
+      "parentId": "6a5f8182948bfbabc30b066c",
+      "slotId": "mod_sight_front"
+    },
+    {
+      "_id": "6a5f8182948bfbabc30b066e",
+      "_tpl": "6a3ceacd8ce058e3a2059b28",
+      "parentId": "6a5f8182948bfbabc30b0668",
+      "slotId": "mod_sight_rear"
+    },
+    {
+      "_id": "6a5f8182948bfbabc30b066f",
+      "_tpl": "6a3ce9e9123fa14cd00631e8",
+      "parentId": "6a5f8182948bfbabc30b0666",
+      "slotId": "mod_stock"
+    },
+    {
+      "_id": "6a5f8182948bfbabc30b0670",
+      "_tpl": "6a3cf2f17047a606b90f532e",
+      "parentId": "6a5f8182948bfbabc30b0666",
+      "slotId": "mod_charge"
+    },
+    {
+      "_id": "6a5f8182948bfbabc30b0671",
+      "_tpl": "55802d5f4bdc2dac148b458e",
+      "parentId": "6a5f8182948bfbabc30b0666",
+      "slotId": "mod_magazine"
+    }
+  ],
+  "price": 150000,
+  "loyal_level_items": 1,
+  "currency": "5449016a4bdc2d6f028b456f",
+  "traderId": "8ef5b2eff000000000000000"
+}

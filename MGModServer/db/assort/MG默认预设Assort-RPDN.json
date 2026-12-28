@@ -1,0 +1,66 @@
+﻿{
+  "assort": [
+    {
+      "_id": "657eb30326f0eb0718056205",
+      "_tpl": "65268d8ecb944ff1e90ea385",
+      "parentId": "hideout",
+      "slotId": "hideout",
+      "upd": {
+        "UnlimitedCount": true,
+        "StackObjectsCount": 9999999
+      }
+    },
+    {
+      "_id": "657eb30326f0eb0718056206",
+      "_tpl": "6513f0a194c72326990a3868",
+      "parentId": "657eb30326f0eb0718056205",
+      "slotId": "mod_magazine"
+    },
+    {
+      "_id": "657eb30326f0eb0718056207",
+      "_tpl": "6513f1798cb24472490ee331",
+      "parentId": "657eb30326f0eb0718056205",
+      "slotId": "mod_stock"
+    },
+    {
+      "_id": "657eb30326f0eb0718056208",
+      "_tpl": "6513f13a8cb24472490ee32f",
+      "parentId": "657eb30326f0eb0718056207",
+      "slotId": "mod_pistolgrip"
+    },
+    {
+      "_id": "657eb30326f0eb0718056209",
+      "_tpl": "6513eff1e06849f06c0957d4",
+      "parentId": "657eb30326f0eb0718056205",
+      "slotId": "mod_barrel"
+    },
+    {
+      "_id": "657eb30326f0eb071805620a",
+      "_tpl": "6513f037e06849f06c0957d7",
+      "parentId": "657eb30326f0eb0718056209",
+      "slotId": "mod_bipod"
+    },
+    {
+      "_id": "657eb30326f0eb071805620b",
+      "_tpl": "6513f0f5e63f29908d0ffab8",
+      "parentId": "657eb30326f0eb0718056209",
+      "slotId": "mod_muzzle"
+    },
+    {
+      "_id": "657eb30326f0eb071805620c",
+      "_tpl": "6513f05a94c72326990a3866",
+      "parentId": "657eb30326f0eb0718056205",
+      "slotId": "mod_handguard"
+    },
+    {
+      "_id": "657eb30326f0eb071805620d",
+      "_tpl": "6513f153e63f29908d0ffaba",
+      "parentId": "657eb30326f0eb0718056205",
+      "slotId": "mod_sight_rear"
+    }
+  ],
+  "price": 250000,
+  "loyal_level_items": 1,
+  "currency": "5449016a4bdc2d6f028b456f",
+  "traderId": "8ef5b2eff000000000000000"
+}

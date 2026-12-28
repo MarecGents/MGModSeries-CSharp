@@ -8,13 +8,11 @@
                 "customBotBrain": {
                 }
             },
-            "EquipmentQuality": "light",
-            "BotNameAdd": false
+            "EquipmentQuality": "light"
         }
     },
     "Config": {
         "AirdropType": "default",
-        "AISpawnNumber": 0,
         "RaidDefault": {
             "enable": false,
             "aiAmount": "AsOnline",
@@ -36,10 +34,6 @@
             "Ground": 1
         },
         "RandomContainer": false,
-        "USECRate": {
-            "enable": true,
-            "value": 50
-        },
         "Sell100": false,
         "SellFast": false,
         "SellOptimize": false,
@@ -143,6 +137,7 @@
         "NoLostonDeath": false,
         "ScavEquipmentOptimize": false,
         "BotSystem": {
+            "BotNameAdd": false,
             "PmcWavesOptimize": "light"
         },
         "GiftsAdd": {
@@ -233,20 +228,32 @@
         },
         "Pass100": false,
         "Escape100": false,
+        "AISpawnNumber": 0,
+        "USECRate": {
+            "enable": true,
+            "value": 50
+        },
         "MapInsurance": {
             "Bigmap": true,
             "Factory4Day": true,
             "Factory4Night": true,
+            "FactoryEvent": true,
             "Interchange": true,
             "Laboratory": false,
+            "LaboratoryDark": false,
+            "LaboratoryEvent": false,
             "Lighthouse": true,
+            "Lighthouse2": true,
             "RezervBase": true,
             "Sandbox": true,
             "SandboxHigh": true,
+            "SandboxStart": true,
             "Shoreline": true,
             "TarkovStreets": true,
             "Woods": true,
-            "Labyrinth": false
+            "Labyrinth": false,
+            "Icebreaker": false,
+            "TerminalUi": false
         },
         "BotSystem": {
             "ScavWavesOptimize": "light",
@@ -263,7 +270,7 @@
         "ContainerExpand": {
             "67600929bd0a0549d70993f6": {
                 "enable": false,
-                "Name": "Ballistic plate case",
+                "Name": "防弹插板箱",
                 "cellsH": 10,
                 "cellsV": 10,
                 "Weight": false,
@@ -327,7 +334,7 @@
             },
             "5d235bb686f77443f4331278": {
                 "enable": false,
-                "Name": "\u5C0F\u578BSICC\u5305",
+                "Name": "SICC 收纳包",
                 "cellsH": 10,
                 "cellsV": 10,
                 "Weight": false,
@@ -440,6 +447,110 @@
             "59fb016586f7746d0d4b423a": {
                 "enable": false,
                 "Name": "\u94B1\u7BB1",
+                "cellsH": 10,
+                "cellsV": 10,
+                "Weight": false,
+                "Filter": false
+            },
+            "5c0a5f6c86f774753654890e": {
+                "enable": false,
+                "Name": "幸运DEVELOPER垃圾箱",
+                "cellsH": 10,
+                "cellsV": 10,
+                "Weight": false,
+                "Filter": false
+            },
+            "67d3ed3271c17ff82e0a5b0b": {
+                "enable": false,
+                "Name": "钥匙箱",
+                "cellsH": 10,
+                "cellsV": 10,
+                "Weight": false,
+                "Filter": false
+            },
+            "688b2dba67bf6fa26c07e918": {
+                "enable": false,
+                "Name": "工具箱 (Discord 限定版)",
+                "cellsH": 10,
+                "cellsV": 10,
+                "Weight": false,
+                "Filter": false
+            },
+            "6937ecc3dbdccab44605fcf0": {
+                "enable": false,
+                "Name": "Twitch 稀有狗牌包",
+                "cellsH": 10,
+                "cellsV": 10,
+                "Weight": false,
+                "Filter": false
+            },
+            "6937eccbfd921faceb0dfecd": {
+                "enable": false,
+                "Name": "路易伪登豪华钱包",
+                "cellsH": 10,
+                "cellsV": 10,
+                "Weight": false,
+                "Filter": false
+            },
+            "6937ecd37713b904480013ac": {
+                "enable": false,
+                "Name": "热棒饮品保温袋",
+                "cellsH": 10,
+                "cellsV": 10,
+                "Weight": false,
+                "Filter": false
+            },
+            "693bfb50d5c25889e701d444": {
+                "enable": false,
+                "Name": "螺母罐",
+                "cellsH": 10,
+                "cellsV": 10,
+                "Weight": false,
+                "Filter": false
+            },
+            "697883474afb9f7de10380ba": {
+                "enable": false,
+                "Name": "海报筒",
+                "cellsH": 10,
+                "cellsV": 10,
+                "Weight": false,
+                "Filter": false
+            },
+            "69f9d319c906cd16da03b374": {
+                "enable": false,
+                "Name": "SheefGG存钱罐",
+                "cellsH": 10,
+                "cellsV": 10,
+                "Weight": false,
+                "Filter": false
+            },
+            "6a99780174a5ba1141063ea7": {
+                "enable": false,
+                "Name": "文件包",
+                "cellsH": 10,
+                "cellsV": 10,
+                "Weight": false,
+                "Filter": false
+            },
+            "6a997c025aec2a3abc08b152": {
+                "enable": false,
+                "Name": "医疗物品箱",
+                "cellsH": 10,
+                "cellsV": 10,
+                "Weight": false,
+                "Filter": false
+            },
+            "6a997c6e21aaf68dc6045d88": {
+                "enable": false,
+                "Name": "武器箱",
+                "cellsH": 10,
+                "cellsV": 10,
+                "Weight": false,
+                "Filter": false
+            },
+            "6a997ccf7343f4360100abe6": {
+                "enable": false,
+                "Name": "物品箱",
                 "cellsH": 10,
                 "cellsV": 10,
                 "Weight": false,

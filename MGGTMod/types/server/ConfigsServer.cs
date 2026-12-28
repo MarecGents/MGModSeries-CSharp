@@ -11,7 +11,6 @@ namespace _MGGTmod.types.server;
 
 [Injectable(TypePriority = OnLoadOrder.Preload + 1)]
 public class ConfigsServer(
-    // ConfigServer configServer,
     ConfigServices configServices
     )
 {
@@ -138,6 +137,10 @@ public class ConfigsServer(
         if(weather.WindSpeed != null) SetWeatherPresetWeightsType1(weather.WindSpeed, value.windSpeed);
         if(weather.Rain != null) SetWeatherPresetWeightsType1(weather.Rain, value.rain);
         if(weather.Fog != null) SetWeatherPresetWeightsType1(weather.Fog, value.fog);
+        if (weather.RainIntensity != null)
+        {
+            weather.RainIntensity =  value.rainIntensity;
+        }
     }
 
     public void SetWeatherPresetWeightsType1(Dictionary<string, double> presetWeights, MGModConfig_Config_Weather weatherType)
@@ -148,4 +151,67 @@ public class ConfigsServer(
 			presetWeights[weatherType.values[ind].ToString()] = weatherType.weights[ind];
 		}
 	}
+    
+    /// <summary>
+    /// 当前配置是否有有效的雨强档位（RainMode 全零时为 false）
+    /// </summary>
+    private bool HasPositiveRainWeight(MGModConfig_Config_WeatherSettings setting)
+    {
+        var weights = setting.rain?.weights;
+        return weights != null && weights.Exists(weight => weight > 0);
+    }
+
+    /// <summary>
+    /// 将编辑器天气模式映射到 SPT 5.0 的基础天气预设
+    /// </summary>
+    private WeatherPreset? GetWeatherTargetPreset(MGModConfig_Config_WeatherSettings setting)
+    {
+        // Custom：有雨强档位则走 RAINY；否则走不需要雨的 CLOUDY
+        if (setting.mode == "Custom")
+        {
+            return HasPositiveRainWeight(setting) ? WeatherPreset.RAINY : WeatherPreset.CLOUDY;
+        }
+
+        WeatherPreset? targetPreset = setting.mode switch
+        {
+            "mode1" => WeatherPreset.SUNNY,      // 晴空万里
+            "mode4" => WeatherPreset.CLOUDY,     // 云雾缭绕：多云但不下雨
+            "mode2" or "mode3" or "mode5" => WeatherPreset.RAINY, // 阴雨/暴雨/究极天气
+            _ => null
+        };
+
+        // 防呆：RainMode 权重全 0 时不要选中 RAINY。
+        // 5.0 的 WeightedRandom 在总权重为 0 时会返回第一个 key（通常是 Rain=1）。
+        if (targetPreset == WeatherPreset.RAINY && !HasPositiveRainWeight(setting))
+        {
+            return WeatherPreset.CLOUDY;
+        }
+
+        return targetPreset;
+    }
+
+    /// <summary>
+    /// 修改所有季节的 weatherPresetWeight，强制抽到目标基础预设。
+    /// 目前 5.0 数据有 default / WINTER；这里遍历全部季节，以后新增季节也能覆盖。
+    /// </summary>
+    public void ApplyWeatherPresetWeights(
+        WeatherConfig weatherConfig,
+        MGModConfig_Config_WeatherSettings setting)
+    {
+        WeatherPreset? targetPreset = GetWeatherTargetPreset(setting);
+        if (targetPreset == null)
+        {
+            return;
+        }
+
+        foreach (var seasonWeights in weatherConfig.Weather.WeatherPresetWeight.Values)
+        {
+            foreach (var preset in new List<WeatherPreset>(seasonWeights.Keys))
+            {
+                seasonWeights[preset] = 0;
+            }
+
+            seasonWeights[targetPreset.Value] = 1;
+        }
+    }
 }

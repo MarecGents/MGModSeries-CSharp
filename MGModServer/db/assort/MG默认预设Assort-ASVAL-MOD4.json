@@ -1,0 +1,102 @@
+﻿{
+  "assort": [
+    {
+      "_id": "68d50332483749fe5d03adbb",
+      "_tpl": "6871284e9a353bb50606f3ed",
+      "parentId": "hideout",
+      "slotId": "hideout",
+      "upd": {
+        "UnlimitedCount": true,
+        "StackObjectsCount": 9999999
+      }
+    },
+    {
+      "_id": "68d50332483749fe5d03adbc",
+      "_tpl": "68712ce2251b8d4c6c04ec1f",
+      "parentId": "68d50332483749fe5d03adbb",
+      "slotId": "mod_muzzle"
+    },
+    {
+      "_id": "68d50332483749fe5d03adbd",
+      "_tpl": "6878c143254146e6fd043756",
+      "parentId": "68d50332483749fe5d03adbc",
+      "slotId": "mod_muzzle"
+    },
+    {
+      "_id": "68d50332483749fe5d03adbe",
+      "_tpl": "6878cc5bd0c26d57bf0aa37a",
+      "parentId": "68d50332483749fe5d03adbb",
+      "slotId": "mod_pistol_grip"
+    },
+    {
+      "_id": "68d50332483749fe5d03adbf",
+      "_tpl": "687128c4505fed5f370b1625",
+      "parentId": "68d50332483749fe5d03adbb",
+      "slotId": "mod_handguard"
+    },
+    {
+      "_id": "68d50332483749fe5d03adc0",
+      "_tpl": "68712b57a1be89347f0d8179",
+      "parentId": "68d50332483749fe5d03adbf",
+      "slotId": "mod_mount_000"
+    },
+    {
+      "_id": "68d50332483749fe5d03adc1",
+      "_tpl": "68712b57a1be89347f0d8179",
+      "parentId": "68d50332483749fe5d03adbf",
+      "slotId": "mod_mount_001"
+    },
+    {
+      "_id": "68d50332483749fe5d03adc2",
+      "_tpl": "68712bd4251b8d4c6c04ec19",
+      "parentId": "68d50332483749fe5d03adbf",
+      "slotId": "mod_mount_002"
+    },
+    {
+      "_id": "68d50332483749fe5d03adc3",
+      "_tpl": "5bc09a18d4351e003562b68e",
+      "parentId": "68d50332483749fe5d03adc2",
+      "slotId": "mod_sight_rear"
+    },
+    {
+      "_id": "68d50332483749fe5d03adc4",
+      "_tpl": "6878c1c723c3173d7f06d926",
+      "parentId": "68d50332483749fe5d03adbf",
+      "slotId": "mod_muzzle"
+    },
+    {
+      "_id": "68d50332483749fe5d03adc5",
+      "_tpl": "5bc09a30d4351e00367fb7c8",
+      "parentId": "68d50332483749fe5d03adbf",
+      "slotId": "mod_sight_front"
+    },
+    {
+      "_id": "68d50332483749fe5d03adc6",
+      "_tpl": "57c44f4f2459772d2c627113",
+      "parentId": "68d50332483749fe5d03adbb",
+      "slotId": "mod_reciever"
+    },
+    {
+      "_id": "68d50332483749fe5d03adc7",
+      "_tpl": "65118f531b90b4fc77015083",
+      "parentId": "68d50332483749fe5d03adbb",
+      "slotId": "mod_magazine"
+    },
+    {
+      "_id": "68d50332483749fe5d03adc8",
+      "_tpl": "6878ccf4181ac8a5b5077236",
+      "parentId": "68d50332483749fe5d03adbb",
+      "slotId": "mod_stock"
+    },
+    {
+      "_id": "68d50332483749fe5d03adc9",
+      "_tpl": "5d135e83d7ad1a21b83f42d8",
+      "parentId": "68d50332483749fe5d03adc8",
+      "slotId": "mod_stock_000"
+    }
+  ],
+  "price": 200000,
+  "loyal_level_items": 1,
+  "currency": "5449016a4bdc2d6f028b456f",
+  "traderId": "8ef5b2eff000000000000000"
+}

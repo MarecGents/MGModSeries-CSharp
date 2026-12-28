@@ -1,10 +1,13 @@
+using _MGMod.types.patches;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Models.Spt.Mod;
 using _MGMod.types.services;
 using _MGMod.types.utils;
+using HarmonyLib;
 using SPTarkov.Common.Logger;
 using SPTarkov.Server.Core.Helpers.Server;
+using SPTarkov.Server.Core.Services.Commerce;
 
 namespace _MGMod;
 
@@ -36,6 +39,38 @@ public class MGmod(
         // var modPath = modHelper.GetAbsolutePathToModFolder(Assembly.GetExecutingAssembly());
         // logger.LogWithColor("This is MGmod", LogTextColor.Red);
         await configSettingServices.ModSetting();
+        
+        // BuffPatchState 由 ConfigSettingServices 根据最终有效配置赋值：
+		// BuffsWeapon = Config.Buffs.BuffsWeapon && Globals.Buffs.BuffsWeapon;
+		// BuffsArmor  = Config.Buffs.BuffsArmor  && Globals.Buffs.BuffsArmor;
+		var configSetting = configSettingServices.GetConfigSetting();
+		var globalsSetting = configSettingServices.GetGlobalsSetting();
+
+		if (configSetting?.Buffs != null && globalsSetting?.Buffs != null)
+		{
+			BuffPatchState.BuffsWeapon =
+				configSetting.Buffs.BuffsWeapon && globalsSetting.Buffs.BuffsWeapon;
+
+			BuffPatchState.BuffsArmor =
+				configSetting.Buffs.BuffsArmor && globalsSetting.Buffs.BuffsArmor;
+		}
+
+		if (BuffPatchState.BuffsWeapon || BuffPatchState.BuffsArmor)
+		{
+			var method = AccessTools.Method(typeof(RepairService), "ShouldBuffItem");
+			if (method == null)
+			{
+				// 可选：记录错误，避免 SPT 更新后静默失效
+				return;
+			}
+
+			var harmony = new Harmony("com.marecgents.tarkovmod.mgmod.buffprogress");
+			harmony.Patch(
+				method,
+				transpiler: new HarmonyMethod(
+					typeof(RepairServiceBuffProgressPatch),
+					nameof(RepairServiceBuffProgressPatch.Transpiler)));
+		}
     }
 }
 

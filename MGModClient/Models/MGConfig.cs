@@ -11,14 +11,14 @@ namespace MGModClient.Models;
 /// </summary>
 public class MGConfig
 {
-    public BotConfig Bot { get; set; } = new();
-    public ConfigDomain Config { get; set; } = new();
-    public GlobalsConfig Globals { get; set; } = new();
-    public HideoutConfig Hideout { get; set; } = new();
-    public LocationsConfig Locations { get; set; } = new();
-    public TemplatesConfig Templates { get; set; } = new();
-    public TradersConfig Traders { get; set; } = new();
-    public MGCustomConfig MGCustom { get; set; } = new();
+    public MGModConfig_Bot Bot { get; set; }
+    public MGModConfig_Config Config { get; set; }
+    public MGModConfig_Globals Globals { get; set; }
+    public MGModConfig_Hideout Hideout { get; set; }
+    public MGModConfig_Locations Locations { get; set; }
+    public MGModConfig_Templates Templates { get; set; }
+    public MGModConfig_Traders Traders { get; set; }
+    public MGModConfig_MGCustom MGCustom { get; set; }
     public string saveTime { get; set; } = "";
 
     /// <summary>从磁盘反序列化的模型复制到本实例（字段级赋值）。</summary>
@@ -39,52 +39,50 @@ public class MGConfig
 
 // ---- 8 域（与服务端 ConfigSettingType 逐字段对齐）----
 
-public class BotConfig
+public class MGModConfig_Bot
 {
     public int AIHealth { get; set; }
-    public BotSystemConfig BotSystem { get; set; }
+
+    public MGModConfig_Bot_BotSystem BotSystem { get; set; }
 }
 
-public class BotSystemConfig
+public class MGModConfig_Bot_BotSystem
 {
-    public BotBrainConfig BotBrain { get; set; }
+    public MGModConfig_Bot_BotSystem_BotBrain BotBrain { get; set; }
     public string EquipmentQuality { get; set; }
-    public bool BotNameAdd { get; set; }
 }
 
-public class BotBrainConfig
+public class MGModConfig_Bot_BotSystem_BotBrain
 {
     public bool enable { get; set; }
-    public string type { get; set; }
+    public string type { get; set; } // default 或 自定义
     public Dictionary<string, string> customBotBrain { get; set; }
 }
 
-public class ConfigDomain
+public class MGModConfig_Config
 {
     public string AirdropType { get; set; }
-    public int AISpawnNumber { get; set; }
-    public RaidDefaultConfig RaidDefault { get; set; }
-    public EnableValueInt ReturnChance { get; set; }
+    public MGModConfig_Config_RaidDefault RaidDefault { get; set; }
+    public EnableValueInt ReturnChance { get; set; } // string | double
     public bool BuyFoundInRaid { get; set; }
-    public LootMultipleConfig LootMultiple { get; set; }
+    public MGModConfig_Config_LootMultiple LootMultiple { get; set; }
     public bool RandomContainer { get; set; }
-    public EnableValueInt USECRate { get; set; }
     public bool Sell100 { get; set; }
     public bool SellFast { get; set; }
     public bool SellOptimize { get; set; }
     public bool SellNew { get; set; }
     public bool NoBlackList { get; set; }
-    public BuffsConfig Buffs { get; set; }
-    public EnableValueInt UpdateTime { get; set; }
-    public WeatherSettingsConfig WeatherSettings { get; set; }
+    public MGModConfig_Config_Buffs Buffs { get; set; }
+    public EnableValueInt UpdateTime { get; set; } // string | int
+    public MGModConfig_Config_WeatherSettings WeatherSettings { get; set; }
     public bool NoLostonDeath { get; set; }
     public bool ScavEquipmentOptimize { get; set; }
-    public ConfigBotSystemConfig BotSystem { get; set; }
+    public MGModConfig_Config_BotSystem BotSystem { get; set; }
     public Dictionary<string, bool> GiftsAdd { get; set; }
-    public HideoutSystemConfig HideoutSystem { get; set; }
+    public MGModConfig_Config_HideoutSystem HideoutSystem { get; set; }
 }
 
-public class RaidDefaultConfig
+public class MGModConfig_Config_RaidDefault
 {
     public bool enable { get; set; }
     public string aiAmount { get; set; }
@@ -97,41 +95,42 @@ public class RaidDefaultConfig
     public bool randomTime { get; set; }
 }
 
-public class LootMultipleConfig
+public class MGModConfig_Config_LootMultiple
 {
     public int Container { get; set; }
     public int Ground { get; set; }
 }
 
-public class BuffsConfig
+public class MGModConfig_Config_Buffs
 {
     public bool BuffsWeapon { get; set; }
     public bool BuffsArmor { get; set; }
 }
 
-public class WeatherSettingsConfig
+public class MGModConfig_Config_WeatherSettings
 {
     public string mode { get; set; }
-    public WeatherConfig clouds { get; set; }
-    public WeatherConfig windSpeed { get; set; }
+    public MGModConfig_Config_Weather clouds { get; set; }
+    public MGModConfig_Config_Weather windSpeed { get; set; }
     public MinMax<double> rainIntensity { get; set; }
-    public WeatherConfig rain { get; set; }
-    public WeatherConfig fog { get; set; }
+    public MGModConfig_Config_Weather rain { get; set; }
+    public MGModConfig_Config_Weather fog { get; set; }
 }
 
-public class WeatherConfig
+public class MGModConfig_Config_Weather
 {
     public string type { get; set; }
     public List<double> values { get; set; }
     public List<double> weights { get; set; }
 }
 
-public class ConfigBotSystemConfig
+public class MGModConfig_Config_BotSystem
 {
+    public bool BotNameAdd { get; set; }
     public string PmcWavesOptimize { get; set; }
 }
 
-public class HideoutSystemConfig
+public class MGModConfig_Config_HideoutSystem
 {
     public EnableValueAny<int> CultistCircleTime { get; set; }
     public EnableValueAny<MinMax<double>> CultistCultistLevel { get; set; }
@@ -139,7 +138,7 @@ public class HideoutSystemConfig
     public EnableValueAny<int> BonusTimeThreshold { get; set; }
 }
 
-public class GlobalsConfig
+public class MGModConfig_Globals
 {
     public bool EscapeNoTimeLimit { get; set; }
     public bool FleaMarketOpenLevel { get; set; }
@@ -147,34 +146,33 @@ public class GlobalsConfig
     public bool ScavOptimize { get; set; }
     public bool LowTaxRate { get; set; }
     public int SellNumber { get; set; }
-    public LoadSpeedConfig LoadSpeed { get; set; }
+    public MGModConfig_Globals_LoadSpeed LoadSpeed { get; set; }
     public bool SuperHero { get; set; }
-    public LootMultiplierConfig LootMultiplier { get; set; }
+    public MGModConfig_Globals_LootMultiplier LootMultiplier { get; set; }
     public bool ArmorRepairPerfect { get; set; }
-    public GlobalsBuffsConfig Buffs { get; set; }
+    public MGModConfig_Globals_Buffs Buffs { get; set; }
     public bool ExpOptimize { get; set; }
 }
 
-public class LoadSpeedConfig
+public class MGModConfig_Globals_LoadSpeed
 {
     public string mode { get; set; }
     public double BaseLoadTime { get; set; }
     public double BaseUnloadTime { get; set; }
 }
 
-public class LootMultiplierConfig
+public class MGModConfig_Globals_LootMultiplier
 {
-    public int Value { get; set; }
     public int Global { get; set; }
 }
 
-public class GlobalsBuffsConfig
+public class MGModConfig_Globals_Buffs
 {
     public bool BuffsWeapon { get; set; }
     public bool BuffsArmor { get; set; }
 }
 
-public class HideoutConfig
+public class MGModConfig_Hideout
 {
     public EnableValueDouble BuildTime { get; set; }
     public EnableValueDouble ProductTime { get; set; }
@@ -182,27 +180,29 @@ public class HideoutConfig
     public bool UpgradeNoLimit { get; set; }
     public EnableValueInt BonusesLevel { get; set; }
     public bool NoNeedsFuel { get; set; }
-    public QteConfig Qte { get; set; }
+    public MGModConfig_Hideout_Qte Qte { get; set; }
 }
 
-public class QteConfig
+public class MGModConfig_Hideout_Qte
 {
     public bool Sucess100 { get; set; }
     public bool NoPunish { get; set; }
     public EnableValueInt RewardMultiple { get; set; }
 }
 
-public class LocationsConfig
+public class MGModConfig_Locations
 {
-    public EnableValueDouble RaidTime { get; set; }
-    public EnableValueDouble BOSSSpwanChance { get; set; }
+    public EnableValueDouble RaidTime { get; set; } // string || int
+    public EnableValueDouble BOSSSpwanChance { get; set; } // string || int
     public bool Pass100 { get; set; }
     public bool Escape100 { get; set; }
+    public int AISpawnNumber { get; set; }
+    public EnableValueInt USECRate { get; set; }
     public Dictionary<string, bool> MapInsurance { get; set; }
-    public LocationsBotSystemConfig BotSystem { get; set; }
+    public MGModConfig_Locations_BotSystem BotSystem { get; set; }
 }
 
-public class LocationsBotSystemConfig
+public class MGModConfig_Locations_BotSystem
 {
     public string ScavWavesOptimize { get; set; }
     public bool MapRefershConfig { get; set; }
@@ -210,19 +210,19 @@ public class LocationsBotSystemConfig
     public string MapBotDifficulty { get; set; }
 }
 
-public class TemplatesConfig
+public class MGModConfig_Templates
 {
     public bool Examined { get; set; }
     public bool WeaponFilter { get; set; }
     public int AmmoStack { get; set; }
     public bool AmmoInfo { get; set; }
-    public Dictionary<string, ContainerExpandsConfig> ContainerExpand { get; set; }
-    public SafesConfig Safes { get; set; }
+    public Dictionary<string, MGModConfig_Templates_ContainerExpands> ContainerExpand { get; set; }
+    public MGModConfig_Templates_Safes Safes { get; set; }
     public int MoneyStack { get; set; }
-    public BackpackConfig Backpack { get; set; }
-    public ArmorHelmetConfig Armor { get; set; }
-    public ArmorHelmetConfig Helmet { get; set; }
-    public EquipmentPlateConfig EquipmentPlate { get; set; }
+    public MGModConfig_Templates_Backpack Backpack { get; set; }
+    public MGModConfig_Templates_ArmorHelmet Armor { get; set; }
+    public MGModConfig_Templates_Helmet Helmet { get; set; }
+    public MGModConfig_Templates_EquipmentPlate EquipmentPlate { get; set; }
     public bool KeysDurability { get; set; }
     public int MedcDurability { get; set; }
     public bool WeaponNoLost { get; set; }
@@ -230,11 +230,11 @@ public class TemplatesConfig
     public int MagazineCapacity { get; set; }
     public bool T7ThermalImaging { get; set; }
     public bool ResetFree { get; set; }
-    public QuestSystemConfig QuestSystem { get; set; }
+    public MGModConfig_Templates_QuestSystem QuestSystem { get; set; }
     public bool PMCRoar { get; set; }
 }
 
-public class ContainerExpandsConfig
+public class MGModConfig_Templates_ContainerExpands
 {
     public bool enable { get; set; }
     public string Name { get; set; }
@@ -244,14 +244,14 @@ public class ContainerExpandsConfig
     public bool Filter { get; set; }
 }
 
-public class SafesConfig
+public class MGModConfig_Templates_Safes
 {
     public bool SizeExpand { get; set; }
     public bool Filter { get; set; }
     public bool NoWeight { get; set; }
 }
 
-public class BackpackConfig
+public class MGModConfig_Templates_Backpack
 {
     public bool Filter { get; set; }
     public bool SmallSize { get; set; }
@@ -259,21 +259,28 @@ public class BackpackConfig
     public bool NoWeight { get; set; }
 }
 
-public class ArmorHelmetConfig
+public class MGModConfig_Templates_ArmorHelmet
 {
     public bool Filter { get; set; }
+
+    // public int Durability { get; set; }
     public bool NoBuff { get; set; }
     public bool NoWeight { get; set; }
 }
 
-public class EquipmentPlateConfig
+public class MGModConfig_Templates_Helmet : MGModConfig_Templates_ArmorHelmet
+{
+    public bool FaceCover { get; set; }
+}
+
+public class MGModConfig_Templates_EquipmentPlate
 {
     public int Durability { get; set; }
     public bool NoBuff { get; set; }
     public bool NoWeight { get; set; }
 }
 
-public class QuestSystemConfig
+public class MGModConfig_Templates_QuestSystem
 {
     public bool Quest3X4Marker { get; set; }
     public EnableValueAny<double> QuestValue { get; set; }
@@ -283,13 +290,13 @@ public class QuestSystemConfig
     public bool QuestKillIgnoreAIType { get; set; }
 }
 
-public class TradersConfig
+public class MGModConfig_Traders
 {
-    public EnableValueInt InsuranceTime { get; set; }
-    public EnableValueDouble InsuranceCost { get; set; }
+    public EnableValueInt InsuranceTime { get; set; } // string || int
+    public EnableValueDouble InsuranceCost { get; set; } // string || double
 }
 
-public class MGCustomConfig
+public class MGModConfig_MGCustom
 {
     public bool CustomTrader { get; set; }
     public bool CustomItem { get; set; }
@@ -298,17 +305,16 @@ public class MGCustomConfig
     public bool CustomBoss { get; set; }
     public bool KeyClassfy { get; set; }
     public bool SyncFlea { get; set; }
-    public SeasonalActivityConfig SeasonalActivity { get; set; }
+    public MGModConfig_MGCustom_SeasonalActivity SeasonalActivity { get; set; }
 }
 
-public class SeasonalActivityConfig
+public class MGModConfig_MGCustom_SeasonalActivity
 {
     public bool enable { get; set; }
     public Dictionary<string, bool> AcitvitiesSwitch { get; set; }
     public Dictionary<string, bool> NewActivitiesSwitch { get; set; }
 }
 
-/// <summary>EnableValue 双值模型（enable + value，与桌面版同构）。</summary>
 public class EnableValueInt
 {
     public bool enable { get; set; }
@@ -327,7 +333,6 @@ public class EnableValueBool
     public bool value { get; set; }
 }
 
-/// <summary>EnableValue 通用模型（enable + 任意值类型，与桌面版/服务端同构）。</summary>
 public class EnableValueAny<T>
 {
     public bool enable { get; set; }

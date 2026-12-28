@@ -70,7 +70,7 @@ public class HideoutServer(
             AddProductionToHideout(production);
         }
     }
-    private Requirement ConvertRequirement(MongoId itemId,RequirementItemProperty requirementItem)
+    public Requirement ConvertRequirement(MongoId itemId,RequirementItemProperty requirementItem)
     {
         Requirement requirement = new Requirement();
         requirement.Type = requirementItem.Type;
@@ -115,7 +115,7 @@ public class HideoutServer(
         return requirement;
     }
 
-    private bool IsProductionPresent(MongoId productionId)
+    public bool IsProductionPresent(MongoId productionId)
     {
         var hideout = GetHideout();
         foreach (var recipe in hideout.Production.Recipes)
@@ -128,7 +128,7 @@ public class HideoutServer(
         return false;
     }
     
-    private void SetConstructionTime(double value)
+    public void SetConstructionTime(double value)
     {
         var Hideout = databaseServices.GetHideouts();
         foreach(var area in Hideout.Areas)
@@ -142,7 +142,7 @@ public class HideoutServer(
             }
         }
     }
-    private void SetProductionTime(double value)
+    public void SetProductionTime(double value)
     {
         var Hideout = databaseServices.GetHideouts();
         foreach(var product in Hideout.Production.Recipes)
@@ -153,7 +153,7 @@ public class HideoutServer(
             }
         }
     }
-    private void SetScavecaseTime(double value)
+    public void SetScavecaseTime(double value)
     {
         var Hideout = databaseServices.GetHideouts();
         foreach(var scavcase in Hideout.Production.ScavRecipes)
@@ -164,79 +164,112 @@ public class HideoutServer(
             }
         }
     }
-    private void SetUpgradeNoLimit()
+    public void SetUpgradeNoLimit()
     {
         var Hideout = databaseServices.GetHideouts();
         foreach(var area in Hideout.Areas)
         {
             foreach(var n in area.Stages.Keys)
             {
-                area.Stages[n].Requirements = [];
+                area.Stages[n].Requirements.Clear();
+                foreach (var improvement in area.Stages[n].Improvements)
+                {
+                    improvement.Requirements.Clear();
+                }
             }
+            area.Requirements.Clear();
         }
     }
-    private void SetBonusesLevel(int value)
+    public void SetBonusesLevel(int value)
     {
-        List<String> RealValue = [
-            "EnergyRegeneration", 
+        var multiplier = value switch
+        {
+            1 => 1.0,
+            2 => 2.0,
+            3 => 5.0,
+            _ => 10.0
+        };
+
+        if (multiplier == 1.0)
+        {
+            return;
+        }
+        
+        // 只放大数值型加成；解锁类、TextBonus、AdditionalSlots 等保持原值
+        var numericBonusTypes = new HashSet<string>
+        {
+            "EnergyRegeneration",
             "HydrationRegeneration",
             "HealthRegeneration",
-            "MaximumEnergyReserve",
-            "StashSize",
-        ];
-        List<String> AddPercent = [
-            "DebuffEndDelay",
             "ExperienceRate",
-            "SkillGroupLevelingBoost",
             "QuestMoneyReward",
+            "ScavCooldownTimer",
+            "SkillLevelingBoost",
+            "SkillGroupLevelingBoost",
+            "DebuffEndDelay",
+            "RagfairCommission",
+            "InsuranceReturnTime",
+            "FuelConsumption",
             "RepairWeaponBonus",
             "RepairArmorBonus",
-        ];
-        List<String> ReducePercent = [
-            "FuelConsumption",
-            "ScavCooldownTimer",
-            "InsuranceReturnTime",
-            "RagfairCommission",
-        ];
-        List<String> PassItem = [
-            "AdditionalSlots",
-            "UnlockWeaponModification",
-            "UnlockWeaponRepair",
-            "UnlockArmorRepair",
-            "TextBonus",
-        ];
-
-        List<double> TimesValue = [1, 2, 5, 10];
-        List<double> AddorReducePercent = [0, 10, 20, 50];
+            "MaximumEnergyReserve",
+            "StashSize",
+            "StashRows"
+        };
         
-        var Hideout = databaseServices.GetHideouts();
-        foreach(var area in Hideout.Areas)
+        double ScaleBonus(string? type, double originalValue)
         {
-            foreach(var n in area.Stages.Keys)
+            if (type == null || !numericBonusTypes.Contains(type))
             {
-                foreach (var bonus in area.Stages[n].Bonuses)
+                return originalValue;
+            }
+
+            return originalValue * multiplier;
+        }
+        
+        var hideout = databaseServices.GetHideouts();
+
+        foreach (var area in hideout.Areas)
+        {
+            foreach (var stage in area.Stages.Values)
+            {
+                // 阶段本身的加成
+                if (stage.Bonuses != null)
                 {
-                    if (RealValue.Contains(bonus.Type.ToString()))
+                    foreach (var bonus in stage.Bonuses)
                     {
-                        bonus.Value *= TimesValue[value-1];
+                        if (bonus.Value is not double originalValue)
+                        {
+                            continue;
+                        }
+
+                        var type = bonus.Type?.ToString();
+                        bonus.Value = ScaleBonus(type, originalValue);
                     }
-                    else if (AddPercent.Contains(bonus.Type.ToString()))
+                }
+
+                // SPT 5.0 新增：Improvements 下的加成
+                if (stage.Improvements != null)
+                {
+                    foreach (var improvement in stage.Improvements)
                     {
-                        bonus.Value += AddorReducePercent[value-1];
-                    }
-                    else if (ReducePercent.Contains(bonus.Type.ToString()))
-                    {
-                        bonus.Value -= AddorReducePercent[value-1];
-                    }
-                    else if (PassItem.Contains(bonus.Type.ToString()))
-                    {
-                        continue;
+                        if (improvement.Bonuses == null)
+                        {
+                            continue;
+                        }
+
+                        foreach (var improvementBonus in improvement.Bonuses)
+                        {
+                            improvementBonus.Value = ScaleBonus(
+                                improvementBonus.Type,
+                                improvementBonus.Value);
+                        }
                     }
                 }
             }
         }
     }
-    private void SetNoNeedsFuel()
+    public void SetNoNeedsFuel()
     {
         var Hideout = databaseServices.GetHideouts();
         foreach(var area in Hideout.Areas)
@@ -244,7 +277,7 @@ public class HideoutServer(
             area.NeedsFuel = false;
         }
     }
-    private void SetQteSucess100()
+    public void SetQteSucess100()
     {
         var Hideout = databaseServices.GetHideouts();
         foreach (var qte in Hideout.Qte)
@@ -259,7 +292,7 @@ public class HideoutServer(
             }
         }
     }
-    private void SetQteNoPunish()
+    public void SetQteNoPunish()
     {
         var Hideout = databaseServices.GetHideouts();
         foreach (var qte in Hideout.Qte)
@@ -273,7 +306,7 @@ public class HideoutServer(
             }
         }
     }
-    private void SetQteRewardMultiple(int value)
+    public void SetQteRewardMultiple(int value)
     {
         var Hideout = databaseServices.GetHideouts();
         foreach (var qte in Hideout.Qte)
@@ -285,54 +318,6 @@ public class HideoutServer(
                     levelMultiplier.MultiplierValue *= value;
                 }
             }
-        }
-    }
-    public void MGmodHideout(MGModConfig_Hideout HideoutSetting)
-    {
-        // 功能：藏身处升级时间 BuildTime
-        if (HideoutSetting.BuildTime.enable)
-        {
-            SetConstructionTime(HideoutSetting.BuildTime.value);
-        }
-        // 功能：藏身处生产时间 ProductTime
-        if (HideoutSetting.ProductTime.enable)
-        {
-            SetProductionTime(HideoutSetting.ProductTime.value);
-        }
-        // 功能：Scav宝箱
-        if (HideoutSetting.ScavCaseTime.enable)
-        {
-            SetScavecaseTime(HideoutSetting.ScavCaseTime.value);
-        }
-        // 功能：藏身处升级无限制 UpgradeNoLimit
-        if (HideoutSetting.UpgradeNoLimit)
-        {
-            SetUpgradeNoLimit();
-        }
-        // 功能：藏身处区域加成等级 BonusesLevel
-        if (HideoutSetting.BonusesLevel.enable)
-        {
-            SetBonusesLevel(HideoutSetting.BonusesLevel.value);
-        }
-        // 功能：藏身处区域无需供电 NoNeedsFuel
-        if (HideoutSetting.NoNeedsFuel)
-        {
-            SetNoNeedsFuel();
-        }
-        // 功能：健身房锻炼百分百成功 Sucess100
-        if (HideoutSetting.Qte.Sucess100)
-        {
-            SetQteSucess100();
-        }
-        // 功能：健身房锻炼无惩罚 NoPunish
-        if (HideoutSetting.Qte.NoPunish)
-        {
-            SetQteNoPunish();
-        }
-        // 功能：健身房锻炼奖励倍率 RewardMultiple
-        if (HideoutSetting.Qte.RewardMultiple.enable)
-        {
-            SetQteRewardMultiple(HideoutSetting.Qte.RewardMultiple.value);
         }
     }
 }

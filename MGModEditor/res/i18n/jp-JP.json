@@ -81,6 +81,8 @@
     "Map.Streets": "ストリート",
     "Map.Woods": "森",
     "Map.Labyrinth": "The Labyrinth",
+    "Map.Icebreaker": "Icebreaker",
+    "Map.TerminalUi": "Terminal",
     "Desc.AiHealth": "レイド内の全AI（Scav/ボス/PMC）の基礎体力倍率を調整します。値が高いほど倒しにくくなります。",
     "Desc.AiSpawnNumber": "レイド内のAI出現上限を調整します。画面内の敵の密度に影響します。",
     "Desc.USECRatio": "レイド内のUSECとBearのPMC出現比率を調整します。",
@@ -125,6 +127,8 @@
     "Desc.Map.Streets": "有効にすると、Streets of Tarkovで失ったアイテムが保険で返還される可能性があります。",
     "Desc.Map.Woods": "有効にすると、Woodsで失ったアイテムが保険で返還される可能性があります。",
     "Desc.Map.Labyrinth": "有効にすると、The Labyrinthで失ったアイテムが保険で返還される可能性があります。",
+    "Desc.Map.Icebreaker": "有効にすると、Icebreakerで失ったアイテムが保険で返還される可能性があります。",
+    "Desc.Map.TerminalUi": "有効にすると、Terminalで失ったアイテムが保険で返還される可能性があります。",
     "HeaderDesc.AI": "AI関連の設定：体力、出現数、陣営比率、名前プール、PMCの行動。",
     "HeaderDesc.DefaultOptions": "レイドのデフォルト設定をカスタマイズ：AI数、難易度、ボス、Scavの行動。",
     "HeaderDesc.Raid": "レイド時間、ボス出現、エアドロップ、脱出、Scav関連の設定。",
@@ -522,6 +526,19 @@
     "KeycardHolderCase": "カードケース",
     "KeyTool": "キーツール",
     "MoneyCase": "マネーケース",
+    "LuckyDeveloperJunkBox": "Lucky DEVELOPER ジャンクボックス",
+    "KeysCase": "キーケース",
+    "DiscordToolbox": "ツールボックス（Discord バージョン）",
+    "TwitchRareDogtagCase": "レアな Twitch ドッグタグケース",
+    "LouiPeetonDeluxeWallet": "Loui Peeton デラックスウォレット",
+    "HotRodBeverageCoolerBag": "Hot Rod beverage cooler bag",
+    "NutCan": "Nut can",
+    "PosterTube": "ポスターチューブ",
+    "SheefGGPiggyBank": "SheefGG の貯金箱",
+    "DocumentsCase2": "ドキュメントケース",
+    "MedicineCase2": "医薬品ケース",
+    "WeaponCase2": "ウェポンケース",
+    "ItemCase2": "アイテムケース",
     "Desc.BallisticPlateCase": "防弾プレート用のコンテナ。拡張を有効にするとグリッドサイズをカスタマイズできます。",
     "Desc.GingyKeychain": "鍵や装飾品用のキーチェーン。拡張を有効にするとグリッドサイズをカスタマイズできます。",
     "Desc.HolodilnickThermalBag": "医薬品や食料用の保温バッグ。拡張を有効にするとグリッドサイズをカスタマイズできます。",
@@ -544,7 +561,20 @@
     "Desc.SimpleWallet": "通貨用のシンプルな財布。拡張を有効にするとグリッドサイズをカスタマイズできます。",
     "Desc.KeycardHolderCase": "アクセスキーカード用ホルダー。拡張を有効にするとグリッドサイズをカスタマイズできます。",
     "Desc.KeyTool": "鍵収納用のキーツール。拡張を有効にするとグリッドサイズをカスタマイズできます。",
-    "Desc.MoneyCase": "通貨用のケース。拡張を有効にするとグリッドサイズをカスタマイズできます。"
+    "Desc.MoneyCase": "通貨用のケース。拡張を有効にするとグリッドサイズをカスタマイズできます。",
+    "Desc.LuckyDeveloperJunkBox": "ジャンクや素材用のジャンクボックス。拡張を有効にするとグリッドサイズをカスタマイズできます。",
+    "Desc.KeysCase": "鍵を収納する専用ケース。拡張を有効にするとグリッドサイズをカスタマイズできます。",
+    "Desc.DiscordToolbox": "Discord 版のツールボックス。工具や修理パーツを収納できます。拡張を有効にするとグリッドサイズをカスタマイズできます。",
+    "Desc.TwitchRareDogtagCase": "レアな Twitch ドッグタグ用のコレクションケース。拡張を有効にするとグリッドサイズをカスタマイズできます。",
+    "Desc.LouiPeetonDeluxeWallet": "通貨を収納するデラックスウォレット。拡張を有効にするとグリッドサイズをカスタマイズできます。",
+    "Desc.HotRodBeverageCoolerBag": "飲み物を冷やすための保温バッグ。拡張を有効にするとグリッドサイズをカスタマイズできます。",
+    "Desc.NutCan": "ナットや金物用の金属缶。拡張を有効にするとグリッドサイズをカスタマイズできます。",
+    "Desc.PosterTube": "ポスターや巻物を収納する筒。拡張を有効にするとグリッドサイズをカスタマイズできます。",
+    "Desc.SheefGGPiggyBank": "SheefGG デザインの貯金箱。通貨を収納できます。拡張を有効にするとグリッドサイズをカスタマイズできます。",
+    "Desc.DocumentsCase2": "書類や証明書用のケース。拡張を有効にするとグリッドサイズをカスタマイズできます。",
+    "Desc.MedicineCase2": "医療用品用のケース。拡張を有効にするとグリッドサイズをカスタマイズできます。",
+    "Desc.WeaponCase2": "武器用のケース。拡張を有効にするとグリッドサイズをカスタマイズできます。",
+    "Desc.ItemCase2": "様々なアイテム用のケース。拡張を有効にするとグリッドサイズをカスタマイズできます。"
   },
   "Home": {
     "Hero.Title": "MG Editor",
@@ -553,7 +583,6 @@
     "Hero.Credit": "MarecGents & MG Studio"
   }
 }
-
 
 
 

@@ -25,7 +25,6 @@ public class MGModConfig_Bot_BotSystem
 {
     public MGModConfig_Bot_BotSystem_BotBrain BotBrain {get; set;}
     public string EquipmentQuality { get; set; }
-    public bool BotNameAdd { get; set; }
 }
 
 public class MGModConfig_Bot_BotSystem_BotBrain
@@ -38,13 +37,11 @@ public class MGModConfig_Bot_BotSystem_BotBrain
 public class MGModConfig_Config
 {
     public string AirdropType { get; set; }
-    public int AISpawnNumber { get; set; }
     public MGModConfig_Config_RaidDefault RaidDefault {  get; set; }
     public EnableValueInt ReturnChance {  get; set; }  // string | double
     public bool BuyFoundInRaid { get; set; }
     public  MGModConfig_Config_LootMultiple LootMultiple {  get; set; }
     public bool RandomContainer { get; set; }
-    public EnableValueInt USECRate {  get; set; }
     public bool Sell100 {  get; set; }
     public bool SellFast {  get; set; }
     public bool SellOptimize {  get; set; }
@@ -104,6 +101,7 @@ public class MGModConfig_Config_Weather
 
 public class MGModConfig_Config_BotSystem
 {
+    public bool  BotNameAdd { get; set; }
     public string PmcWavesOptimize  { get; set; }
 }
 
@@ -139,7 +137,6 @@ public class MGModConfig_Globals_LoadSpeed
 
 public class MGModConfig_Globals_LootMultiplier
 {
-    public int Value { get; set; }
     public int Global { get; set; }
 }
 
@@ -173,6 +170,8 @@ public class MGModConfig_Locations
     public EnableValueDouble BOSSSpwanChance { get; set; } // string || int
     public bool Pass100 { get; set; }
     public bool Escape100 { get; set; }
+    public int AISpawnNumber { get; set; }
+    public EnableValueInt USECRate { get; set; }
     public Dictionary<string, bool> MapInsurance { get; set; }
     public MGModConfig_Locations_BotSystem BotSystem { get; set; }
 }

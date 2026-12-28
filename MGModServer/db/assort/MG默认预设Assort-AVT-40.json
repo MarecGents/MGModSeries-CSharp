@@ -1,0 +1,60 @@
+﻿{
+  "assort": [
+    {
+      "_id": "64c397208427c75665190df1",
+      "_tpl": "6410733d5dd49d77bd07847e",
+      "parentId": "hideout",
+      "slotId": "hideout",
+      "upd": {
+        "UnlimitedCount": true,
+        "StackObjectsCount": 9999999
+      }
+    },
+    {
+      "_id": "64c397208427c75665190df2",
+      "_tpl": "6410745d5dd49d77bd078485",
+      "parentId": "64c397208427c75665190df1",
+      "slotId": "mod_stock"
+    },
+    {
+      "_id": "64c397208427c75665190df3",
+      "_tpl": "6410758c857473525b08bb77",
+      "parentId": "64c397208427c75665190df1",
+      "slotId": "mod_barrel"
+    },
+    {
+      "_id": "64c397208427c75665190df4",
+      "_tpl": "64119d1f2c6d6f921a0929f8",
+      "parentId": "64c397208427c75665190df3",
+      "slotId": "mod_muzzle"
+    },
+    {
+      "_id": "64c397208427c75665190df5",
+      "_tpl": "64119d672c6d6f921a0929fb",
+      "parentId": "64c397208427c75665190df4",
+      "slotId": "mod_sight_front"
+    },
+    {
+      "_id": "64c397208427c75665190df6",
+      "_tpl": "64119d90dcf48d656f0aa275",
+      "parentId": "64c397208427c75665190df3",
+      "slotId": "mod_sight_rear"
+    },
+    {
+      "_id": "64c397208427c75665190df7",
+      "_tpl": "64119cdbdcf48d656f0aa272",
+      "parentId": "64c397208427c75665190df1",
+      "slotId": "mod_reciever"
+    },
+    {
+      "_id": "64c397208427c75665190df8",
+      "_tpl": "641074a07fd350b98c0b3f96",
+      "parentId": "64c397208427c75665190df1",
+      "slotId": "mod_magazine"
+    }
+  ],
+  "price": 150000,
+  "loyal_level_items": 1,
+  "currency": "5449016a4bdc2d6f028b456f",
+  "traderId": "8ef5b2eff000000000000000"
+}

@@ -1,0 +1,102 @@
+﻿  {
+  "assort": [
+    {
+      "_id": "657eb3773271d8578610fe29",
+      "_tpl": "65290f395ae2ae97b80fdf2d",
+      "parentId": "hideout",
+      "slotId": "hideout",
+      "upd": {
+        "UnlimitedCount": true,
+        "StackObjectsCount": 9999999
+      }
+    },
+    {
+      "_id": "657eb3773271d8578610fe2a",
+      "_tpl": "652911675ae2ae97b80fdf3c",
+      "parentId": "657eb3773271d8578610fe29",
+      "slotId": "mod_pistol_grip"
+    },
+    {
+      "_id": "657eb3773271d8578610fe2b",
+      "_tpl": "65293c38fc460e50a509cb25",
+      "parentId": "657eb3773271d8578610fe29",
+      "slotId": "mod_magazine"
+    },
+    {
+      "_id": "657eb3773271d8578610fe2c",
+      "_tpl": "6529119424cbe3c74a05e5bb",
+      "parentId": "657eb3773271d8578610fe29",
+      "slotId": "mod_reciever"
+    },
+    {
+      "_id": "657eb3773271d8578610fe2d",
+      "_tpl": "6567e751a715f85433025998",
+      "parentId": "657eb3773271d8578610fe2c",
+      "slotId": "mod_scope"
+    },
+    {
+      "_id": "657eb3773271d8578610fe2e",
+      "_tpl": "6567e7681265c8a131069b0f",
+      "parentId": "657eb3773271d8578610fe2d",
+      "slotId": "mod_scope"
+    },
+    {
+      "_id": "657eb3773271d8578610fe2f",
+      "_tpl": "652910565ae2ae97b80fdf35",
+      "parentId": "657eb3773271d8578610fe2c",
+      "slotId": "mod_barrel"
+    },
+    {
+      "_id": "657eb3773271d8578610fe30",
+      "_tpl": "6529113b5ae2ae97b80fdf39",
+      "parentId": "657eb3773271d8578610fe2f",
+      "slotId": "mod_muzzle"
+    },
+    {
+      "_id": "657eb3773271d8578610fe31",
+      "_tpl": "652911e650dc782999054b9d",
+      "parentId": "657eb3773271d8578610fe30",
+      "slotId": "mod_muzzle"
+    },
+    {
+      "_id": "657eb3773271d8578610fe32",
+      "_tpl": "652910bc24cbe3c74a05e5b9",
+      "parentId": "657eb3773271d8578610fe2f",
+      "slotId": "mod_gas_block"
+    },
+    {
+      "_id": "657eb3773271d8578610fe33",
+      "_tpl": "652910ef50dc782999054b97",
+      "parentId": "657eb3773271d8578610fe2c",
+      "slotId": "mod_handguard"
+    },
+    {
+      "_id": "657eb3773271d8578610fe34",
+      "_tpl": "6529348224cbe3c74a05e5c4",
+      "parentId": "657eb3773271d8578610fe29",
+      "slotId": "mod_stock_000"
+    },
+    {
+      "_id": "657eb3773271d8578610fe35",
+      "_tpl": "6529366450dc782999054ba0",
+      "parentId": "657eb3773271d8578610fe34",
+      "slotId": "mod_stock"
+    },
+    {
+      "_id": "657eb3773271d8578610fe36",
+      "_tpl": "6529370c405a5f51dd023db8",
+      "parentId": "657eb3773271d8578610fe35",
+      "slotId": "mod_stock_000"
+    },
+    {
+      "_id": "657eb3773271d8578610fe37",
+      "_tpl": "6529109524cbe3c74a05e5b7",
+      "parentId": "657eb3773271d8578610fe29",
+      "slotId": "mod_charge"
+    }
+  ],
+  "price": 200000,
+  "loyal_level_items": 1,
+  "currency": "5449016a4bdc2d6f028b456f",
+  "traderId": "8ef5b2eff000000000000000"
+}

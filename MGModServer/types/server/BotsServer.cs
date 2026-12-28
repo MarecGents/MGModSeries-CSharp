@@ -11,8 +11,7 @@ namespace _MGMod.types.server;
 
 [Injectable(TypePriority = OnLoadOrder.Preload + 1)]
 public class BotsServer(
-    DatabaseServices databaseServices,
-    MGUtils mGUtils
+    DatabaseServices databaseServices
     )
 {
     public BotTable GetBots()
@@ -36,41 +35,24 @@ public class BotsServer(
         {
             if( string.IsNullOrEmpty(botType) || key == botType)
             {
-                var bodyPart = bots.Types[key].BotHealth.BodyParts.ElementAtOrDefault(0);
-				bodyPart.Chest.Max *= rate;
-                bodyPart.Chest.Min *= rate;
-                bodyPart.Head.Max *= rate;
-                bodyPart.Head.Min *= rate;
-                bodyPart.LeftLeg.Max *= rate;
-                bodyPart.LeftLeg.Min *= rate;
-                bodyPart.LeftArm.Max *= rate;
-                bodyPart.LeftArm.Min *= rate;
-                bodyPart.RightLeg.Max *= rate;
-                bodyPart.RightLeg.Min *= rate;
-                bodyPart.RightArm.Max *= rate;
-                bodyPart.RightArm.Min *= rate;
-                bodyPart.Stomach.Max *= rate;
-                bodyPart.Stomach.Min *= rate;
-            }
-        }
-    }
-    public void MGmodBots(MGModConfig_Bot? BotSetting)
-    {
-        // 功能：AI血量 AIHealth
-        if ( BotSetting?.AIHealth != 1)
-        {
-            SetBotsHealth(BotSetting.AIHealth);
-        }
-        
-        // 功能：AI名字池 BotNameAdd
-        if (BotSetting.BotSystem.BotNameAdd)
-        {
-            List<string> botNameList = mGUtils.GetJsonDataFromFile<List<string>>(BotSystemPathsType.PmcNamePath);
-            foreach (var key in new List<string>(["pmcusec", "pmcbear"]))
-            {
-                var botType = GetBot(key);
-                if (botType == null) continue;
-                botType.FirstNames.AddRange(botNameList);
+                // var bodyPart = bots.Types[key].BotHealth.BodyParts.ElementAtOrDefault(0);
+                foreach (var bodyPart in bots.Types[key].BotHealth.BodyParts)
+                {
+                    bodyPart.Chest.Max *= rate;
+                    bodyPart.Chest.Min *= rate;
+                    bodyPart.Head.Max *= rate;
+                    bodyPart.Head.Min *= rate;
+                    bodyPart.LeftLeg.Max *= rate;
+                    bodyPart.LeftLeg.Min *= rate;
+                    bodyPart.LeftArm.Max *= rate;
+                    bodyPart.LeftArm.Min *= rate;
+                    bodyPart.RightLeg.Max *= rate;
+                    bodyPart.RightLeg.Min *= rate;
+                    bodyPart.RightArm.Max *= rate;
+                    bodyPart.RightArm.Min *= rate;
+                    bodyPart.Stomach.Max *= rate;
+                    bodyPart.Stomach.Min *= rate;
+                }
             }
         }
     }

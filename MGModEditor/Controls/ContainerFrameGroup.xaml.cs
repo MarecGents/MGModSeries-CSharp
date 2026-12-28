@@ -1,4 +1,4 @@
-﻿using MGEditor.Models;
+using MGEditor.Models;
 using MGEditor.Resources;
 using MGEditor.Services;
 
@@ -33,6 +33,19 @@ public class ContainerFrameGroup: Control
         { "619cbf9e0a7c3a1a2731940a", Translations.ContainerItemKeycardHolderCase },
         { "59fafd4b86f7745ca07e1232", Translations.ContainerItemKeyTool },
         { "59fb016586f7746d0d4b423a", Translations.ContainerItemMoneyCase },
+        { "5c0a5f6c86f774753654890e", Translations.ContainerItemLuckyDeveloperJunkBox },
+        { "67d3ed3271c17ff82e0a5b0b", Translations.ContainerItemKeysCase },
+        { "688b2dba67bf6fa26c07e918", Translations.ContainerItemDiscordToolbox },
+        { "6937ecc3dbdccab44605fcf0", Translations.ContainerItemTwitchRareDogtagCase },
+        { "6937eccbfd921faceb0dfecd", Translations.ContainerItemLouiPeetonDeluxeWallet },
+        { "6937ecd37713b904480013ac", Translations.ContainerItemHotRodBeverageCoolerBag },
+        { "693bfb50d5c25889e701d444", Translations.ContainerItemNutCan },
+        { "697883474afb9f7de10380ba", Translations.ContainerItemPosterTube },
+        { "69f9d319c906cd16da03b374", Translations.ContainerItemSheefGGPiggyBank },
+        { "6a99780174a5ba1141063ea7", Translations.ContainerItemDocumentsCase2 },
+        { "6a997c025aec2a3abc08b152", Translations.ContainerItemMedicineCase2 },
+        { "6a997c6e21aaf68dc6045d88", Translations.ContainerItemWeaponCase2 },
+        { "6a997ccf7343f4360100abe6", Translations.ContainerItemItemCase2 },
     };
 
     /// <summary>Identifies the <see cref="HeaderText"/> dependency property.</summary>

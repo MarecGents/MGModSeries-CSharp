@@ -81,6 +81,8 @@
     "Map.Streets": "街区",
     "Map.Woods": "森林",
     "Map.Labyrinth": "迷宫",
+    "Map.Icebreaker": "破冰船",
+    "Map.TerminalUi": "码头",
     "Desc.AiHealth": "调整战局内所有 AI（Scav/BOSS/PMC）的基础血量倍率，数值越高越难击杀。",
     "Desc.AiSpawnNumber": "调整战局内 AI 的刷新数量上限，影响同屏敌人的密度。",
     "Desc.USECRatio": "调整战局中 USEC 与 Bear 阵营 PMC 的刷新比例。",
@@ -125,6 +127,8 @@
     "Desc.Map.Streets": "开启后塔科夫街区地图中的物品可回保，死亡或丢弃后由保险返还。",
     "Desc.Map.Woods": "开启后森林地图中的物品可回保，死亡或丢弃后由保险返还。",
     "Desc.Map.Labyrinth": "开启后迷宫地图中的物品可回保，死亡或丢弃后由保险返还。",
+    "Desc.Map.Icebreaker": "开启后破冰船地图中的物品可回保，死亡或丢弃后由保险返还。",
+    "Desc.Map.TerminalUi": "开启后码头地图中的物品可回保，死亡或丢弃后由保险返还。",
     "HeaderDesc.AI": "AI 相关设置：血量、刷新数量、阵营比例、名字池与 PMC 行为。",
     "HeaderDesc.DefaultOptions": "自定义战局默认的 AI 数量、难度、BOSS 与 SCAV 行为。",
     "HeaderDesc.Raid": "战局时长、BOSS 刷新、空投、撤离与 SCAV 相关设置。",
@@ -487,7 +491,7 @@
     "TeaDark": "赭石色"
   },
   "ContainerItem": {
-    "BallisticPlateCase": "Ballistic plate case",
+    "BallisticPlateCase": "防弹插板箱",
     "GingyKeychain": "Gingy钥匙串",
     "HolodilnickThermalBag": "Mr. Holodilnick保温箱",
     "THICCWeaponCase": "THICC武器箱",
@@ -495,7 +499,7 @@
     "WZWallet": "WZ钱包",
     "StreamerItemCase": "主播物品箱",
     "MedicineCase": "医疗物品箱",
-    "SICCPouch": "小型SICC包",
+    "SICCPouch": "SICC 收纳包",
     "LuckyScavJunkBox": "幸运Scav垃圾箱",
     "MagazineCase": "弹匣箱",
     "AmmunitionCase": "弹药箱",
@@ -510,6 +514,19 @@
     "KeycardHolderCase": "钥匙卡收纳盒",
     "KeyTool": "钥匙收纳器",
     "MoneyCase": "钱箱",
+    "LuckyDeveloperJunkBox": "幸运DEVELOPER垃圾箱",
+    "KeysCase": "钥匙箱",
+    "DiscordToolbox": "工具箱 (Discord 限定版)",
+    "TwitchRareDogtagCase": "Twitch 稀有狗牌包",
+    "LouiPeetonDeluxeWallet": "路易伪登豪华钱包",
+    "HotRodBeverageCoolerBag": "热棒饮品保温袋",
+    "NutCan": "螺母罐",
+    "PosterTube": "海报筒",
+    "SheefGGPiggyBank": "SheefGG存钱罐",
+    "DocumentsCase2": "文件包",
+    "MedicineCase2": "医疗物品箱",
+    "WeaponCase2": "武器箱",
+    "ItemCase2": "物品箱",
     "Desc.BallisticPlateCase": "存放防弹插板的箱子。开启扩容后可自定义格子宽高。",
     "Desc.GingyKeychain": "存放钥匙与挂饰的钥匙链。开启扩容后可自定义格子宽高。",
     "Desc.HolodilnickThermalBag": "存放药品与食物的保温袋。开启扩容后可自定义格子宽高。",
@@ -532,7 +549,20 @@
     "Desc.SimpleWallet": "存放货币的简易钱包。开启扩容后可自定义格子宽高。",
     "Desc.KeycardHolderCase": "存放门禁卡的门禁卡盒。开启扩容后可自定义格子宽高。",
     "Desc.KeyTool": "存放钥匙的钥匙工具。开启扩容后可自定义格子宽高。",
-    "Desc.MoneyCase": "存放货币的钱箱。开启扩容后可自定义格子宽高。"
+    "Desc.MoneyCase": "存放货币的钱箱。开启扩容后可自定义格子宽高。",
+    "Desc.LuckyDeveloperJunkBox": "存放各类杂物与材料的垃圾箱。开启扩容后可自定义格子宽高。",
+    "Desc.KeysCase": "存放钥匙的专用钥匙箱。开启扩容后可自定义格子宽高。",
+    "Desc.DiscordToolbox": "Discord 限定版工具箱，可存放工具和维修配件。开启扩容后可自定义格子宽高。",
+    "Desc.TwitchRareDogtagCase": "存放稀有狗牌的收藏包。开启扩容后可自定义格子宽高。",
+    "Desc.LouiPeetonDeluxeWallet": "存放货币的豪华钱包。开启扩容后可自定义格子宽高。",
+    "Desc.HotRodBeverageCoolerBag": "保持饮品低温的保温袋。开启扩容后可自定义格子宽高。",
+    "Desc.NutCan": "存放螺母和五金件的金属罐。开启扩容后可自定义格子宽高。",
+    "Desc.PosterTube": "存放海报与卷轴的收纳筒。开启扩容后可自定义格子宽高。",
+    "Desc.SheefGGPiggyBank": "SheefGG 主题存钱罐，可存放货币。开启扩容后可自定义格子宽高。",
+    "Desc.DocumentsCase2": "存放文件与证件的文件包。开启扩容后可自定义格子宽高。",
+    "Desc.MedicineCase2": "存放医疗用品的医疗箱。开启扩容后可自定义格子宽高。",
+    "Desc.WeaponCase2": "存放武器的武器箱。开启扩容后可自定义格子宽高。",
+    "Desc.ItemCase2": "存放各类物品的物品箱。开启扩容后可自定义格子宽高。"
   },
   "Home": {
     "Hero.Title": "MG Editor",
@@ -553,7 +583,6 @@
     "Desc.Feature": "特色功能为非原版修改项，为MG手搓功能。如：独立商人、独立物品等。"
   }
 }
-
 
 
 

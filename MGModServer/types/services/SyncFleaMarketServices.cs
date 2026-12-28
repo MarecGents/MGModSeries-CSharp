@@ -152,12 +152,17 @@ public class SyncFleaMarketServices(
     { 
         if (priceJson == null) return;
         var prices = templatesServer.GetPrices();
-        foreach (var id in prices.Keys)
+        // foreach (var id in prices.Keys)
+        // {
+        //     if (priceJson.prices.TryGetValue(id, out var price))
+        //     {
+        //         prices[id] = price;
+        //     }
+        // }
+        foreach (var (id, price) in priceJson.prices)
         {
-            if (priceJson.prices.TryGetValue(id, out var price))
-            {
-                prices[id] = price;
-            }
+            if (price <= 0) continue;   // 跳过 0 价
+            prices[id] = price;         // 已有覆盖，缺失补充
         }
 
         Log($"已同步至日期 {priceJson.date[0]}年{priceJson.date[1]}月{priceJson.date[2]}日。", Color.Yellow);

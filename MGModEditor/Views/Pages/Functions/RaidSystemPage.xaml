@@ -34,7 +34,7 @@
                     ButtonContent="{DynamicResource Raid.Button.AiSpawnNumber}"
                     Description="{DynamicResource Raid.Desc.AiSpawnNumber}"
                     ItemsSource="{Binding ViewModel.ConfigItemList.AISpawnNumber}"
-                    SelectedValue="{Binding ViewModel.ConfigJson.Config.AISpawnNumber}"/>
+                    SelectedValue="{Binding ViewModel.ConfigJson.Locations.AISpawnNumber}"/>
                 <controls:ComboxFrame 
                     ButtonContent="{DynamicResource Raid.Button.USECRatio}"
                     Description="{DynamicResource Raid.Desc.USECRatio}"
@@ -43,7 +43,7 @@
                 <controls:CheckButtonFrame
                     ButtonContent="{DynamicResource Raid.Button.AiNamePool}"
                     Description="{DynamicResource Raid.Desc.AiNamePool}"
-                    IsChecked="{Binding ViewModel.ConfigJson.Bot.BotSystem.BotNameAdd}"/>
+                    IsChecked="{Binding ViewModel.ConfigJson.Config.BotSystem.BotNameAdd}"/>
                 <controls:CheckButtonFrame
                     ButtonContent="{DynamicResource Raid.Button.PmcTacticalSquad}"
                     Description="{DynamicResource Raid.Desc.PmcTacticalSquad}"
@@ -203,11 +203,11 @@
                     Description="{DynamicResource Raid.Desc.GroundLoot}"
                     ItemsSource="{Binding ViewModel.ConfigItemList.LootMultiple}"
                     SelectedValue="{Binding ViewModel.ConfigJson.Config.LootMultiple.Ground}"/>
-                <controls:ComboxFrame
-                    ButtonContent="{DynamicResource Raid.Button.ValuableLoot}"
-                    Description="{DynamicResource Raid.Desc.ValuableLoot}"
-                    ItemsSource="{Binding ViewModel.ConfigItemList.LootMultiple}"
-                    SelectedValue="{Binding ViewModel.ConfigJson.Globals.LootMultiplier.Value}"/>
+                <!-- <controls:ComboxFrame -->
+                <!--     ButtonContent="{DynamicResource Raid.Button.ValuableLoot}" -->
+                <!--     Description="{DynamicResource Raid.Desc.ValuableLoot}" -->
+                <!--     ItemsSource="{Binding ViewModel.ConfigItemList.LootMultiple}" -->
+                <!--     SelectedValue="{Binding ViewModel.ConfigJson.Globals.LootMultiplier.Value}"/> -->
                 <controls:CheckButtonFrame
                     ButtonContent="{DynamicResource Raid.Button.DisableRandomContainers}"
                     Description="{DynamicResource Raid.Desc.DisableRandomContainers}"
@@ -274,6 +274,17 @@
                     ButtonContent="{DynamicResource Raid.Map.Labyrinth}"
                     Description="{DynamicResource Raid.Desc.Map.Labyrinth}"
                     IsChecked="{Binding ViewModel.IsLabyrinthEnable}"/>
+                
+                <controls:CheckButtonFrame
+                    ButtonContent="{DynamicResource Raid.Map.Icebreaker}"
+                    Description="{DynamicResource Raid.Desc.Map.Icebreaker}"
+                    IsChecked="{Binding ViewModel.IsIcebreakerEnable}"/>
+                
+                <controls:CheckButtonFrame
+                    ButtonContent="{DynamicResource Raid.Map.TerminalUi}"
+                    Description="{DynamicResource Raid.Desc.Map.TerminalUi}"
+                    IsChecked="{Binding ViewModel.IsTerminalUiEnable}"/>
+                
             </StackPanel>
         </controls:FrameGroup>
     </StackPanel>

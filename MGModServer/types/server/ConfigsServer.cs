@@ -1,5 +1,7 @@
 ﻿using _MGMod.types.models.Custom;
+using _MGMod.types.models.Paths;
 using _MGMod.types.services;
+using _MGMod.types.utils;
 using SPTarkov.Common.Logger;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
@@ -11,7 +13,6 @@ namespace _MGMod.types.server;
 
 [Injectable(TypePriority = OnLoadOrder.Preload + 1)]
 public class ConfigsServer(
-    // ConfigServer configServer,
     ConfigServices configServices
     )
 {
@@ -138,6 +139,10 @@ public class ConfigsServer(
         if(weather.WindSpeed != null) SetWeatherPresetWeightsType1(weather.WindSpeed, value.windSpeed);
         if(weather.Rain != null) SetWeatherPresetWeightsType1(weather.Rain, value.rain);
         if(weather.Fog != null) SetWeatherPresetWeightsType1(weather.Fog, value.fog);
+        if (weather.RainIntensity != null)
+        {
+            weather.RainIntensity =  value.rainIntensity;
+        }
     }
 
     public void SetWeatherPresetWeightsType1(Dictionary<string, double> presetWeights, MGModConfig_Config_Weather weatherType)
@@ -148,342 +153,67 @@ public class ConfigsServer(
 			presetWeights[weatherType.values[ind].ToString()] = weatherType.weights[ind];
 		}
 	}
-
-    public void MGmodConfigs(MGModConfig_Config ConfigSetting)
+    
+    /// <summary>
+    /// 当前配置是否有有效的雨强档位（RainMode 全零时为 false）
+    /// </summary>
+    private bool HasPositiveRainWeight(MGModConfig_Config_WeatherSettings setting)
     {
-        // airdrop.json
-        // 功能：空投种类 AirdropType
-        if (ConfigSetting.AirdropType != "default")
+        var weights = setting.rain?.weights;
+        return weights != null && weights.Exists(weight => weight > 0);
+    }
+
+    /// <summary>
+    /// 将编辑器天气模式映射到 SPT 5.0 的基础天气预设
+    /// </summary>
+    private WeatherPreset? GetWeatherTargetPreset(MGModConfig_Config_WeatherSettings setting)
+    {
+        // Custom：有雨强档位则走 RAINY；否则走不需要雨的 CLOUDY
+        if (setting.mode == "Custom")
         {
-            var airdrop = configServices.GetAirdropConfig();
-            var Type = ConfigSetting.AirdropType;
-            var Weight = airdrop.AirdropTypeWeightings;
-            foreach (var w in Weight.Keys)
+            return HasPositiveRainWeight(setting) ? WeatherPreset.RAINY : WeatherPreset.CLOUDY;
+        }
+
+        WeatherPreset? targetPreset = setting.mode switch
+        {
+            "mode1" => WeatherPreset.SUNNY,      // 晴空万里
+            "mode4" => WeatherPreset.CLOUDY,     // 云雾缭绕：多云但不下雨
+            "mode2" or "mode3" or "mode5" => WeatherPreset.RAINY, // 阴雨/暴雨/究极天气
+            _ => null
+        };
+
+        // 防呆：RainMode 权重全 0 时不要选中 RAINY。
+        // 5.0 的 WeightedRandom 在总权重为 0 时会返回第一个 key（通常是 Rain=1）。
+        if (targetPreset == WeatherPreset.RAINY && !HasPositiveRainWeight(setting))
+        {
+            return WeatherPreset.CLOUDY;
+        }
+
+        return targetPreset;
+    }
+
+    /// <summary>
+    /// 修改所有季节的 weatherPresetWeight，强制抽到目标基础预设。
+    /// 目前 5.0 数据有 default / WINTER；这里遍历全部季节，以后新增季节也能覆盖。
+    /// </summary>
+    public void ApplyWeatherPresetWeights(
+        WeatherConfig weatherConfig,
+        MGModConfig_Config_WeatherSettings setting)
+    {
+        WeatherPreset? targetPreset = GetWeatherTargetPreset(setting);
+        if (targetPreset == null)
+        {
+            return;
+        }
+
+        foreach (var seasonWeights in weatherConfig.Weather.WeatherPresetWeight.Values)
+        {
+            foreach (var preset in new List<WeatherPreset>(seasonWeights.Keys))
             {
-                Weight[w] = 0;
+                seasonWeights[preset] = 0;
             }
-            if(Type == "moreWeapon")
-            {
-                Weight[SptAirdropTypeEnum.weaponArmor] = 1000;
-            } 
-            else if (Type == "moreFoodMedical")
-            {
-                Weight[SptAirdropTypeEnum.foodMedical] = 1000;
-            }
-            else if (Type == "moreBarter")
-            {
-                Weight[SptAirdropTypeEnum.barter] = 1000;
-            }
-            else if (Type == "moreMixed")
-            {
-                Weight[SptAirdropTypeEnum.mixed] = 1000;
-            }
-        }
 
-        // backup.json
-
-        // bot.json
-        // 功能：AI刷新数量 AISpawnNumber
-        if (ConfigSetting.AISpawnNumber != 0)
-        {
-            var bot =  configServices.GetBotConfig();
-            foreach(var key in bot.MaxBotCap.Keys)
-            {
-                bot.MaxBotCap[key] += ConfigSetting.AISpawnNumber;
-            }
-        }
-
-        // core.json
-        // gifts.json
-        // health.json
-        // hideout.json
-        var hideout =  configServices.GetHideoutConfig();
-        if (ConfigSetting.HideoutSystem.CultistCircleTime.enable)
-        {
-            foreach (var craftTimeThreshold in hideout.CultistCircle.CraftTimeThresholds)
-            {
-                craftTimeThreshold.CraftTimeSeconds = ConfigSetting.HideoutSystem.CultistCircleTime.value;
-            }
-
-            hideout.CultistCircle.HideoutTaskRewardTimeSeconds = 30;
-        }
-        if (ConfigSetting.HideoutSystem.CultistCultistLevel.enable)
-        {
-            hideout.CultistCircle.RewardPriceMultiplierMinMax = ConfigSetting.HideoutSystem.CultistCultistLevel.value;
-        }
-        if (ConfigSetting.HideoutSystem.BonusTimeChance.enable)
-        {
-            hideout.CultistCircle.BonusChanceMultiplier = ConfigSetting.HideoutSystem.BonusTimeChance.value;
-        }
-        if (ConfigSetting.HideoutSystem.BonusTimeThreshold.enable)
-        {
-            hideout.CultistCircle.HideoutCraftSacrificeThresholdRub =  ConfigSetting.HideoutSystem.BonusTimeThreshold.value;
-        }
-        
-        // http.json
-
-        // inraid.json
-        // let inraid = MGConfigs.getConfig(ConfigTypes.IN_RAID);
-        // 功能：战局默认选项 RaidDefault
-        if (ConfigSetting.RaidDefault.enable)
-        {
-            var inRaid = configServices.GetInRaidConfig();
-            inRaid.RaidMenuSettings.AiAmount = ConfigSetting.RaidDefault.aiAmount;
-            inRaid.RaidMenuSettings.AiDifficulty = ConfigSetting.RaidDefault.aiDifficulty;
-            inRaid.RaidMenuSettings.BossEnabled = ConfigSetting.RaidDefault.bossEnabled;
-            inRaid.RaidMenuSettings.ScavWars = ConfigSetting.RaidDefault.scavWars;
-            inRaid.RaidMenuSettings.TaggedAndCursed = ConfigSetting.RaidDefault.taggedAndCursed;
-        }
-
-        // insurance.json
-        //功能：商人百分百回保 ReturnChance
-        if(ConfigSetting.ReturnChance.enable)
-        {
-            var insurance = configServices.GetInsuranceConfig();
-            var chance = ConfigSetting.ReturnChance.value;
-            foreach(var key in insurance.ReturnChancePercent.Keys)
-            {
-                insurance.ReturnChancePercent[key] = chance;
-            }
-            insurance.RunIntervalSeconds = 0;
-        }
-
-        // inventory.json
-        // 功能：购买物品带钩 BuyFoundInRaid
-        /*
-        if (ConfigSetting.BuyFoundInRaid)
-        {
-            Inventory.NewItemsMarkedFound = ConfigSetting.BuyFoundInRaid;
-        }
-        */
-
-        // item.json
-        // locale.json
-
-        // location.json
-        // 功能：容器物资倍率 Container
-        if (ConfigSetting.LootMultiple.Container != 1)
-        {
-            var location =  configServices.GetLocationConfig();
-            var multiplier = ConfigSetting.LootMultiple.Container;
-            var staticsets = location.StaticLootMultiplier;
-            foreach(var key in staticsets.Keys)
-            {
-                staticsets[key] *= multiplier;
-            }
-        }
-        // 功能：地面物资倍率 Ground
-        if (ConfigSetting.LootMultiple.Ground != 1)
-        {
-            var location =  configServices.GetLocationConfig();
-            var multiplier = ConfigSetting.LootMultiple.Ground;
-            var loosesets = location.LooseLootMultiplier;
-            foreach(var key in loosesets.Keys)
-            {
-                loosesets[key] *= multiplier;
-            }
-        }
-        //功能：容器随机生成 RandomContainer
-        if (ConfigSetting.RandomContainer)
-        {
-            var location =  configServices.GetLocationConfig();
-            location.ContainerRandomisationSettings.Enabled = false; // 默认为开启随机， 所以若为true，则表示关闭随机
-            foreach (var map in location.ContainerRandomisationSettings.Maps.Keys)
-            {
-                location.ContainerRandomisationSettings.Maps[map] = false;
-            }
-        }
-
-        // loot.json
-        
-        // lostondeath.json
-        // 功能： 死亡不掉落 NoLostonDeath
-        if (ConfigSetting.NoLostonDeath)
-        {
-            var lostOnDeath = configServices.GetLostOnDeathConfig();
-            lostOnDeath.Equipment.Headwear = false;
-            lostOnDeath.Equipment.Earpiece = false;
-            lostOnDeath.Equipment.FaceCover = false;
-            lostOnDeath.Equipment.ArmorVest = false;
-            lostOnDeath.Equipment.Eyewear = false;
-            lostOnDeath.Equipment.TacticalVest = false;
-            lostOnDeath.Equipment.PocketItems = false;
-            lostOnDeath.Equipment.Backpack = false;
-            lostOnDeath.Equipment.Holster = false;
-            lostOnDeath.Equipment.FirstPrimaryWeapon = false;
-            lostOnDeath.Equipment.SecondPrimaryWeapon = false;
-            lostOnDeath.QuestItems = false;
-        }
-        
-        // match.json
-        
-        // playerscav.json
-        // 功能： Scav装备优化 ScavEquipmentOptimize
-        if (ConfigSetting.ScavEquipmentOptimize)
-        {
-            var playerScav =  configServices.GetPlayerScavConfig();
-            foreach (var level in playerScav.KarmaLevel.Keys)
-            {
-                int addValue = 0;
-                if (int.TryParse(level, out int x))
-                {
-                    addValue = x;
-                }
-                foreach (var equipment in playerScav.KarmaLevel[level].Modifiers.Equipment.Keys)
-                {
-                    playerScav.KarmaLevel[level].Modifiers.Equipment[equipment] += (addValue + 8) * 3;
-                }
-                foreach (var mod in playerScav.KarmaLevel[level].Modifiers.Mod.Keys)
-                {
-                    playerScav.KarmaLevel[level].Modifiers.Mod[mod] += (addValue + 8) * 3;
-                }
-            }
-        }
-        // pmc.json
-        // 功能：USEC比例 USECRate
-        if (ConfigSetting.USECRate.enable)
-        {
-            var pmc =  configServices.GetPmcConfig();
-            pmc.IsUsec = ConfigSetting.USECRate.value;
-        }
-
-        // pmcchatresponse.json
-        // quest.json
-
-        // ragfair.json
-        // 功能：跳蚤出售100% Sell100
-        if (ConfigSetting.Sell100)
-        {
-            var ragfair = configServices.GetRagfairConfig();
-            var RagfairSellChance = ragfair.Sell.Chance;
-            RagfairSellChance.Base = 100;
-            RagfairSellChance.SellMultiplier = 2;
-            RagfairSellChance.MaxSellChancePercent = 100;
-            RagfairSellChance.MinSellChancePercent = 100;
-        }
-        // 功能：跳蚤极速出售 SellFast
-        if (ConfigSetting.SellFast)
-        {
-            var ragfair = configServices.GetRagfairConfig();
-            ragfair.Sell.Time = new MinMax<double>
-            {
-                Max = 0.01,
-                Min = 0
-            };
-        }
-        // 功能：购买物品带钩 BuyFoundInRaid
-        if (ConfigSetting.BuyFoundInRaid)
-        {
-            var ragfair = configServices.GetRagfairConfig();
-            ragfair.Dynamic.PurchasesAreFoundInRaid = ConfigSetting.BuyFoundInRaid;
-        }
-        // 功能：跳蚤购买优化 SellOptimize
-        if (ConfigSetting.SellOptimize)
-        {
-            var ragfair = configServices.GetRagfairConfig();
-            var RagfairDynamic = ragfair.Dynamic;
-            // 跳蚤不可堆叠物品出售数量
-            RagfairDynamic.NonStackableCount = new MinMax<int>
-            {
-                Max = 5000,
-                Min = 100
-            };
-            // 跳蚤可堆叠物品出售数量
-            RagfairDynamic.StackablePercent = new MinMax<double>
-            {
-                Max = 50000,
-                Min = 500
-            };
-            // // 跳蚤显示为单个物品的
-            RagfairDynamic.ShowAsSingleStack = new HashSet<MongoId> { };
-            // 护甲没有插板概率
-            RagfairDynamic.Armor.RemoveRemovablePlateChance = 0;
-        }
-        // 功能：跳蚤物品全新 SellNew
-        if (ConfigSetting.SellNew)
-        {
-            var ragfair = configServices.GetRagfairConfig();
-            var RagfairDynamicCondition = ragfair.Dynamic.Condition;
-            foreach (var key in RagfairDynamicCondition.Keys)
-            {
-                RagfairDynamicCondition[key].ConditionChance = 0;
-            }
-        }
-        // 功能：禁用跳蚤黑名单 NoBlackList
-        if (ConfigSetting.NoBlackList)
-        {
-            var ragfair = configServices.GetRagfairConfig();
-            ragfair.Dynamic.Blacklist.EnableBsgList = !ConfigSetting.NoBlackList;
-        }
-
-        // repair.json
-        // 功能：护甲附魔
-        if (ConfigSetting.Buffs.BuffsArmor)
-        {
-            var repair = configServices.GetRepairConfig();
-            var RepairKit = repair.RepairKit;
-            var RarityWeight = new Dictionary<string, double>
-            {
-                { "Common", 0},
-                { "Rare", 100}
-            };
-            RepairKit.Armor.RarityWeight = RarityWeight;
-            RepairKit.Vest.RarityWeight = RarityWeight;
-            RepairKit.Headwear.RarityWeight = RarityWeight;
-            repair.ArmorKitSkillPointGainPerRepairPointMultiplier *= 100;
-        }
-        // 功能：武器附魔
-        if (ConfigSetting.Buffs.BuffsWeapon)
-        {
-            var repair = configServices.GetRepairConfig();
-            var RepairKit = repair.RepairKit;
-            var RarityWeight = new Dictionary<string, double>
-            {
-                { "Common", 0},
-                { "Rare", 100}
-            };
-            RepairKit.Weapon.RarityWeight = RarityWeight;
-            //Repair.WeaponSkillRepairGain *= 100;
-        }
-        // 功能：附魔
-        if (ConfigSetting.Buffs.BuffsWeapon || ConfigSetting.Buffs.BuffsArmor)
-        {
-            var repair = configServices.GetRepairConfig();
-            repair.RepairKitIntellectGainMultiplier.Weapon = 100;
-            repair.RepairKitIntellectGainMultiplier.Armor = 100;
-            repair.WeaponTreatment.CritSuccessChance= 1;
-            repair.WeaponTreatment.CritFailureChance= 0;
-            repair.WeaponTreatment.PointGainMultiplier= 100;
-        }
-
-        // scavcase.json
-        // seasonalevents.json
-
-        // trader.json
-        // 功能：商人供货时间 UpdateTime
-        if (ConfigSetting.UpdateTime.enable)
-        {
-            var trader =  configServices.GetTraderConfig();
-            var updateTime = ConfigSetting.UpdateTime.value;
-            trader.UpdateTimeDefault = updateTime;
-            SetTradersUpdateTime(updateTime);
-        }
-        // 功能：购买物品带钩 BuyFoundInRaid
-        if (ConfigSetting.BuyFoundInRaid)
-        {
-            var trader =  configServices.GetTraderConfig();
-            trader.PurchasesAreFoundInRaid = ConfigSetting.BuyFoundInRaid;
-        }
-
-        // weather.json
-        // 功能：天气修改
-        if (ConfigSetting.WeatherSettings.mode != "default")
-        {
-            HashSet<String> weatherType = ["SUNNY","RAINY","CLOUDY","WINTER"];
-            foreach (var weather in weatherType)
-            {
-                SetWeatherConfig(ConfigSetting.WeatherSettings, weather);
-            }
+            seasonWeights[targetPreset.Value] = 1;
         }
     }
 }

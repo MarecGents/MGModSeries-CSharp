@@ -4,7 +4,6 @@ using _MGGTmod.types.services;
 using _MGGTmod.types.utils;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
-using SPTarkov.Server.Core.Services;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Services.Locales;
 using SPTarkov.Server.Core.Utils.Json;
@@ -14,8 +13,7 @@ namespace _MGGTmod.types.server;
 [Injectable(TypePriority = OnLoadOrder.Preload + 1)]
 public class LocalesServer(
     DatabaseServices databaseServices,
-    ServerLocalisationService serverLocalisationService,
-    MGUtils  mgUtils
+    ServerLocalisationService serverLocalisationService
     )
 {
     

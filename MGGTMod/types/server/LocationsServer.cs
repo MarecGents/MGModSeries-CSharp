@@ -17,7 +17,7 @@ namespace _MGGTmod.types.server;
 public class LocationsServer(
     DatabaseServices databaseServices,
     MGUtils mGUtils
-)
+    )
 {
     public Dictionary<string, Location> GetLocations()
     {

@@ -1,7 +1,4 @@
-﻿using _MGGTmod.types.models.Custom;
-using _MGGTmod.types.models.EFT.locales;
-using _MGGTmod.types.models.EFT.templetes;
-using _MGGTmod.types.models.Paths;
+﻿using _MGGTmod.types.models.EFT.templetes;
 using _MGGTmod.types.services;
 using _MGGTmod.types.utils;
 using SPTarkov.Common.Logger;
@@ -20,7 +17,6 @@ namespace _MGGTmod.types.server;
 public class TemplatesServer(
     SptLogger<TemplatesServer> logger,
     DatabaseServices databaseServices,
-    LocalesServer localesServer,
     CustomItemService customItemService,
     MGUtils mGUtils
 )
@@ -29,6 +25,7 @@ public class TemplatesServer(
     {
         return databaseServices.GetTemplates();
     }
+
     // Item.json
     public Dictionary<MongoId, TemplateItem> GetItems()
     {
@@ -94,7 +91,7 @@ public class TemplatesServer(
             var Chambers = itemProp.Chambers ?? null;
             var Cartridges = itemProp.Cartridges ?? null;
             var Grids = itemProp.Grids ?? null;
-            if (StackSlots != null )
+            if (StackSlots != null)
             {
                 foreach (var slot in StackSlots)
                 {
@@ -113,7 +110,7 @@ public class TemplatesServer(
                 }
             }
 
-            if (Slots != null )
+            if (Slots != null)
             {
                 foreach (var slot in Slots)
                 {
@@ -132,7 +129,7 @@ public class TemplatesServer(
                 }
             }
 
-            if (Chambers != null )
+            if (Chambers != null)
             {
                 foreach (var chamber in Chambers)
                 {
@@ -151,7 +148,7 @@ public class TemplatesServer(
                 }
             }
 
-            if (Cartridges != null )
+            if (Cartridges != null)
             {
                 foreach (var cartridge in Cartridges)
                 {
@@ -170,7 +167,7 @@ public class TemplatesServer(
                 }
             }
 
-            if (Grids != null )
+            if (Grids != null)
             {
                 foreach (var grid in Grids)
                 {
@@ -241,7 +238,7 @@ public class TemplatesServer(
     {
         return GetTemplates().Prices;
     }
-    
+
     // profile.json
     public Dictionary<string, ProfileSides> GetProfiles()
     {
@@ -263,7 +260,7 @@ public class TemplatesServer(
             profile.Value.Usec.Trader.InitialLoyaltyLevel.TryAdd(Id, Level);
         }
     }
-    
+
     // quests.json
     public Dictionary<MongoId, Quest> GetQuests()
     {

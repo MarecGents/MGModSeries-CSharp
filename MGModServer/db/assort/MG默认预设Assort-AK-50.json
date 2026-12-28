@@ -1,0 +1,18 @@
+﻿{
+  "assort": [
+    {
+      "_id": "74c497208427c75665190df1",
+      "_tpl": "67d0576f29f580ebc10efd08",
+      "parentId": "hideout",
+      "slotId": "hideout",
+      "upd": {
+        "UnlimitedCount": true,
+        "StackObjectsCount": 9999999
+      }
+    }
+  ],
+  "price": 100000,
+  "loyal_level_items": 1,
+  "currency": "5449016a4bdc2d6f028b456f",
+  "traderId": "8ef5b2eff000000000000000"
+}

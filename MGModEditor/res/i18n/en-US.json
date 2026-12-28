@@ -81,6 +81,8 @@
     "Map.Streets": "Streets",
     "Map.Woods": "Woods",
     "Map.Labyrinth": "The Labyrinth",
+    "Map.Icebreaker": "Icebreaker",
+    "Map.TerminalUi": "Terminal",
     "Desc.AiHealth": "Adjusts the base health multiplier of all AI (Scavs, bosses, PMCs) in raid. Higher values make them harder to kill.",
     "Desc.AiSpawnNumber": "Adjusts the AI spawn limit in raid, controlling how many enemies appear on screen.",
     "Desc.USECRatio": "Adjusts the spawn ratio between USEC and Bear PMCs in raid.",
@@ -125,6 +127,8 @@
     "Desc.Map.Streets": "When enabled, items lost on Streets of Tarkov can be returned by insurance after death or discard.",
     "Desc.Map.Woods": "When enabled, items lost on Woods can be returned by insurance after death or discard.",
     "Desc.Map.Labyrinth": "When enabled, items lost on The Labyrinth can be returned by insurance after death or discard.",
+    "Desc.Map.Icebreaker": "When enabled, items lost on Icebreaker can be returned by insurance after death or discard.",
+    "Desc.Map.TerminalUi": "When enabled, items lost on Terminal can be returned by insurance after death or discard.",
     "HeaderDesc.AI": "AI settings: health, spawn numbers, faction ratios, name pool, and PMC behavior.",
     "HeaderDesc.DefaultOptions": "Customizes default raid options: AI amount, difficulty, bosses, and Scav behavior.",
     "HeaderDesc.Raid": "Raid duration, boss spawns, airdrops, extracts, and Scav settings.",
@@ -510,6 +514,19 @@
     "KeycardHolderCase": "Keycard holder case",
     "KeyTool": "Key tool",
     "MoneyCase": "Money case",
+    "LuckyDeveloperJunkBox": "Lucky DEVELOPER junkbox",
+    "KeysCase": "Key case",
+    "DiscordToolbox": "Toolbox (Discord Version)",
+    "TwitchRareDogtagCase": "Twitch rare dogtag case",
+    "LouiPeetonDeluxeWallet": "Loui Peeton deluxe wallet",
+    "HotRodBeverageCoolerBag": "Hot Rod beverage cooler bag",
+    "NutCan": "Nut can",
+    "PosterTube": "Poster tube",
+    "SheefGGPiggyBank": "SheefGG piggy bank",
+    "DocumentsCase2": "Documents case",
+    "MedicineCase2": "Medicine case",
+    "WeaponCase2": "Weapon case",
+    "ItemCase2": "Item case",
     "Desc.BallisticPlateCase": "A container for armor plates. With expansion enabled, you can customize its grid size.",
     "Desc.GingyKeychain": "A keychain for keys and trinkets. With expansion enabled, you can customize its grid size.",
     "Desc.HolodilnickThermalBag": "An insulated bag for medical supplies and food. With expansion enabled, you can customize its grid size.",
@@ -532,7 +549,20 @@
     "Desc.SimpleWallet": "A simple wallet for money. With expansion enabled, you can customize its grid size.",
     "Desc.KeycardHolderCase": "A holder for access keycards. With expansion enabled, you can customize its grid size.",
     "Desc.KeyTool": "A tool for carrying keys. With expansion enabled, you can customize its grid size.",
-    "Desc.MoneyCase": "A case for money. With expansion enabled, you can customize its grid size."
+    "Desc.MoneyCase": "A case for money. With expansion enabled, you can customize its grid size.",
+    "Desc.LuckyDeveloperJunkBox": "A junk box for miscellaneous items and materials. With expansion enabled, you can customize its grid size.",
+    "Desc.KeysCase": "A case for storing keys. With expansion enabled, you can customize its grid size.",
+    "Desc.DiscordToolbox": "A Discord-edition toolbox for tools and repair parts. With expansion enabled, you can customize its grid size.",
+    "Desc.TwitchRareDogtagCase": "A collector's case for rare Twitch dogtags. With expansion enabled, you can customize its grid size.",
+    "Desc.LouiPeetonDeluxeWallet": "A deluxe wallet for storing money. With expansion enabled, you can customize its grid size.",
+    "Desc.HotRodBeverageCoolerBag": "An insulated bag for keeping beverages cool. With expansion enabled, you can customize its grid size.",
+    "Desc.NutCan": "A metal can for nuts and hardware. With expansion enabled, you can customize its grid size.",
+    "Desc.PosterTube": "A tube for storing posters and rolled items. With expansion enabled, you can customize its grid size.",
+    "Desc.SheefGGPiggyBank": "A SheefGG-themed piggy bank for storing money. With expansion enabled, you can customize its grid size.",
+    "Desc.DocumentsCase2": "A case for documents and papers. With expansion enabled, you can customize its grid size.",
+    "Desc.MedicineCase2": "A case for medical supplies. With expansion enabled, you can customize its grid size.",
+    "Desc.WeaponCase2": "A case for weapons. With expansion enabled, you can customize its grid size.",
+    "Desc.ItemCase2": "A case for assorted items. With expansion enabled, you can customize its grid size."
   },
   "Home": {
     "Hero.Title": "MG Editor",
@@ -553,7 +583,6 @@
     "Desc.Feature": "Custom non-vanilla features handcrafted by MG: custom traders, custom items and more."
   }
 }
-
 
 
 

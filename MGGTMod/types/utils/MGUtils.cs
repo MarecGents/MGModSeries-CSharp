@@ -18,6 +18,7 @@ public class MGUtils(
     ModHelper modHelper,
     JsonUtil jsonUtil,
     FileUtil fileUtil,
+    RandomUtil randomUtil,
     SptLogger<MGUtils> logger
     )
 {
@@ -219,6 +220,11 @@ public class MGUtils(
     private string EscapeRegex(string input)
     {
         return Regex.Escape(input);
+    }
+
+    public int GetInt(int min, int max = 2147483647)
+    {
+        return randomUtil.GetInt(min, max);
     }
 
     public void Logs(object data)

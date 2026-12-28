@@ -1,7 +1,12 @@
 ﻿using _MGGTmod.types.models.Custom;
+using _MGGTmod.types.models.EFT.hideout;
 using _MGGTmod.types.services;
+using _MGGTmod.types.utils;
+using Spectre.Console;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
+using SPTarkov.Server.Core.Models.Common;
+using SPTarkov.Server.Core.Models.Eft.Hideout;
 using SPTarkov.Server.Core.Models.Enums.Hideout;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 
@@ -9,7 +14,8 @@ namespace _MGGTmod.types.server;
 
 [Injectable(TypePriority = OnLoadOrder.Preload + 1)]
 public class HideoutServer(
-    DatabaseServices databaseServices
+    DatabaseServices databaseServices,
+    MGUtils  mGUtils
     )
 {
 
@@ -18,7 +24,111 @@ public class HideoutServer(
         return databaseServices.GetHideouts();
     }
 
-    private void SetConstructionTime(double value)
+    public void AddProductionToHideout(CustomProduction production)
+    {
+        if (IsProductionPresent(production.Id))
+        {
+            mGUtils.Log("HideoutServer.AddProductionToHideout", $"id为{production.Id}的配方已存在", Color.Blue);
+            return;
+        }
+        HideoutProduction hideoutProduction = new HideoutProduction()
+        {
+            Id = production.Id,
+            AreaType = (HideoutAreas)production.AreaType,
+            Requirements = new List<Requirement>(),
+            ProductionTime = production.ProductionTime,
+            EndProduct = production.TargetProductId,
+            IsEncoded = false,
+            Locked = false,
+            NeedFuelForAllProductionTime = false,
+            Continuous = false,
+            Count = production.Count,
+            ProductionLimitCount = 0,
+            IsCodeProduction = false
+        };
+        hideoutProduction.Requirements.Add(new Requirement()
+        {
+            AreaType = production.AreaType,
+            RequiredLevel = production.RequiredLevel,
+            Type = "Area"
+        });
+
+        foreach (var requirement in production.RequirementList
+                     .Select(x => ConvertRequirement(x.Key, x.Value))
+                     .Where(r => r is not null && r.Type != "Area"))
+        {
+            hideoutProduction.Requirements.Add(requirement!);
+        }
+
+        var hideout = GetHideout();
+        hideout.Production.Recipes?.Add(hideoutProduction);
+    }
+    public void AddProductionToHideouts(List<CustomProduction>  productions)
+    {
+        foreach (var production in productions)
+        {
+            AddProductionToHideout(production);
+        }
+    }
+    public Requirement ConvertRequirement(MongoId itemId,RequirementItemProperty requirementItem)
+    {
+        Requirement requirement = new Requirement();
+        requirement.Type = requirementItem.Type;
+        switch (requirementItem.Type)
+        {
+            case "Resource":
+            {
+                requirement.TemplateId = itemId;
+                requirement.Resource = requirementItem.Count;
+                break;
+            }
+            case "Item":
+            {
+                requirement.TemplateId = itemId;
+                requirement.Count = requirementItem.Count;
+                requirement.IsEncoded = false;
+                requirement.IsFunctional = false;
+                requirement.IsSpawnedInSession = false;
+                break;
+            }
+            case "Tool":
+            {
+                requirement.TemplateId = itemId;
+                break;
+            }
+            case "QuestComplete":
+            {
+                requirement.QuestId = itemId;
+                break;
+            }
+            case "GameVersion":
+            {
+                requirement.GameVersions = requirementItem.GameVersions;
+                break;
+            }
+            default:
+            {
+                mGUtils.Log("HideoutServer.ConvertRequirement", $"未知需求类型：{requirementItem.Type}，已跳过转换。", Color.Yellow);
+                return null;
+            }
+        }
+        return requirement;
+    }
+
+    public bool IsProductionPresent(MongoId productionId)
+    {
+        var hideout = GetHideout();
+        foreach (var recipe in hideout.Production.Recipes)
+        {
+            if (recipe.Id == productionId)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    public void SetConstructionTime(double value)
     {
         var Hideout = databaseServices.GetHideouts();
         foreach(var area in Hideout.Areas)
@@ -32,7 +142,7 @@ public class HideoutServer(
             }
         }
     }
-    private void SetProductionTime(double value)
+    public void SetProductionTime(double value)
     {
         var Hideout = databaseServices.GetHideouts();
         foreach(var product in Hideout.Production.Recipes)
@@ -43,7 +153,7 @@ public class HideoutServer(
             }
         }
     }
-    private void SetScavecaseTime(double value)
+    public void SetScavecaseTime(double value)
     {
         var Hideout = databaseServices.GetHideouts();
         foreach(var scavcase in Hideout.Production.ScavRecipes)
@@ -54,79 +164,112 @@ public class HideoutServer(
             }
         }
     }
-    private void SetUpgradeNoLimit()
+    public void SetUpgradeNoLimit()
     {
         var Hideout = databaseServices.GetHideouts();
         foreach(var area in Hideout.Areas)
         {
             foreach(var n in area.Stages.Keys)
             {
-                area.Stages[n].Requirements = [];
+                area.Stages[n].Requirements.Clear();
+                foreach (var improvement in area.Stages[n].Improvements)
+                {
+                    improvement.Requirements.Clear();
+                }
             }
+            area.Requirements.Clear();
         }
     }
-    private void SetBonusesLevel(int value)
+    public void SetBonusesLevel(int value)
     {
-        List<String> RealValue = [
-            "EnergyRegeneration", 
+        var multiplier = value switch
+        {
+            1 => 1.0,
+            2 => 2.0,
+            3 => 5.0,
+            _ => 10.0
+        };
+
+        if (multiplier == 1.0)
+        {
+            return;
+        }
+        
+        // 只放大数值型加成；解锁类、TextBonus、AdditionalSlots 等保持原值
+        var numericBonusTypes = new HashSet<string>
+        {
+            "EnergyRegeneration",
             "HydrationRegeneration",
             "HealthRegeneration",
-            "MaximumEnergyReserve",
-            "StashSize",
-        ];
-        List<String> AddPercent = [
-            "DebuffEndDelay",
             "ExperienceRate",
-            "SkillGroupLevelingBoost",
             "QuestMoneyReward",
+            "ScavCooldownTimer",
+            "SkillLevelingBoost",
+            "SkillGroupLevelingBoost",
+            "DebuffEndDelay",
+            "RagfairCommission",
+            "InsuranceReturnTime",
+            "FuelConsumption",
             "RepairWeaponBonus",
             "RepairArmorBonus",
-        ];
-        List<String> ReducePercent = [
-            "FuelConsumption",
-            "ScavCooldownTimer",
-            "InsuranceReturnTime",
-            "RagfairCommission",
-        ];
-        List<String> PassItem = [
-            "AdditionalSlots",
-            "UnlockWeaponModification",
-            "UnlockWeaponRepair",
-            "UnlockArmorRepair",
-            "TextBonus",
-        ];
-
-        List<double> TimesValue = [1, 2, 5, 10];
-        List<double> AddorReducePercent = [0, 10, 20, 50];
+            "MaximumEnergyReserve",
+            "StashSize",
+            "StashRows"
+        };
         
-        var Hideout = databaseServices.GetHideouts();
-        foreach(var area in Hideout.Areas)
+        double ScaleBonus(string? type, double originalValue)
         {
-            foreach(var n in area.Stages.Keys)
+            if (type == null || !numericBonusTypes.Contains(type))
             {
-                foreach (var bonus in area.Stages[n].Bonuses)
+                return originalValue;
+            }
+
+            return originalValue * multiplier;
+        }
+        
+        var hideout = databaseServices.GetHideouts();
+
+        foreach (var area in hideout.Areas)
+        {
+            foreach (var stage in area.Stages.Values)
+            {
+                // 阶段本身的加成
+                if (stage.Bonuses != null)
                 {
-                    if (RealValue.Contains(bonus.Type.ToString()))
+                    foreach (var bonus in stage.Bonuses)
                     {
-                        bonus.Value *= TimesValue[value-1];
+                        if (bonus.Value is not double originalValue)
+                        {
+                            continue;
+                        }
+
+                        var type = bonus.Type?.ToString();
+                        bonus.Value = ScaleBonus(type, originalValue);
                     }
-                    else if (AddPercent.Contains(bonus.Type.ToString()))
+                }
+
+                // SPT 5.0 新增：Improvements 下的加成
+                if (stage.Improvements != null)
+                {
+                    foreach (var improvement in stage.Improvements)
                     {
-                        bonus.Value += AddorReducePercent[value-1];
-                    }
-                    else if (ReducePercent.Contains(bonus.Type.ToString()))
-                    {
-                        bonus.Value -= AddorReducePercent[value-1];
-                    }
-                    else if (PassItem.Contains(bonus.Type.ToString()))
-                    {
-                        continue;
+                        if (improvement.Bonuses == null)
+                        {
+                            continue;
+                        }
+
+                        foreach (var improvementBonus in improvement.Bonuses)
+                        {
+                            improvementBonus.Value = ScaleBonus(
+                                improvementBonus.Type,
+                                improvementBonus.Value);
+                        }
                     }
                 }
             }
         }
     }
-    private void SetNoNeedsFuel()
+    public void SetNoNeedsFuel()
     {
         var Hideout = databaseServices.GetHideouts();
         foreach(var area in Hideout.Areas)
@@ -134,7 +277,7 @@ public class HideoutServer(
             area.NeedsFuel = false;
         }
     }
-    private void SetQteSucess100()
+    public void SetQteSucess100()
     {
         var Hideout = databaseServices.GetHideouts();
         foreach (var qte in Hideout.Qte)
@@ -149,7 +292,7 @@ public class HideoutServer(
             }
         }
     }
-    private void SetQteNoPunish()
+    public void SetQteNoPunish()
     {
         var Hideout = databaseServices.GetHideouts();
         foreach (var qte in Hideout.Qte)
@@ -163,7 +306,7 @@ public class HideoutServer(
             }
         }
     }
-    private void SetQteRewardMultiple(int value)
+    public void SetQteRewardMultiple(int value)
     {
         var Hideout = databaseServices.GetHideouts();
         foreach (var qte in Hideout.Qte)

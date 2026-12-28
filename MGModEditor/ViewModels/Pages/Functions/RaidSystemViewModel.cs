@@ -49,7 +49,7 @@ public partial class RaidSystemViewModel: ViewModel
 
     private void EnableValueInit()
     {
-        UsecRateValue = ConfigJson.Config.USECRate.enable ? ConfigJson.Config.USECRate.value : -1;
+        UsecRateValue = ConfigJson.Locations.USECRate.enable ? ConfigJson.Locations.USECRate.value : -1;
         RaidTimeValue = ConfigJson.Locations.RaidTime.enable ? ConfigJson.Locations.RaidTime.value : -1.0;
         BossSpwanChanceValue = ConfigJson.Locations.BOSSSpwanChance.enable ? ConfigJson.Locations.BOSSSpwanChance.value : -1.0;
     }
@@ -61,12 +61,12 @@ public partial class RaidSystemViewModel: ViewModel
     {
         if (value < 0)
         {
-            ConfigJson.Config.USECRate.enable = false;
+            ConfigJson.Locations.USECRate.enable = false;
         }
         else
         {
-            ConfigJson.Config.USECRate.enable = true;
-            ConfigJson.Config.USECRate.value = value;
+            ConfigJson.Locations.USECRate.enable = true;
+            ConfigJson.Locations.USECRate.value = value;
         }
     }
 
@@ -272,21 +272,27 @@ public partial class RaidSystemViewModel: ViewModel
     private bool _isWoodsEnable;
     [ObservableProperty]
     private bool _isLabyrinthEnable;
+    [ObservableProperty]
+    private bool _isIcebreakerEnable;
+    [ObservableProperty]
+    private bool _isTerminalUiEnable;
 
     private void MapInsuranceSettingInit()
     {
         
         IsBigmapEnable = ConfigJson.Locations.MapInsurance["Bigmap"];
-        IsFactoryEnable = ConfigJson.Locations.MapInsurance["Factory4Day"] & ConfigJson.Locations.MapInsurance["Factory4Night"];
+        IsFactoryEnable = ConfigJson.Locations.MapInsurance["Factory4Day"] && ConfigJson.Locations.MapInsurance["Factory4Night"] && ConfigJson.Locations.MapInsurance["FactoryEvent"];
         IsInterchangeEnable = ConfigJson.Locations.MapInsurance["Interchange"];
-        IsLaboratoryEnable = ConfigJson.Locations.MapInsurance["Laboratory"];
-        IsLighthouseEnable = ConfigJson.Locations.MapInsurance["Lighthouse"];
+        IsLaboratoryEnable = ConfigJson.Locations.MapInsurance["Laboratory"] && ConfigJson.Locations.MapInsurance["LaboratoryDark"] && ConfigJson.Locations.MapInsurance["LaboratoryEvent"];
+        IsLighthouseEnable = ConfigJson.Locations.MapInsurance["Lighthouse"] && ConfigJson.Locations.MapInsurance["Lighthouse2"];
         IsRezervBaseEnable = ConfigJson.Locations.MapInsurance["RezervBase"];
-        IsSandboxEnable = ConfigJson.Locations.MapInsurance["Sandbox"] & ConfigJson.Locations.MapInsurance["SandboxHigh"];
+        IsSandboxEnable = ConfigJson.Locations.MapInsurance["Sandbox"] && ConfigJson.Locations.MapInsurance["SandboxHigh"] && ConfigJson.Locations.MapInsurance["SandboxStart"];
         IsShorelineEnable = ConfigJson.Locations.MapInsurance["Shoreline"];
         IsTarkovStreetsEnable = ConfigJson.Locations.MapInsurance["TarkovStreets"];
         IsWoodsEnable = ConfigJson.Locations.MapInsurance["Woods"];
         IsLabyrinthEnable = ConfigJson.Locations.MapInsurance["Labyrinth"];
+        IsIcebreakerEnable = ConfigJson.Locations.MapInsurance["Icebreaker"];
+        IsTerminalUiEnable = ConfigJson.Locations.MapInsurance["TerminalUi"];
     }
 
     partial void OnIsBigmapEnableChanged(bool value)
@@ -297,6 +303,7 @@ public partial class RaidSystemViewModel: ViewModel
     {
         ConfigJson.Locations.MapInsurance["Factory4Day"] = value;
         ConfigJson.Locations.MapInsurance["Factory4Night"] = value;
+        ConfigJson.Locations.MapInsurance["FactoryEvent"] = value;
     }
     partial void OnIsInterchangeEnableChanged(bool value)
     {
@@ -305,11 +312,14 @@ public partial class RaidSystemViewModel: ViewModel
     partial void OnIsLaboratoryEnableChanged(bool value)
     {
         ConfigJson.Locations.MapInsurance["Laboratory"] = value;
+        ConfigJson.Locations.MapInsurance["LaboratoryDark"] = value;
+        ConfigJson.Locations.MapInsurance["LaboratoryEvent"] = value;
     }
 
     partial void OnIsLighthouseEnableChanged(bool value)
     {
         ConfigJson.Locations.MapInsurance["Lighthouse"] = value;
+        ConfigJson.Locations.MapInsurance["Lighthouse2"] = value;
     }
     partial void OnIsRezervBaseEnableChanged(bool value)
     {
@@ -319,6 +329,7 @@ public partial class RaidSystemViewModel: ViewModel
     {
         ConfigJson.Locations.MapInsurance["Sandbox"] = value;
         ConfigJson.Locations.MapInsurance["SandboxHigh"] = value;
+        ConfigJson.Locations.MapInsurance["SandboxStart"] = value;
     }
     partial void OnIsShorelineEnableChanged(bool value)
     {
@@ -335,6 +346,14 @@ public partial class RaidSystemViewModel: ViewModel
     partial void OnIsLabyrinthEnableChanged(bool value)
     {
         ConfigJson.Locations.MapInsurance["Labyrinth"] = value;
+    }
+    partial void OnIsIcebreakerEnableChanged(bool value)
+    {
+        ConfigJson.Locations.MapInsurance["Icebreaker"] = value;
+    }
+    partial void OnIsTerminalUiEnableChanged(bool value)
+    {
+        ConfigJson.Locations.MapInsurance["TerminalUi"] = value;
     }
     
 }

@@ -13,8 +13,7 @@ namespace _MGMod.types.server;
 [Injectable(TypePriority = OnLoadOrder.Preload + 1)]
 public class LocalesServer(
     DatabaseServices databaseServices,
-    ServerLocalisationService serverLocalisationService,
-    MGUtils  mgUtils
+    ServerLocalisationService serverLocalisationService
     )
 {
     

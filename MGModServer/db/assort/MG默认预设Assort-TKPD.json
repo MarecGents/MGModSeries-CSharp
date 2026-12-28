@@ -1,0 +1,60 @@
+﻿{
+  "assort": [
+    {
+      "_id": "68eca9c4b70dd1e5400116b0",
+      "_tpl": "68aee763130c00663d08aea8",
+      "parentId": "hideout",
+      "slotId": "hideout",
+      "upd": {
+        "UnlimitedCount": true,
+        "StackObjectsCount": 9999999
+      }
+    },
+    {
+      "_id": "68eca9c4b70dd1e5400116b1",
+      "_tpl": "6516b129609aaf354b34b3a8",
+      "parentId": "68eca9c4b70dd1e5400116b0",
+      "slotId": "mod_pistol_grip"
+    },
+    {
+      "_id": "68eca9c4b70dd1e5400116b2",
+      "_tpl": "68d5674bb2573b07dc0d225f",
+      "parentId": "68eca9c4b70dd1e5400116b1",
+      "slotId": "mod_pistolgrip"
+    },
+    {
+      "_id": "68eca9c4b70dd1e5400116b3",
+      "_tpl": "68be93d19bae3db9c5005b19",
+      "parentId": "68eca9c4b70dd1e5400116b0",
+      "slotId": "mod_barrel"
+    },
+    {
+      "_id": "68eca9c4b70dd1e5400116b4",
+      "_tpl": "68aee9e31ef0d507780a61cd",
+      "parentId": "68eca9c4b70dd1e5400116b3",
+      "slotId": "mod_gas_block"
+    },
+    {
+      "_id": "68eca9c4b70dd1e5400116b5",
+      "_tpl": "68aee9731ef0d507780a61c9",
+      "parentId": "68eca9c4b70dd1e5400116b0",
+      "slotId": "mod_mount_001"
+    },
+    {
+      "_id": "68eca9c4b70dd1e5400116b6",
+      "_tpl": "68d5676f43adc7372a0c8ae0",
+      "parentId": "68eca9c4b70dd1e5400116b5",
+      "slotId": "mod_handguard"
+    },
+    {
+      "_id": "68eca9c4b70dd1e5400116b7",
+      "_tpl": "68aee8f8130c00663d08aeb3",
+      "parentId": "68eca9c4b70dd1e5400116b0",
+      "slotId": "mod_reciever"
+    }
+  ],
+  "price": 200000,
+  "loyal_level_items": 1,
+  "currency": "5449016a4bdc2d6f028b456f",
+  "traderId": "8ef5b2eff000000000000000"
+}

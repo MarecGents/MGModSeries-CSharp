@@ -1,0 +1,78 @@
+﻿{
+  "assort": [
+    {
+      "_id": "6a552936e879cf2cf0049d09",
+      "_tpl": "69f9ebbcaae020b0db02f65d",
+      "parentId": "hideout",
+      "slotId": "hideout",
+      "upd": {
+        "UnlimitedCount": true,
+        "StackObjectsCount": 9999999
+      }
+    },
+    {
+      "_id": "6a552936e879cf2cf0049d0a",
+      "_tpl": "69f9ecb8df2c2358a9041858",
+      "parentId": "6a552936e879cf2cf0049d09",
+      "slotId": "mod_pistol_grip"
+    },
+    {
+      "_id": "6a552936e879cf2cf0049d0b",
+      "_tpl": "69f9ec5a7596e93e340c0a1e",
+      "parentId": "6a552936e879cf2cf0049d09",
+      "slotId": "mod_magazine"
+    },
+    {
+      "_id": "6a552936e879cf2cf0049d0c",
+      "_tpl": "69f9ecc5df2c2358a904185c",
+      "parentId": "6a552936e879cf2cf0049d09",
+      "slotId": "mod_reciever"
+    },
+    {
+      "_id": "6a552936e879cf2cf0049d0d",
+      "_tpl": "69f9ebf07596e93e340c0a16",
+      "parentId": "6a552936e879cf2cf0049d0c",
+      "slotId": "mod_barrel"
+    },
+    {
+      "_id": "6a552936e879cf2cf0049d0e",
+      "_tpl": "69f9eca1ddaf0c377d0eb74e",
+      "parentId": "6a552936e879cf2cf0049d0d",
+      "slotId": "mod_muzzle"
+    },
+    {
+      "_id": "6a552936e879cf2cf0049d0f",
+      "_tpl": "69f9ec0cddaf0c377d0eb748",
+      "parentId": "6a552936e879cf2cf0049d0d",
+      "slotId": "mod_gas_block"
+    },
+    {
+      "_id": "6a552936e879cf2cf0049d10",
+      "_tpl": "69f9f111df2c2358a904186f",
+      "parentId": "6a552936e879cf2cf0049d0c",
+      "slotId": "mod_handguard"
+    },
+    {
+      "_id": "6a552936e879cf2cf0049d11",
+      "_tpl": "69f9f0a86b45e1d5210c6955",
+      "parentId": "6a552936e879cf2cf0049d0c",
+      "slotId": "mod_sight_rear"
+    },
+    {
+      "_id": "6a552936e879cf2cf0049d12",
+      "_tpl": "69f9f0c325db06fcf60a88e6",
+      "parentId": "6a552936e879cf2cf0049d09",
+      "slotId": "mod_stock"
+    },
+    {
+      "_id": "6a552936e879cf2cf0049d13",
+      "_tpl": "69f9f0b58676a3db2a096808",
+      "parentId": "6a552936e879cf2cf0049d12",
+      "slotId": "mod_stock_000"
+    }
+  ],
+  "price": 200000,
+  "loyal_level_items": 1,
+  "currency": "5449016a4bdc2d6f028b456f",
+  "traderId": "8ef5b2eff000000000000000"
+}

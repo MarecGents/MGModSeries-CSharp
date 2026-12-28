@@ -87,6 +87,8 @@ public static class Translations
     public const string RaidMapStreets = "Raid.Map.Streets";
     public const string RaidMapWoods = "Raid.Map.Woods";
     public const string RaidMapLabyrinth = "Raid.Map.Labyrinth";
+    public const string RaidMapIcebreaker = "Raid.Map.Icebreaker";
+    public const string RaidMapTerminalUi = "Raid.Map.TerminalUi";
 
     // ---- Raid Desc ----
     public const string RaidDescAiHealth = "Raid.Desc.AiHealth";
@@ -133,6 +135,8 @@ public static class Translations
     public const string RaidDescMapStreets = "Raid.Desc.Map.Streets";
     public const string RaidDescMapWoods = "Raid.Desc.Map.Woods";
     public const string RaidDescMapLabyrinth = "Raid.Desc.Map.Labyrinth";
+    public const string RaidDescMapIcebreaker = "Raid.Desc.Map.Icebreaker";
+    public const string RaidDescMapTerminalUi = "Raid.Desc.Map.TerminalUi";
 
     // ---- Raid HeaderDesc ----
     public const string RaidHeaderDescAI = "Raid.HeaderDesc.AI";
@@ -523,6 +527,19 @@ public static class Translations
     public const string ContainerItemKeycardHolderCase = "ContainerItem.KeycardHolderCase";
     public const string ContainerItemKeyTool = "ContainerItem.KeyTool";
     public const string ContainerItemMoneyCase = "ContainerItem.MoneyCase";
+    public const string ContainerItemLuckyDeveloperJunkBox = "ContainerItem.LuckyDeveloperJunkBox";
+    public const string ContainerItemKeysCase = "ContainerItem.KeysCase";
+    public const string ContainerItemDiscordToolbox = "ContainerItem.DiscordToolbox";
+    public const string ContainerItemTwitchRareDogtagCase = "ContainerItem.TwitchRareDogtagCase";
+    public const string ContainerItemLouiPeetonDeluxeWallet = "ContainerItem.LouiPeetonDeluxeWallet";
+    public const string ContainerItemHotRodBeverageCoolerBag = "ContainerItem.HotRodBeverageCoolerBag";
+    public const string ContainerItemNutCan = "ContainerItem.NutCan";
+    public const string ContainerItemPosterTube = "ContainerItem.PosterTube";
+    public const string ContainerItemSheefGGPiggyBank = "ContainerItem.SheefGGPiggyBank";
+    public const string ContainerItemDocumentsCase2 = "ContainerItem.DocumentsCase2";
+    public const string ContainerItemMedicineCase2 = "ContainerItem.MedicineCase2";
+    public const string ContainerItemWeaponCase2 = "ContainerItem.WeaponCase2";
+    public const string ContainerItemItemCase2 = "ContainerItem.ItemCase2";
 
     // ---- ContainerItem Desc ----
     public const string ContainerItemDescBallisticPlateCase = "ContainerItem.Desc.BallisticPlateCase";
@@ -548,6 +565,19 @@ public static class Translations
     public const string ContainerItemDescKeycardHolderCase = "ContainerItem.Desc.KeycardHolderCase";
     public const string ContainerItemDescKeyTool = "ContainerItem.Desc.KeyTool";
     public const string ContainerItemDescMoneyCase = "ContainerItem.Desc.MoneyCase";
+    public const string ContainerItemDescLuckyDeveloperJunkBox = "ContainerItem.Desc.LuckyDeveloperJunkBox";
+    public const string ContainerItemDescKeysCase = "ContainerItem.Desc.KeysCase";
+    public const string ContainerItemDescDiscordToolbox = "ContainerItem.Desc.DiscordToolbox";
+    public const string ContainerItemDescTwitchRareDogtagCase = "ContainerItem.Desc.TwitchRareDogtagCase";
+    public const string ContainerItemDescLouiPeetonDeluxeWallet = "ContainerItem.Desc.LouiPeetonDeluxeWallet";
+    public const string ContainerItemDescHotRodBeverageCoolerBag = "ContainerItem.Desc.HotRodBeverageCoolerBag";
+    public const string ContainerItemDescNutCan = "ContainerItem.Desc.NutCan";
+    public const string ContainerItemDescPosterTube = "ContainerItem.Desc.PosterTube";
+    public const string ContainerItemDescSheefGGPiggyBank = "ContainerItem.Desc.SheefGGPiggyBank";
+    public const string ContainerItemDescDocumentsCase2 = "ContainerItem.Desc.DocumentsCase2";
+    public const string ContainerItemDescMedicineCase2 = "ContainerItem.Desc.MedicineCase2";
+    public const string ContainerItemDescWeaponCase2 = "ContainerItem.Desc.WeaponCase2";
+    public const string ContainerItemDescItemCase2 = "ContainerItem.Desc.ItemCase2";
 
     // ---- Home ----
     public const string HomeHeroTitle = "Home.Hero.Title";

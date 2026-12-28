@@ -1,0 +1,89 @@
+﻿{
+  "assort": [
+    {
+      "_id": "67628610e308ef5f6c0b1b3b",
+      "_tpl": "673cab3e03c6a20581028bc1",
+      "parentId": "hideout",
+      "slotId": "hideout",
+      "upd": {
+        "UnlimitedCount": true,
+        "StackObjectsCount": 9999999
+      }
+    },
+    {
+      "_id": "67628610e308ef5f6c0b1b3c",
+      "_tpl": "673cbdfad0453ba50c0f76d6",
+      "parentId": "67628610e308ef5f6c0b1b3b",
+      "slotId": "mod_magazine"
+    },
+    {
+      "_id": "67628610e308ef5f6c0b1b3d",
+      "_tpl": "673cb4054ff4aa8f86076f4a",
+      "parentId": "67628610e308ef5f6c0b1b3b",
+      "slotId": "mod_charge"
+    },
+    {
+      "_id": "67628610e308ef5f6c0b1b3e",
+      "_tpl": "673cb212e695740be0047a46",
+      "parentId": "67628610e308ef5f6c0b1b3b",
+      "slotId": "mod_stock",
+      "upd": {
+        "Foldable": {
+          "Folded": false
+        }
+      }
+    },
+    {
+      "_id": "67628610e308ef5f6c0b1b3f",
+      "_tpl": "673cb491280680de5e02ff36",
+      "parentId": "67628610e308ef5f6c0b1b3b",
+      "slotId": "mod_reciever"
+    },
+    {
+      "_id": "67628610e308ef5f6c0b1b40",
+      "_tpl": "673cb5d1280680de5e02ff3b",
+      "parentId": "67628610e308ef5f6c0b1b3f",
+      "slotId": "mod_handguard"
+    },
+    {
+      "_id": "67628610e308ef5f6c0b1b41",
+      "_tpl": "673cb81f5b1511adb10cd326",
+      "parentId": "67628610e308ef5f6c0b1b40",
+      "slotId": "mod_foregrip"
+    },
+    {
+      "_id": "67628610e308ef5f6c0b1b42",
+      "_tpl": "673dd5f73f92dc7e120d20a9",
+      "parentId": "67628610e308ef5f6c0b1b40",
+      "slotId": "mod_mount_000"
+    },
+    {
+      "_id": "67628610e308ef5f6c0b1b43",
+      "_tpl": "673dd5f73f92dc7e120d20a9",
+      "parentId": "67628610e308ef5f6c0b1b40",
+      "slotId": "mod_mount_001"
+    },
+    {
+      "_id": "67628610e308ef5f6c0b1b44",
+      "_tpl": "673cb551093e0ea7fd0b874a",
+      "parentId": "67628610e308ef5f6c0b1b3f",
+      "slotId": "mod_barrel"
+    },
+    {
+      "_id": "67628610e308ef5f6c0b1b45",
+      "_tpl": "673f4046259f5945d70e43ab",
+      "parentId": "67628610e308ef5f6c0b1b44",
+      "slotId": "mod_muzzle"
+    },
+    {
+      "_id": "67628610e308ef5f6c0b1b46",
+      "_tpl": "673cb51e093e0ea7fd0b8746",
+      "parentId": "67628610e308ef5f6c0b1b3f",
+      "slotId": "mod_mount"
+    }
+  ],
+  "price": 500000,
+  "loyal_level_items": 1,
+  "currency": "5449016a4bdc2d6f028b456f",
+  "traderId": "8ef5b2eff000000000000000"
+}

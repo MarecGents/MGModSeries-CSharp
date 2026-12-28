@@ -791,6 +791,166 @@
             }
         },
         {
+            "_id": "mgtrader_default_assort_bullet080",
+            "_tpl": "5cde8864d7f00c0010373be1",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {
+                "UnlimitedCount": true,
+                "StackObjectsCount": 9999999
+            }
+        },
+        {
+            "_id": "mgtrader_default_assort_bullet081",
+            "_tpl": "5d2f2ab648f03550091993ca",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {
+                "UnlimitedCount": true,
+                "StackObjectsCount": 9999999
+            }
+        },
+        {
+            "_id": "mgtrader_default_assort_bullet082",
+            "_tpl": "6a60f36fb3d057447a095aee",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {
+                "UnlimitedCount": true,
+                "StackObjectsCount": 9999999
+            }
+        },
+        {
+            "_id": "mgtrader_default_assort_bullet083",
+            "_tpl": "668fe62ac62660a5d8071446",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {
+                "UnlimitedCount": true,
+                "StackObjectsCount": 9999999
+            }
+        },
+        {
+            "_id": "mgtrader_default_assort_bullet084",
+            "_tpl": "66a0d1e0ed648d72fe064d06",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {
+                "UnlimitedCount": true,
+                "StackObjectsCount": 9999999
+            }
+        },
+        {
+            "_id": "mgtrader_default_assort_bullet085",
+            "_tpl": "5c0d591486f7744c505b416f",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {
+                "UnlimitedCount": true,
+                "StackObjectsCount": 9999999
+            }
+        },
+        {
+            "_id": "mgtrader_default_assort_bullet086",
+            "_tpl": "6a42661705016139300b2085",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {
+                "UnlimitedCount": true,
+                "StackObjectsCount": 9999999
+            }
+        },
+        {
+            "_id": "mgtrader_default_assort_bullet087",
+            "_tpl": "6a07208057b2695f9d001e63",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {
+                "UnlimitedCount": true,
+                "StackObjectsCount": 9999999
+            }
+        },
+        {
+            "_id": "mgtrader_default_assort_bullet088",
+            "_tpl": "6a426637ddc63098d100ae67",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {
+                "UnlimitedCount": true,
+                "StackObjectsCount": 9999999
+            }
+        },
+        {
+            "_id": "mgtrader_default_assort_bullet089",
+            "_tpl": "6a42662fcb506840dd053827",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {
+                "UnlimitedCount": true,
+                "StackObjectsCount": 9999999
+            }
+        },
+        {
+            "_id": "mgtrader_default_assort_bullet090",
+            "_tpl": "67c540cfb032bbdb530201b8",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {
+                "UnlimitedCount": true,
+                "StackObjectsCount": 9999999
+            }
+        },
+        {
+            "_id": "mgtrader_default_assort_bullet091",
+            "_tpl": "67c540c3d0538d12ec036c08",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {
+                "UnlimitedCount": true,
+                "StackObjectsCount": 9999999
+            }
+        },
+        {
+            "_id": "mgtrader_default_assort_bullet092",
+            "_tpl": "68aeed8a8906b00bc800fdd6",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {
+                "UnlimitedCount": true,
+                "StackObjectsCount": 9999999
+            }
+        },
+        {
+            "_id": "mgtrader_default_assort_bullet093",
+            "_tpl": "68bac6ca653ee6b1e406d978",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {
+                "UnlimitedCount": true,
+                "StackObjectsCount": 9999999
+            }
+        },
+        {
+            "_id": "mgtrader_default_assort_bullet094",
+            "_tpl": "68bad8376cb22acf1107a586",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {
+                "UnlimitedCount": true,
+                "StackObjectsCount": 9999999
+            }
+        },
+        {
+            "_id": "mgtrader_default_assort_bullet095",
+            "_tpl": "5c0d56a986f774449d5de529",
+            "parentId": "hideout",
+            "slotId": "hideout",
+            "upd": {
+                "UnlimitedCount": true,
+                "StackObjectsCount": 9999999
+            }
+        },
+        {
             "_id": "mgtrader_default_assort_item001",
             "_tpl": "8ef5b2ef0000000000000000",
             "parentId": "hideout",
@@ -1744,6 +1904,134 @@
                 }
             ]
         ],
+        "mgtrader_default_assort_bullet080": [
+            [
+                {
+                    "count": 3500,
+                    "_tpl": "5449016a4bdc2d6f028b456f"
+                }
+            ]
+        ],
+        "mgtrader_default_assort_bullet081": [
+            [
+                {
+                    "count": 4000,
+                    "_tpl": "5449016a4bdc2d6f028b456f"
+                }
+            ]
+        ],
+        "mgtrader_default_assort_bullet082": [
+            [
+                {
+                    "count": 1200,
+                    "_tpl": "5449016a4bdc2d6f028b456f"
+                }
+            ]
+        ],
+        "mgtrader_default_assort_bullet083": [
+            [
+                {
+                    "count": 800,
+                    "_tpl": "5449016a4bdc2d6f028b456f"
+                }
+            ]
+        ],
+        "mgtrader_default_assort_bullet084": [
+            [
+                {
+                    "count": 400,
+                    "_tpl": "5449016a4bdc2d6f028b456f"
+                }
+            ]
+        ],
+        "mgtrader_default_assort_bullet085": [
+            [
+                {
+                    "count": 150,
+                    "_tpl": "5449016a4bdc2d6f028b456f"
+                }
+            ]
+        ],
+        "mgtrader_default_assort_bullet086": [
+            [
+                {
+                    "count": 100,
+                    "_tpl": "5449016a4bdc2d6f028b456f"
+                }
+            ]
+        ],
+        "mgtrader_default_assort_bullet087": [
+            [
+                {
+                    "count": 200,
+                    "_tpl": "5449016a4bdc2d6f028b456f"
+                }
+            ]
+        ],
+        "mgtrader_default_assort_bullet088": [
+            [
+                {
+                    "count": 600,
+                    "_tpl": "5449016a4bdc2d6f028b456f"
+                }
+            ]
+        ],
+        "mgtrader_default_assort_bullet089": [
+            [
+                {
+                    "count": 1200,
+                    "_tpl": "5449016a4bdc2d6f028b456f"
+                }
+            ]
+        ],
+        "mgtrader_default_assort_bullet090": [
+            [
+                {
+                    "count": 200,
+                    "_tpl": "5449016a4bdc2d6f028b456f"
+                }
+            ]
+        ],
+        "mgtrader_default_assort_bullet091": [
+            [
+                {
+                    "count": 400,
+                    "_tpl": "5449016a4bdc2d6f028b456f"
+                }
+            ]
+        ],
+        "mgtrader_default_assort_bullet092": [
+            [
+                {
+                    "count": 1200,
+                    "_tpl": "5449016a4bdc2d6f028b456f"
+                }
+            ]
+        ],
+        "mgtrader_default_assort_bullet093": [
+            [
+                {
+                    "count": 1800,
+                    "_tpl": "5449016a4bdc2d6f028b456f"
+                }
+            ]
+        ],
+        "mgtrader_default_assort_bullet094": [
+            [
+                {
+                    "count": 2200,
+                    "_tpl": "5449016a4bdc2d6f028b456f"
+                }
+            ]
+        ],
+        "mgtrader_default_assort_bullet095": [
+            [
+                {
+                    "count": 500,
+                    "_tpl": "5449016a4bdc2d6f028b456f"
+                }
+            ]
+        ],
         "mgtrader_default_assort_item001": [
             [
                 {
@@ -2055,7 +2343,7 @@
         "mgtrader_default_assort_bullet059": 3,
         "mgtrader_default_assort_bullet060": 3,
         "mgtrader_default_assort_bullet061": 3,
-        "mgtrader_default_assort_bullet062": 3,
+        "mgtrader_default_assort_bullet062": 4,
         "mgtrader_default_assort_bullet063": 3,
         "mgtrader_default_assort_bullet064": 3,
         "mgtrader_default_assort_bullet065": 3,
@@ -2068,11 +2356,27 @@
         "mgtrader_default_assort_bullet072": 4,
         "mgtrader_default_assort_bullet073": 4,
         "mgtrader_default_assort_bullet074": 4,
-        "mgtrader_default_assort_bullet075": 4,
+        "mgtrader_default_assort_bullet075": 3,
         "mgtrader_default_assort_bullet076": 4,
         "mgtrader_default_assort_bullet077": 4,
         "mgtrader_default_assort_bullet078": 4,
         "mgtrader_default_assort_bullet079": 4,
+        "mgtrader_default_assort_bullet080": 4,
+        "mgtrader_default_assort_bullet081": 4,
+        "mgtrader_default_assort_bullet082": 3,
+        "mgtrader_default_assort_bullet083": 2,
+        "mgtrader_default_assort_bullet084": 1,
+        "mgtrader_default_assort_bullet085": 1,
+        "mgtrader_default_assort_bullet086": 1,
+        "mgtrader_default_assort_bullet087": 2,
+        "mgtrader_default_assort_bullet088": 3,
+        "mgtrader_default_assort_bullet089": 4,
+        "mgtrader_default_assort_bullet090": 1,
+        "mgtrader_default_assort_bullet091": 3,
+        "mgtrader_default_assort_bullet092": 2,
+        "mgtrader_default_assort_bullet093": 3,
+        "mgtrader_default_assort_bullet094": 4,
+        "mgtrader_default_assort_bullet095": 1,
         "mgtrader_default_assort_item001": 1,
         "mgtrader_default_assort_item002": 1,
         "mgtrader_default_assort_cardkey001": 1,

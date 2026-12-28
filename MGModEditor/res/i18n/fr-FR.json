@@ -81,6 +81,8 @@
     "Map.Streets": "Rues",
     "Map.Woods": "Forêt",
     "Map.Labyrinth": "Le labyrinthe",
+    "Map.Icebreaker": "Icebreaker",
+    "Map.TerminalUi": "Terminal",
     "Desc.AiHealth": "Ajuste le multiplicateur de santé de base de tous les IA (Scavs, boss, PMC) en raid. Plus la valeur est élevée, plus ils sont difficiles à tuer.",
     "Desc.AiSpawnNumber": "Règle la limite d'apparition des IA en raid, contrôlant la densité d'ennemis à l'écran.",
     "Desc.USECRatio": "Règle le ratio d'apparition entre les PMC USEC et Bear en raid.",
@@ -125,6 +127,8 @@
     "Desc.Map.Streets": "Une fois activé, les objets perdus sur Streets of Tarkov peuvent être rendus par l'assurance.",
     "Desc.Map.Woods": "Une fois activé, les objets perdus sur Woods peuvent être rendus par l'assurance.",
     "Desc.Map.Labyrinth": "Une fois activé, les objets perdus sur The Labyrinth peuvent être rendus par l'assurance.",
+    "Desc.Map.Icebreaker": "Une fois activé, les objets perdus sur Icebreaker peuvent être rendus par l'assurance.",
+    "Desc.Map.TerminalUi": "Une fois activé, les objets perdus sur Terminal peuvent être rendus par l'assurance.",
     "HeaderDesc.AI": "Réglages IA : santé, apparitions, ratios de factions, noms et comportement des PMC.",
     "HeaderDesc.DefaultOptions": "Personnalise les options de raid par défaut : nombre d'IA, difficulté, boss et comportement des Scavs.",
     "HeaderDesc.Raid": "Durée du raid, apparitions de boss, largages, sorties et réglages Scav.",
@@ -522,6 +526,19 @@
     "KeycardHolderCase": "Porte-cartes",
     "KeyTool": "Porte-clés",
     "MoneyCase": "Mallette à argent",
+    "LuckyDeveloperJunkBox": "Boite LuckyScav DÉVELOPPEUR",
+    "KeysCase": "Mallette à clés",
+    "DiscordToolbox": "Toolbox (Discord Version)",
+    "TwitchRareDogtagCase": "Twitch rare dogtag case",
+    "LouiPeetonDeluxeWallet": "Portefeuille Loui Peeton de luxe",
+    "HotRodBeverageCoolerBag": "Glacière à boissons Hot Rod",
+    "NutCan": "Nut can",
+    "PosterTube": "Poster tube",
+    "SheefGGPiggyBank": "SheefGG piggy bank",
+    "DocumentsCase2": "Documents case",
+    "MedicineCase2": "Medicine case",
+    "WeaponCase2": "Weapon case",
+    "ItemCase2": "Item case",
     "Desc.BallisticPlateCase": "Un conteneur pour plaques balistiques. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
     "Desc.GingyKeychain": "Un porte-clés pour clés et breloques. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
     "Desc.HolodilnickThermalBag": "Un sac isotherme pour médicaments et nourriture. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
@@ -544,7 +561,20 @@
     "Desc.SimpleWallet": "Un simple portefeuille pour l'argent. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
     "Desc.KeycardHolderCase": "Un étui pour cartes d'accès. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
     "Desc.KeyTool": "Un outil pour porter des clés. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
-    "Desc.MoneyCase": "Une mallette pour l'argent. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille."
+    "Desc.MoneyCase": "Une mallette pour l'argent. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
+    "Desc.LuckyDeveloperJunkBox": "Une boîte à bric-à-brac et matériaux. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
+    "Desc.KeysCase": "Une mallette pour ranger les clés. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
+    "Desc.DiscordToolbox": "Une boîte à outils édition Discord pour outils et pièces de réparation. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
+    "Desc.TwitchRareDogtagCase": "Un étui de collection pour les dogtags Twitch rares. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
+    "Desc.LouiPeetonDeluxeWallet": "Un portefeuille de luxe pour ranger l'argent. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
+    "Desc.HotRodBeverageCoolerBag": "Une glacière pour garder les boissons au frais. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
+    "Desc.NutCan": "Une boîte en métal pour écrous et petite quincaillerie. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
+    "Desc.PosterTube": "Un tube pour ranger affiches et documents roulés. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
+    "Desc.SheefGGPiggyBank": "Une tirelire à l'effigie de SheefGG pour ranger l'argent. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
+    "Desc.DocumentsCase2": "Une mallette pour documents et papiers. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
+    "Desc.MedicineCase2": "Une mallette pour fournitures médicales. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
+    "Desc.WeaponCase2": "Une mallette pour armes. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille.",
+    "Desc.ItemCase2": "Une mallette pour objets divers. Avec l'agrandissement, vous pouvez personnaliser la taille de la grille."
   },
   "Home": {
     "Hero.Title": "MG Editor",
@@ -553,7 +583,6 @@
     "Hero.Credit": "MarecGents & MG Studio"
   }
 }
-
 
 
 
