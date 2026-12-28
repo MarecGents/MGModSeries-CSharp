@@ -1,4 +1,4 @@
-﻿using _MGGTmod.types.models.Custom;
+using _MGGTmod.types.models.Custom;
 using _MGGTmod.types.models.EFT.hideout;
 using _MGGTmod.types.services;
 using _MGGTmod.types.utils;
@@ -219,7 +219,8 @@ public class HideoutServer(
         
         double ScaleBonus(string? type, double originalValue)
         {
-            if (type == null || !numericBonusTypes.Contains(type))
+            // 只放大正向增益；负向减益保持原值，避免 x5/x10 倍率反而加重惩罚。
+            if (type == null || !numericBonusTypes.Contains(type) || originalValue <= 0)
             {
                 return originalValue;
             }

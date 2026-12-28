@@ -215,27 +215,42 @@ public class ContainerFrameGroup: Control
     private static void OnIsExpandedChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var control = (ContainerFrameGroup)d;
-        control.ContainerExpand[control.ContainerId].enable = (bool)e.NewValue;
+        if (control.ContainerExpand == null || string.IsNullOrEmpty(control.ContainerId) ||
+            !control.ContainerExpand.TryGetValue(control.ContainerId, out var expand) ||
+            e.NewValue is not bool value) return;
+        expand.enable = value;
     }
     private static void OnExpandWidthChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var control = (ContainerFrameGroup)d;
-        control.ContainerExpand[control.ContainerId].cellsH = (int)e.NewValue;
+        if (control.ContainerExpand == null || string.IsNullOrEmpty(control.ContainerId) ||
+            !control.ContainerExpand.TryGetValue(control.ContainerId, out var expand) ||
+            e.NewValue is not int value) return;
+        expand.cellsH = value;
     }
     private static void OnExpandHeightChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var control = (ContainerFrameGroup)d;
-        control.ContainerExpand[control.ContainerId].cellsV = (int)e.NewValue;
+        if (control.ContainerExpand == null || string.IsNullOrEmpty(control.ContainerId) ||
+            !control.ContainerExpand.TryGetValue(control.ContainerId, out var expand) ||
+            e.NewValue is not int value) return;
+        expand.cellsV = value;
     }
     private static void OnIsFilterChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var control = (ContainerFrameGroup)d;
-        control.ContainerExpand[control.ContainerId].Filter = (bool)e.NewValue;
+        if (control.ContainerExpand == null || string.IsNullOrEmpty(control.ContainerId) ||
+            !control.ContainerExpand.TryGetValue(control.ContainerId, out var expand) ||
+            e.NewValue is not bool value) return;
+        expand.Filter = value;
     }
     private static void OnIsNoWeightChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var control = (ContainerFrameGroup)d;
-        control.ContainerExpand[control.ContainerId].Weight = (bool)e.NewValue;
+        if (control.ContainerExpand == null || string.IsNullOrEmpty(control.ContainerId) ||
+            !control.ContainerExpand.TryGetValue(control.ContainerId, out var expand) ||
+            e.NewValue is not bool value) return;
+        expand.Weight = value;
     }
 
 }

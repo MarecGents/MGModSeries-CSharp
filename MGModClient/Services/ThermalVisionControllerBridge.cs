@@ -150,6 +150,9 @@ internal static class ThermalVisionControllerBridge
             if (!isOptic)
             {
                 _mainController = controller;
+                // 以控制器的真实 On 为准同步状态：Reset()（配置/白名单变化）后即使热成像仍开着，
+                // 下一帧主控制器 Update 也会重新武装，避免必须手动关闭再打开热成像才能恢复。
+                SetMainThermalState(SafeOn(controller));
                 return;
             }
 

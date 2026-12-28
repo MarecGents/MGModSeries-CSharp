@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using _MGMod.types.models.EFT.locales;
 using _MGMod.types.services;
 using _MGMod.types.utils;
@@ -163,6 +163,28 @@ public class LocalesServer(
                 {
                     if (!localeData.ContainsKey(info.Id)) return localeData;
                     localeData[info.Id] = info.Desc;
+                    return localeData;
+                });
+            }
+        }
+    }
+
+    /// <summary>
+    /// 给所有客户端语言中已有的同名描述追加前缀；某语言缺少该 key 时直接创建。
+    /// 用于子弹数据等功能：保留各语言原始描述，而不是把中文描述复制到所有语言。
+    /// </summary>
+    public void PrependInfo(string key, string prefix)
+    {
+        var global = GetLocales().Global;
+
+        foreach (var lang in global.Keys)
+        {
+            if (global.TryGetValue(lang, out var lazyLoad))
+            {
+                lazyLoad.AddTransformer(localeData =>
+                {
+                    localeData.TryGetValue(key, out var original);
+                    localeData[key] = prefix + original;
                     return localeData;
                 });
             }

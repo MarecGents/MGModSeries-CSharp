@@ -1,4 +1,6 @@
-﻿namespace MGEditor.Helpers;
+using System.Text.Encodings.Web;
+
+namespace MGEditor.Helpers;
 
 public class JsonReader
 {
@@ -8,7 +10,9 @@ public class JsonReader
         options = new JsonSerializerOptions
         {
             WriteIndented = true, // 启用换行和缩进
-            PropertyNameCaseInsensitive = true // 兼容旧配置 PascalCase 键（如 MinMax 历史 Min/Max → 现读写 min/max）
+            IndentSize = 4, // 保持配置文件原有的四空格缩进
+            PropertyNameCaseInsensitive = true, // 兼容旧配置 PascalCase 键（如 MinMax 历史 Min/Max → 现读写 min/max）
+            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping // 保存时保留中文原文，不转成 \uXXXX
         };
     }
     /// <summary>

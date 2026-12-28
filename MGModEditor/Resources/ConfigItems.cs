@@ -343,6 +343,7 @@ public class ConfigItems
     public List<KeyValue> BonusTimeChance { get; } = new()
     {
         new KeyValue {Key = -1.0, ValueKey = Translations.ConfigItemBonusTimeChanceDefault},
+        new KeyValue {Key = 0.25, Value = "25%"},
         new KeyValue {Key = 0.15, Value = "15%"},
         new KeyValue {Key = 0.35, Value = "35%"},
         new KeyValue {Key = 0.45, Value = "45%"},
@@ -359,6 +360,7 @@ public class ConfigItems
         new KeyValue {Key = 0, ValueKey = Translations.ConfigItemBonusTimeThreshold0},
         new KeyValue {Key = 10 * 1000, ValueKey = Translations.ConfigItemBonusTimeThreshold10K},
         new KeyValue {Key = 100 * 1000, ValueKey = Translations.ConfigItemBonusTimeThreshold100K},
+        new KeyValue {Key = 400 * 1000, Value = "400K"},
         new KeyValue {Key = 1000 * 1000, ValueKey = Translations.ConfigItemBonusTimeThreshold1M},
     };
 

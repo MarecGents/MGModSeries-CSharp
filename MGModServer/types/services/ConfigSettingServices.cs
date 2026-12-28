@@ -1,4 +1,4 @@
-﻿using _MGMod.types.models.Custom;
+using _MGMod.types.models.Custom;
 using _MGMod.types.models.EFT.locales;
 using _MGMod.types.models.EFT.locations;
 using _MGMod.types.models.EFT.templetes;
@@ -15,6 +15,8 @@ using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Spt.Config;
 using SPTarkov.Server.Core.Utils.Json;
 using Color = Spectre.Console.Color;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 
 namespace _MGMod.types.services;
 
@@ -90,11 +92,28 @@ public class ConfigSettingServices
 
     private ConfigSettingType? LoadConfig()
     {
-        // 主配置：损坏/缺失容错（SPT JsonUtil 在 JSON 损坏时抛 JsonException）
+        JsonObject? defaultRoot = null;
         try
         {
-            var config = mGUtils.GetJsonDataFromFile<ConfigSettingType>(Paths.ConfigJson);
-            if (config != null) return config;
+            defaultRoot = TryParseJsonObject(mGUtils.GetJsonTextFromFile(Paths.DefaultConfigJson));
+        }
+        catch (Exception ex)
+        {
+            mGUtils.Log("常规设置", $"defaultConfig.json 解析失败：{ex.Message}", Color.Red);
+        }
+
+        // 主配置：以 defaultConfig 为模板补齐缺失节/新字段并迁移旧版搬迁字段，
+        // 避免合法的旧版 JSON 因缺少某个新对象而在加载/应用开关时抛 NullReference。
+        try
+        {
+            var configRoot = TryParseJsonObject(mGUtils.GetJsonTextFromFile(Paths.ConfigJson));
+            if (configRoot != null)
+            {
+                MigrateLegacyConfig(configRoot);
+                if (defaultRoot != null) MergeDefaults(configRoot, defaultRoot);
+                var config = mGUtils.DeserializeJson<ConfigSettingType>(configRoot.ToJsonString());
+                if (config != null) return config;
+            }
         }
         catch (Exception ex)
         {
@@ -104,7 +123,9 @@ public class ConfigSettingServices
         // 回退默认配置（与编辑器同源 defaultConfig.json，保证服务端可自愈启动）
         try
         {
-            var defaultConfig = mGUtils.GetJsonDataFromFile<ConfigSettingType>(Paths.DefaultConfigJson);
+            var defaultConfig = defaultRoot != null
+                ? mGUtils.DeserializeJson<ConfigSettingType>(defaultRoot.ToJsonString())
+                : mGUtils.GetJsonDataFromFile<ConfigSettingType>(Paths.DefaultConfigJson);
             if (defaultConfig != null)
             {
                 mGUtils.Log("常规设置", "config.json 缺失或损坏，已回退 defaultConfig.json。", Color.Red);
@@ -117,6 +138,66 @@ public class ConfigSettingServices
         }
 
         return null;
+    }
+
+    private static JsonObject? TryParseJsonObject(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json)) return null;
+        try
+        {
+            return JsonNode.Parse(json, documentOptions: new JsonDocumentOptions
+            {
+                CommentHandling = JsonCommentHandling.Skip,
+                AllowTrailingCommas = true
+            }) as JsonObject;
+        }
+        catch { return null; }
+    }
+
+    private static void MigrateLegacyConfig(JsonObject root)
+    {
+        if (root["Config"] is not JsonObject config) return;
+
+        var locations = GetOrCreateJsonObject(root, "Locations");
+        MoveJsonIfMissing(config, "USECRate", locations, "USECRate");
+        MoveJsonIfMissing(config, "AISpawnNumber", locations, "AISpawnNumber");
+
+        if (config["BotSystem"] is JsonObject configBotSystem &&
+            configBotSystem["BotNameAdd"] is JsonNode botNameAdd)
+        {
+            var bot = GetOrCreateJsonObject(root, "Bot");
+            var botSystem = GetOrCreateJsonObject(bot, "BotSystem");
+            if (botSystem["BotNameAdd"] == null)
+                botSystem["BotNameAdd"] = botNameAdd.DeepClone();
+        }
+    }
+
+    private static void MoveJsonIfMissing(JsonObject source, string sourceKey, JsonObject target, string targetKey)
+    {
+        if (target[targetKey] != null) return;
+        if (source[sourceKey] is JsonNode value) target[targetKey] = value.DeepClone();
+    }
+
+    private static JsonObject GetOrCreateJsonObject(JsonObject parent, string key)
+    {
+        if (parent[key] is JsonObject existing) return existing;
+        var created = new JsonObject();
+        parent[key] = created;
+        return created;
+    }
+
+    private static void MergeDefaults(JsonObject target, JsonObject defaults)
+    {
+        foreach (var (key, defaultValue) in defaults)
+        {
+            if (target[key] is not JsonNode targetValue || targetValue == null)
+            {
+                target[key] = defaultValue?.DeepClone();
+                continue;
+            }
+            if (targetValue is JsonObject targetObject && defaultValue is JsonObject defaultObject)
+                MergeDefaults(targetObject, defaultObject);
+        }
     }
 
     public async Task ModSetting()
@@ -196,17 +277,22 @@ public class ConfigSettingServices
         // 仪式圈：奖励返回时间
         if (ConfigSetting.HideoutSystem.CultistCircleTime.enable)
         {
-            var hideout =  configServices.GetHideoutConfig();
-            foreach (var craftTimeThreshold in hideout.CultistCircle.CraftTimeThresholds)
+            var circleTime = ConfigSetting.HideoutSystem.CultistCircleTime.value;
+            // -1 表示保留默认时间；仅对实际配置值生效，避免把默认值覆盖成 -1。
+            if (circleTime != -1)
             {
-                craftTimeThreshold.CraftTimeSeconds = ConfigSetting.HideoutSystem.CultistCircleTime.value;
-            }
+                var hideout = configServices.GetHideoutConfig();
+                foreach (var craftTimeThreshold in hideout.CultistCircle.CraftTimeThresholds)
+                {
+                    craftTimeThreshold.CraftTimeSeconds = circleTime;
+                }
 
-            foreach (var directReward in hideout.CultistCircle.DirectRewards)
-            {
-                directReward.CraftTimeSeconds = ConfigSetting.HideoutSystem.CultistCircleTime.value;
+                foreach (var directReward in hideout.CultistCircle.DirectRewards)
+                {
+                    directReward.CraftTimeSeconds = circleTime;
+                }
+                hideout.CultistCircle.HideoutTaskRewardTimeSeconds = circleTime;
             }
-            hideout.CultistCircle.HideoutTaskRewardTimeSeconds = 30;
         }
         //  仪式圈：奖励物品价值
         if (ConfigSetting.HideoutSystem.CultistCultistLevel.enable)
@@ -240,6 +326,9 @@ public class ConfigSettingServices
             inRaid.RaidMenuSettings.BossEnabled = ConfigSetting.RaidDefault.bossEnabled;
             inRaid.RaidMenuSettings.ScavWars = ConfigSetting.RaidDefault.scavWars;
             inRaid.RaidMenuSettings.TaggedAndCursed = ConfigSetting.RaidDefault.taggedAndCursed;
+            inRaid.RaidMenuSettings.EnablePve = ConfigSetting.RaidDefault.enablePve;
+            inRaid.RaidMenuSettings.RandomWeather = ConfigSetting.RaidDefault.randomWeather;
+            inRaid.RaidMenuSettings.RandomTime = ConfigSetting.RaidDefault.randomTime;
         }
 
         // insurance.json
@@ -986,12 +1075,7 @@ public class ConfigSettingServices
                                          ItemProps.ArmorDamage + "     穿甲：" + ItemProps.PenetrationPower + "     穿透率：" +
                                          ItemProps.PenetrationChanceObstacle + "     跳弹率：" + ItemProps.RicochetChance +
                                          "     碎弹率：" + ItemProps.FragmentationChance + "</b></color>\r\n";
-                    string newDesc = retStr_ammo + localesServer.GetInfoByKey(ItemId + " Description");
-                    localesServer.SetInfo(new GeneralInfo
-                    {
-                        Id = ItemId + " Description",
-                        Desc = newDesc,
-                    });
+                    localesServer.PrependInfo(ItemId + " Description", retStr_ammo);
                 }
             }
 
@@ -1343,6 +1427,7 @@ public class ConfigSettingServices
             foreach (var repeatableQuest in questConfig.RepeatableQuests)
             {
                 repeatableQuest.ChangeCostPercent = 0;
+                repeatableQuest.StandingChangeCost = [0];
             }
         }
 

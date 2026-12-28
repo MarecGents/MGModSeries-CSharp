@@ -1,4 +1,4 @@
-﻿using MGEditor.Models;
+using MGEditor.Models;
 using MGEditor.Resources;
 using MGEditor.Services;
 
@@ -74,6 +74,7 @@ public partial class DevelopSystemViewModel : ViewModel
 
     partial void OnLoadSpeedValueChanged(string value)
     {
+        if (!_isInitialized) return;
         ConfigJson.Globals.LoadSpeed.mode = value;
         if (value == "mode1")
         {
@@ -101,6 +102,7 @@ public partial class DevelopSystemViewModel : ViewModel
 
     partial void OnBuffsWeaponValueChanged(bool value)
     {
+        if (!_isInitialized) return;
         ConfigJson.Config.Buffs.BuffsWeapon = value;
         ConfigJson.Globals.Buffs.BuffsWeapon = value;
     }
@@ -109,6 +111,7 @@ public partial class DevelopSystemViewModel : ViewModel
 
     partial void OnBuffsArmorValueChanged(bool value)
     {
+        if (!_isInitialized) return;
         ConfigJson.Config.Buffs.BuffsArmor = value;
         ConfigJson.Globals.Buffs.BuffsArmor = value;
     }
@@ -117,6 +120,7 @@ public partial class DevelopSystemViewModel : ViewModel
 
     partial void OnBuildTimeValueChanged(double value)
     {
+        if (!_isInitialized) return;
         if (value < 0)
         {
             ConfigJson.Hideout.BuildTime.enable = false;
@@ -132,6 +136,7 @@ public partial class DevelopSystemViewModel : ViewModel
 
     partial void OnProductTimeValueChanged(double value)
     {
+        if (!_isInitialized) return;
         if (value < 0)
         {
             ConfigJson.Hideout.ProductTime.enable = false;
@@ -147,6 +152,7 @@ public partial class DevelopSystemViewModel : ViewModel
 
     partial void OnScavCaseTimeValueChanged(double value)
     {
+        if (!_isInitialized) return;
         if (value < 0)
         {
             ConfigJson.Hideout.ScavCaseTime.enable = false;
@@ -162,6 +168,7 @@ public partial class DevelopSystemViewModel : ViewModel
 
     partial void OnBonusesLevelValueChanged(int value)
     {
+        if (!_isInitialized) return;
         if (value == 1)
         {
             ConfigJson.Hideout.BonusesLevel.enable = false;
@@ -177,6 +184,7 @@ public partial class DevelopSystemViewModel : ViewModel
 
     partial void OnRewardMultipleValueChanged(int value)
     {
+        if (!_isInitialized) return;
         if (value == 1)
         {
             ConfigJson.Hideout.Qte.RewardMultiple.enable = false;
@@ -192,6 +200,7 @@ public partial class DevelopSystemViewModel : ViewModel
 
     partial void OnCultistCircleTimeValueChanged(int value)
     {
+        if (!_isInitialized) return;
         if (value == -1)
         {
             ConfigJson.Config.HideoutSystem.CultistCircleTime.enable = false;
@@ -207,6 +216,7 @@ public partial class DevelopSystemViewModel : ViewModel
 
     partial void OnCultistCultistLevelValueChanged(int value)
     {
+        if (!_isInitialized) return;
         MinMax<double> defaultMinMax = new MinMax<double>()
         {
             min = 0.7,
@@ -229,6 +239,7 @@ public partial class DevelopSystemViewModel : ViewModel
 
     partial void OnBonusTimeChanceValueChanged(double value)
     {
+        if (!_isInitialized) return;
         if (value < 0)
         {
             ConfigJson.Config.HideoutSystem.BonusTimeChance.enable = false;
@@ -244,6 +255,7 @@ public partial class DevelopSystemViewModel : ViewModel
 
     partial void OnBonusTimeThresholdValueChanged(int value)
     {
+        if (!_isInitialized) return;
         if (value == -1)
         {
             ConfigJson.Config.HideoutSystem.BonusTimeThreshold.enable = false;
@@ -259,6 +271,7 @@ public partial class DevelopSystemViewModel : ViewModel
 
     partial void OnQuestValueValueChanged(double value)
     {
+        if (!_isInitialized) return;
         if (value is -1)
         {
             ConfigJson.Templates.QuestSystem.QuestValue.enable = false;
@@ -274,6 +287,7 @@ public partial class DevelopSystemViewModel : ViewModel
 
     partial void OnQuestCDTimeValueChanged(int value)
     {
+        if (!_isInitialized) return;
         if (value is -1)
         {
             ConfigJson.Templates.QuestSystem.QuestCDTime.enable = false;

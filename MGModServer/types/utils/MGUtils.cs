@@ -1,4 +1,4 @@
-﻿using _MGMod.types.models.Paths;
+using _MGMod.types.models.Paths;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Models.Common;
@@ -32,6 +32,20 @@ public class MGUtils(
             return modHelper.GetJsonDataFromFile<T>(fullPath, filePath.FileName);
         }
         return default;
+    }
+
+    /// <summary>读取 JSON 原始文本；用于配置升级时先合并默认模板，再交给 SPT JsonUtil 反序列化。</summary>
+    public virtual string? GetJsonTextFromFile(PathType filePath, bool useModPath = true)
+    {
+        var fullPath = useModPath ? Path.Combine(modPath, filePath.Path) : filePath.Path;
+        var path = Path.Combine(fullPath, filePath.FileName);
+        return File.Exists(path) ? File.ReadAllText(path) : null;
+    }
+
+    /// <summary>使用 SPT 5.0 JsonUtil 的序列化选项反序列化内存 JSON 文本。</summary>
+    public virtual T? DeserializeJson<T>(string? json)
+    {
+        return string.IsNullOrWhiteSpace(json) ? default : jsonUtil.Deserialize<T>(json);
     }
 
     /// <summary>

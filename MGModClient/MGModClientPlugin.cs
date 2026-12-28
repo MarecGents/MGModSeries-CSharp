@@ -4,7 +4,6 @@ using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Unity.IL2CPP;
 using MGModClient.Framework;
-using MGModClient.Models;
 using MGModClient.Resources;
 using MGModClient.Services;
 using SPTushonka.Reflection.Il2Cpp;
@@ -17,13 +16,13 @@ namespace MGModClient;
 /// （以及 csproj 的 PluginGuid/PluginName）即可完成改名，业务代码无需改动。
 ///
 /// 功能（各 mod 之间无前置关系，按能力自动分派）：
-///  - 配置编辑：对「提供 res/config/config.json 的 mod」做文件编辑 + F12 配置镜像；
+///  - 游戏内菜单：通过 BepInEx ConfigurationManager（F1）提供语言与两个客户端功能开关；
 ///  - 客户端资源：加载「提供 bundles/resources/ 的 mod」的 rig 布局等资源并注入 ResourcesCache；
 ///  - 热成像瞄具：读取「提供 res/plugins/scope_allow_in_thermal.json 的 mod」的白名单并合并，
 ///    仅对白名单内的瞄具在热成像下恢复可用（游戏原版瞄具不受影响）。
 ///
 /// 设计约束：
-///  - 核心功能（配置编辑）不打游戏逻辑补丁 → 只做文件编辑 + Config 镜像；
+///  - 服务端 config.json 的读取/修改/保存由 MGModEditor 负责，客户端不再维护旧配置镜像链；
 ///  - 【例外】ThermalScopePatch / ChineseNameSupport 通过 SPTushonka 的 ModulePatch 打补丁；
 ///  - 编译依赖 BepInEx.Unity.IL2CPP、EscapeFromTushonka.GameLibs、SPTushonka.Modules；
 ///    ConfigurationManager 是可选的运行时插件，通过反射调用。
@@ -56,6 +55,9 @@ public sealed class MGModClientPlugin : BasePlugin
     /// <summary>是否启用「服务端插件白名单」（关闭后仅用上面的手动列表）。</summary>
     public static ConfigEntry<bool> ThermalScopeUseServerPlugins { get; private set; }
 
+    /// <summary>MG 商人白名单瞄具在热成像下可用（客户端菜单对外开关，默认开启）。</summary>
+    public static ConfigEntry<bool> ThermalScopesEnable { get; private set; }
+
     /// <summary>允许预设名 / 玩家昵称输入中文（默认开启）。</summary>
     public static ConfigEntry<bool> ChineseNamesEnable { get; private set; }
 
@@ -66,11 +68,12 @@ public sealed class MGModClientPlugin : BasePlugin
     private ConfigEntry<string> _modsRootOverride;
     private ConfigEntry<string> _extraModDirectories;
     private ConfigEntry<bool> _autoDiscoverMods;
-    private ConfigEntry<string> _serverConfigPath;
 
-    private ServerConfigLocator _configLocator;
-    private ConfigMirror _mirror;
-    private SyncService _syncService;
+    // ConfigurationManager（F1）菜单标签：语言切换时修改这些对象，再调用 BuildSettingList 重建列表。
+    private readonly ConfigurationManagerAttributes _languageMenuAttr = new() { Order = 30 };
+    private readonly ConfigurationManagerAttributes _chineseNamesMenuAttr = new() { Order = 20 };
+    private readonly ConfigurationManagerAttributes _thermalScopesMenuAttr = new() { Order = 10 };
+    private static readonly ConfigurationManagerAttributes HiddenMenuAttr = new() { Browsable = false };
 
     public override void Load()
     {
@@ -82,8 +85,10 @@ public sealed class MGModClientPlugin : BasePlugin
         // ① 最先绑定 Language（Locales.Get 依赖它；RadarConfig.cs:66-69 同款约束）
         Language = Config.Bind(Section, "Language", "EN",
             new ConfigDescription("Menu language",
-                new AcceptableValueList<string>("EN", "ZH", "RU", "KO", "FR", "JP")));
+                new AcceptableValueList<string>("EN", "ZH", "RU", "KO", "FR", "JP"),
+                _languageMenuAttr));
         Language.SettingChanged += OnLanguageChanged;
+        RefreshMenuLocalization();
 
         // ② mod 识别：Known 清单（ModRegistry.cs 单点） + 配置追加 + marker 自动发现
         BindModDetectionConfigs();
@@ -97,30 +102,13 @@ public sealed class MGModClientPlugin : BasePlugin
         Log.LogInfo($"{LogPrefix} mods 根: {ModRegistry.ModsRoot}（layout={ModRegistry.LayoutId}）");
         Log.LogInfo($"{LogPrefix} 已识别: {ModRegistry.Describe()}");
 
-        // ③ 配置编辑主链路：自动挑选「提供 config.json 的 mod」
-        _configLocator = new ServerConfigLocator();
-        _configLocator.Resolve(_serverConfigPath.Value);
-        if (_configLocator.ConfigPath != null)
-        {
-            _mirror = new ConfigMirror();
-            _mirror.BindAll(Config, LoadModelFromDisk());
-            _syncService = new SyncService(_mirror, _configLocator);
-            Config.SettingChanged += _syncService.OnEntryChanged;
-            Log.LogInfo($"{LogPrefix} 配置编辑已启用: {_configLocator.ConfigPath}" +
-                           $"（来源={_configLocator.LastReason}, mod={_configLocator.ModId ?? "手动路径"}）");
-        }
-        else
-        {
-            Log.LogWarning($"{LogPrefix} 未找到服务端 config.json，配置编辑跳过：{_configLocator.LastReason}");
-        }
-
-        // ④ 客户端资源加载：遍历所有提供 bundles/resources/ 的 mod
+        // ③ 客户端资源加载：遍历所有提供 bundles/resources/ 的 mod
         ClientResourceLoader.LoadAll(Log);
 
-        // ⑤ 热成像 × 瞄具：白名单 = 服务端插件产物 ∪ 手动追加
+        // ④ 热成像 × 瞄具：白名单 = 服务端插件产物 ∪ 手动追加
         BindThermalScopeConfigs();
         ThermalScopeProbeService.Logger = Log;
-        ThermalScopeProbeService.Mode = ThermalScope.Value;
+        ApplyThermalScopeSettings(logChange: false);
 
         ThermalScopeAllowListProvider.Init(Log);
         ThermalScopeAllowListProvider.Changed += OnEffectiveAllowListChanged;
@@ -130,7 +118,7 @@ public sealed class MGModClientPlugin : BasePlugin
 
         ThermalScopePatch.Install(Log);
 
-        // ⑥ 中文名称支持：枪械/装备/弹匣预设名 + 玩家昵称
+        // ⑤ 中文名称支持：枪械/装备/弹匣预设名 + 玩家昵称
         BindChineseNameConfigs();
         ChineseNameSupport.Install(Log);
 
@@ -144,20 +132,20 @@ public sealed class MGModClientPlugin : BasePlugin
         _modsRootOverride = Config.Bind(Section, "Mods Root Override", "",
             new ConfigDescription(
                 "直接指定服务端 mods 根目录（空 = 按 SPT 版本布局自动探测）。\n" +
-                "布局候选见 Framework/SptLayout.cs：SPT 4.1.x → SPT_Runtime/user/mods；4.0.x → SPT/user/mods；3.x → user/mods。"));
+                "布局候选见 Framework/SptLayout.cs：SPT 4.1.x → SPT_Runtime/user/mods；4.0.x → SPT/user/mods；3.x → user/mods。",
+                null, HiddenMenuAttr));
 
         _extraModDirectories = Config.Bind(Section, "Extra Mod Directories", "",
             new ConfigDescription(
                 "额外识别的 mod 目录名（逗号分隔，位于 mods 根下）。\n" +
-                "用于框架分叉后改名、且不想重新编译客户端的场景；已知清单见 Framework/ModRegistry.cs。"));
+                "用于框架分叉后改名、且不想重新编译客户端的场景；已知清单见 Framework/ModRegistry.cs。",
+                null, HiddenMenuAttr));
 
         _autoDiscoverMods = Config.Bind(Section, "Auto Discover Mods", true,
             new ConfigDescription(
                 "自动发现同框架 mod：扫描 mods 根下一层，按特征文件（res/plugins、res/services/TraderDB、traders+bundles.json 等）判定。\n" +
-                "误判无害：只会在该目录内寻找已知文件；关闭后仅识别已知清单 + 上面的额外目录。"));
-
-        _serverConfigPath = Config.Bind(Section, "Server Config Path", "",
-            new ConfigDescription("手动指定服务端 res/config/config.json 的完整路径（空 = 自动探测）。"));
+                "误判无害：只会在该目录内寻找已知文件；关闭后仅识别已知清单 + 上面的额外目录。",
+                null, HiddenMenuAttr));
     }
 
     private void BindChineseNameConfigs()
@@ -165,12 +153,15 @@ public sealed class MGModClientPlugin : BasePlugin
         ChineseNamesEnable = Config.Bind(Section, "Chinese Names Enable", true,
             new ConfigDescription(
                 "允许枪械/装备/弹匣预设名与玩家昵称输入中文（客户端补丁；服务端无需改动）。\n" +
-                "关闭后恢复游戏原版规则：仅允许 0-9 A-Z a-z 空格 - _。"));
+                "关闭后恢复游戏原版规则：仅允许 0-9 A-Z a-z 空格 - _。",
+                null, _chineseNamesMenuAttr));
+        RefreshMenuLocalization();
 
         ChineseNamesForceFontFallback = Config.Bind(Section, "Chinese Names Force Font Fallback", true,
             new ConfigDescription(
                 "当前游戏语言不是简体中文时，把所有 UI 字体挂上 SimSun 中文字形 fallback。\n" +
-                "语言=简体中文时游戏自身已挂好（本项不会重复处理）；仅在英文/俄文等语言下才需要。"));
+                "语言=简体中文时游戏自身已挂好（本项不会重复处理）；仅在英文/俄文等语言下才需要。",
+                null, HiddenMenuAttr));
 
         ChineseNamesEnable.SettingChanged += (_, __) => ApplyChineseNameSettings();
         ChineseNamesForceFontFallback.SettingChanged += (_, __) => ApplyChineseNameSettings();
@@ -186,44 +177,37 @@ public sealed class MGModClientPlugin : BasePlugin
     }
 
     private void BindThermalScopeConfigs()
-    {        ThermalScopeUseServerPlugins = Config.Bind(Section, "ThermalScope Use Server Plugins", true,
-            new ConfigDescription(
-                "启用服务端插件白名单：读取各已识别 mod 的 res/plugins/scope_allow_in_thermal.json 并合并。\n" +
-                "物品是否允许热成像下使用由服务端物品配置（plugin.scope_allow_in_thermal）决定。"));
-
-        ThermalScopeAllowList = Config.Bind(Section, "ThermalScope AllowList", "",
-            new ConfigDescription(
-                "手动追加白名单（逗号分隔的瞄具 TemplateId / 物品 _id）。默认空 —— 正常由服务端插件列表提供。\n" +
-                "此项仅用于临时调试；与服务端列表取并集。留空且服务端列表为空 = 功能完全关闭（原版行为完全保留）。"));
-
+    {
+        // 先绑定旧的隐藏模式，读取老配置的 Off 值；新总开关缺失时继承旧 Off 的关闭语义，
+        // 其余老配置（默认 ForwardAlpha）仍默认开启。
         ThermalScope = Config.Bind(Section, "ThermalScope Mode", "ForwardAlpha",
             new ConfigDescription(
                 "热成像下瞄具的工作模式：Off=关闭；ForwardAlpha=前向透明阶段前把全局置 0（推荐，已验证有效）；" +
                 "Global=全局置 0（影响整帧，仅诊断用）；Material=按材质写（已验证无效，仅作对照）",
-                new AcceptableValueList<string>("Off", "ForwardAlpha", "Global", "Material")));
+                new AcceptableValueList<string>("Off", "ForwardAlpha", "Global", "Material"),
+                HiddenMenuAttr));
+
+        ThermalScopesEnable = Config.Bind(Section, "ThermalScope Enable",
+            !string.Equals(ThermalScope.Value, "Off", StringComparison.OrdinalIgnoreCase),
+            MenuDescription(_thermalScopesMenuAttr, "Menu.ThermalScopes.Name", "Menu.ThermalScopes.Description"));
+
+        ThermalScopeUseServerPlugins = Config.Bind(Section, "ThermalScope Use Server Plugins", true,
+            new ConfigDescription(
+                "启用服务端插件白名单：读取各已识别 mod 的 res/plugins/scope_allow_in_thermal.json 并合并。\n" +
+                "物品是否允许热成像下使用由服务端物品配置（plugin.scope_allow_in_thermal）决定。",
+                null, HiddenMenuAttr));
+
+        ThermalScopeAllowList = Config.Bind(Section, "ThermalScope AllowList", "",
+            new ConfigDescription(
+                "手动追加白名单（逗号分隔的瞄具 TemplateId / 物品 _id）。默认空 —— 正常由服务端插件列表提供。\n" +
+                "此项仅用于临时调试；与服务端列表取并集。留空且服务端列表为空 = 功能完全关闭（原版行为完全保留）。",
+                null, HiddenMenuAttr));
 
         // 变更回调
         ThermalScopeAllowList.SettingChanged += OnThermalScopeAllowListChanged;
         ThermalScopeUseServerPlugins.SettingChanged += OnThermalScopeUseServerPluginsChanged;
         ThermalScope.SettingChanged += OnThermalScopeModeChanged;
-    }
-
-    private MGConfig LoadModelFromDisk()
-    {
-        var cfg = new MGConfig();
-        if (_configLocator?.ConfigPath == null) return cfg;
-
-        var onDisk = JsonUtils.Read<MGConfig>(_configLocator.ConfigPath);
-        if (onDisk != null)
-        {
-            cfg.CopyFrom(onDisk);
-        }
-        else
-        {
-            // 文件存在但解析失败 → 损坏；打日志警告，而非静默回退默认
-            Log.LogWarning($"{LogPrefix} config.json 读取失败或损坏，已使用默认配置：{_configLocator.ConfigPath}");
-        }
-        return cfg;
+        ThermalScopesEnable.SettingChanged += OnThermalScopesEnableChanged;
     }
 
     // ==================== 事件回调 ====================
@@ -237,9 +221,32 @@ public sealed class MGModClientPlugin : BasePlugin
 
     private void OnThermalScopeModeChanged(object sender, EventArgs e)
     {
-        ThermalScopeProbeService.Mode = ThermalScope.Value;
+        ApplyThermalScopeSettings(logChange: true);
+    }
+
+    private void OnThermalScopesEnableChanged(object sender, EventArgs e)
+    {
+        ApplyThermalScopeSettings(logChange: true);
+    }
+
+    /// <summary>菜单总开关关闭时强制 Off；开启时使用兼容的热成像模式（旧配置里的 Off 视为默认 ForwardAlpha）。</summary>
+    private string EffectiveThermalMode()
+    {
+        if (!ThermalScopesEnable.Value) return "Off";
+        return string.Equals(ThermalScope.Value, "Off", StringComparison.OrdinalIgnoreCase)
+            ? "ForwardAlpha"
+            : ThermalScope.Value;
+    }
+
+    private void ApplyThermalScopeSettings(bool logChange)
+    {
+        var mode = EffectiveThermalMode();
+        ThermalScopeProbeService.Mode = mode;
         ThermalScopeProbeService.ResetState();
-        Log.LogInfo($"[ThermalScope] 模式切换为 {ThermalScope.Value}");
+        if (logChange)
+        {
+            Log.LogInfo($"[ThermalScope] 功能={(ThermalScopesEnable.Value ? "启用" : "禁用")}，模式={mode}");
+        }
     }
 
     private void OnThermalScopeAllowListChanged(object sender, EventArgs e)
@@ -254,9 +261,33 @@ public sealed class MGModClientPlugin : BasePlugin
 
     private void OnLanguageChanged(object sender, EventArgs e)
     {
-        // 值保真收集 → 移除重建 → Save → CM.BuildSettingList() 刷新（见落地方案 §5.3）
-        Log.LogInfo($"语言切换为 {Language.Value}（重建 ConfigEntry + 刷新菜单，待实现）");
-        // TODO(M1): ConfigEntryRegistry.CollectValues → 移除重建 → Config.Save() → ConfigurationManagerBridge.BuildSettingList()
+        RefreshMenuLocalization();
+        ConfigurationManagerBridge.BuildSettingList();
+        Log.LogInfo($"语言切换为 {Language.Value}，菜单文本已刷新");
+    }
+
+    // ==================== 游戏内菜单 i18n ====================
+
+    private static ConfigDescription MenuDescription(
+        ConfigurationManagerAttributes attr, string nameKey, string descriptionKey,
+        AcceptableValueBase acceptable = null)
+    {
+        attr.DispName = Locales.Get(nameKey);
+        attr.Description = Locales.Get(descriptionKey);
+        return new ConfigDescription(attr.Description, acceptable, attr);
+    }
+
+    /// <summary>语言切换时更新 ConfigurationManager 反射读取的本地化 tag；随后重建 F1 列表。</summary>
+    private void RefreshMenuLocalization()
+    {
+        _languageMenuAttr.DispName = Locales.Get("Menu.Language.Name");
+        _languageMenuAttr.Description = Locales.Get("Menu.Language.Description");
+
+        _chineseNamesMenuAttr.DispName = Locales.Get("Menu.ChineseNames.Name");
+        _chineseNamesMenuAttr.Description = Locales.Get("Menu.ChineseNames.Description");
+
+        _thermalScopesMenuAttr.DispName = Locales.Get("Menu.ThermalScopes.Name");
+        _thermalScopesMenuAttr.Description = Locales.Get("Menu.ThermalScopes.Description");
     }
 
 }

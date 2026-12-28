@@ -1,4 +1,4 @@
-﻿using System.Windows.Documents;
+using System.Windows.Documents;
 using MGEditor.Models;
 using MGEditor.Resources;
 using MGEditor.Services;
@@ -59,6 +59,7 @@ public partial class RaidSystemViewModel: ViewModel
 
     partial void OnUsecRateValueChanged(int value)
     {
+        if (!_isInitialized) return;
         if (value < 0)
         {
             ConfigJson.Locations.USECRate.enable = false;
@@ -74,6 +75,7 @@ public partial class RaidSystemViewModel: ViewModel
     private double _raidTimeValue;
     partial void OnRaidTimeValueChanged(double value)
     {
+        if (!_isInitialized) return;
         if (value < 0)
         {
             ConfigJson.Locations.RaidTime.enable = false;
@@ -89,6 +91,7 @@ public partial class RaidSystemViewModel: ViewModel
     private double _bossSpwanChanceValue;
     partial void OnBossSpwanChanceValueChanged(double value)
     {
+        if (!_isInitialized) return;
         if (value < 0)
         {
             ConfigJson.Locations.BOSSSpwanChance.enable = false;
@@ -119,14 +122,9 @@ public partial class RaidSystemViewModel: ViewModel
         SetWeatherSettingEnable();
         WeatherMode = ConfigJson.Config.WeatherSettings.mode;
         CloudsMode = ConfigJson.Config.WeatherSettings.clouds.type;
-        ConfigJson.Config.WeatherSettings.clouds.weights = ConfigItemList.CloudModeWeight[CloudsMode];
         WindMode = ConfigJson.Config.WeatherSettings.windSpeed.type;
-        ConfigJson.Config.WeatherSettings.windSpeed.weights = ConfigItemList.WindModeWeight[WindMode];
         RainMode = ConfigJson.Config.WeatherSettings.rain.type;
-        ConfigJson.Config.WeatherSettings.rain.weights = ConfigItemList.RainModeWeight[RainMode];
-        SetRainIntensity(RainMode);
         FogMode = ConfigJson.Config.WeatherSettings.fog.type;
-        ConfigJson.Config.WeatherSettings.fog.weights = ConfigItemList.FogModeWeight[FogMode];
     }
     private void SetWeatherSettingEnable()
     {
@@ -135,6 +133,7 @@ public partial class RaidSystemViewModel: ViewModel
 
     partial void OnWeatherModeChanged(string value)
     {
+        if (!_isInitialized) return;
         if (value == "Custom")
         {
             ConfigJson.Config.WeatherSettings.mode = value;
@@ -188,16 +187,19 @@ public partial class RaidSystemViewModel: ViewModel
     }
     partial void OnCloudsModeChanged(string value)
     {
+        if (!_isInitialized) return;
         ConfigJson.Config.WeatherSettings.clouds.type = value;
         ConfigJson.Config.WeatherSettings.clouds.weights = ConfigItemList.CloudModeWeight[value];
     }
     partial void OnWindModeChanged(string value)
     {
+        if (!_isInitialized) return;
         ConfigJson.Config.WeatherSettings.windSpeed.type = value;
         ConfigJson.Config.WeatherSettings.windSpeed.weights = ConfigItemList.WindModeWeight[value];
     }
     partial void OnRainModeChanged(string value)
     {
+        if (!_isInitialized) return;
         ConfigJson.Config.WeatherSettings.rain.type = value;
         ConfigJson.Config.WeatherSettings.rain.weights = ConfigItemList.RainModeWeight[value];
         SetRainIntensity(value);
@@ -246,6 +248,7 @@ public partial class RaidSystemViewModel: ViewModel
     }
     partial void OnFogModeChanged(string value)
     {
+        if (!_isInitialized) return;
         ConfigJson.Config.WeatherSettings.fog.type = value;
         ConfigJson.Config.WeatherSettings.fog.weights = ConfigItemList.FogModeWeight[value];
     }
@@ -279,81 +282,104 @@ public partial class RaidSystemViewModel: ViewModel
 
     private void MapInsuranceSettingInit()
     {
-        
-        IsBigmapEnable = ConfigJson.Locations.MapInsurance["Bigmap"];
-        IsFactoryEnable = ConfigJson.Locations.MapInsurance["Factory4Day"] && ConfigJson.Locations.MapInsurance["Factory4Night"] && ConfigJson.Locations.MapInsurance["FactoryEvent"];
-        IsInterchangeEnable = ConfigJson.Locations.MapInsurance["Interchange"];
-        IsLaboratoryEnable = ConfigJson.Locations.MapInsurance["Laboratory"] && ConfigJson.Locations.MapInsurance["LaboratoryDark"] && ConfigJson.Locations.MapInsurance["LaboratoryEvent"];
-        IsLighthouseEnable = ConfigJson.Locations.MapInsurance["Lighthouse"] && ConfigJson.Locations.MapInsurance["Lighthouse2"];
-        IsRezervBaseEnable = ConfigJson.Locations.MapInsurance["RezervBase"];
-        IsSandboxEnable = ConfigJson.Locations.MapInsurance["Sandbox"] && ConfigJson.Locations.MapInsurance["SandboxHigh"] && ConfigJson.Locations.MapInsurance["SandboxStart"];
-        IsShorelineEnable = ConfigJson.Locations.MapInsurance["Shoreline"];
-        IsTarkovStreetsEnable = ConfigJson.Locations.MapInsurance["TarkovStreets"];
-        IsWoodsEnable = ConfigJson.Locations.MapInsurance["Woods"];
-        IsLabyrinthEnable = ConfigJson.Locations.MapInsurance["Labyrinth"];
-        IsIcebreakerEnable = ConfigJson.Locations.MapInsurance["Icebreaker"];
-        IsTerminalUiEnable = ConfigJson.Locations.MapInsurance["TerminalUi"];
+
+        IsBigmapEnable = GetMapInsurance("Bigmap");
+        IsFactoryEnable = GetMapInsurance("Factory4Day") && GetMapInsurance("Factory4Night") && GetMapInsurance("FactoryEvent");
+        IsInterchangeEnable = GetMapInsurance("Interchange");
+        IsLaboratoryEnable = GetMapInsurance("Laboratory") && GetMapInsurance("LaboratoryDark") && GetMapInsurance("LaboratoryEvent");
+        IsLighthouseEnable = GetMapInsurance("Lighthouse") && GetMapInsurance("Lighthouse2");
+        IsRezervBaseEnable = GetMapInsurance("RezervBase");
+        IsSandboxEnable = GetMapInsurance("Sandbox") && GetMapInsurance("SandboxHigh") && GetMapInsurance("SandboxStart");
+        IsShorelineEnable = GetMapInsurance("Shoreline");
+        IsTarkovStreetsEnable = GetMapInsurance("TarkovStreets");
+        IsWoodsEnable = GetMapInsurance("Woods");
+        IsLabyrinthEnable = GetMapInsurance("Labyrinth");
+        IsIcebreakerEnable = GetMapInsurance("Icebreaker");
+        IsTerminalUiEnable = GetMapInsurance("TerminalUi");
+    }
+
+    private bool GetMapInsurance(string key)
+        => ConfigJson.Locations.MapInsurance != null &&
+           ConfigJson.Locations.MapInsurance.TryGetValue(key, out var enabled) && enabled;
+
+    private void SetMapInsurance(string key, bool value)
+    {
+        if (ConfigJson.Locations.MapInsurance != null)
+            ConfigJson.Locations.MapInsurance[key] = value;
     }
 
     partial void OnIsBigmapEnableChanged(bool value)
     {
-        ConfigJson.Locations.MapInsurance["Bigmap"] = value;
+        if (!_isInitialized) return;
+        SetMapInsurance("Bigmap", value);
     }
     partial void OnIsFactoryEnableChanged(bool value)
     {
-        ConfigJson.Locations.MapInsurance["Factory4Day"] = value;
-        ConfigJson.Locations.MapInsurance["Factory4Night"] = value;
-        ConfigJson.Locations.MapInsurance["FactoryEvent"] = value;
+        if (!_isInitialized) return;
+        SetMapInsurance("Factory4Day", value);
+        SetMapInsurance("Factory4Night", value);
+        SetMapInsurance("FactoryEvent", value);
     }
     partial void OnIsInterchangeEnableChanged(bool value)
     {
-        ConfigJson.Locations.MapInsurance["Interchange"] = value;
+        if (!_isInitialized) return;
+        SetMapInsurance("Interchange", value);
     }
     partial void OnIsLaboratoryEnableChanged(bool value)
     {
-        ConfigJson.Locations.MapInsurance["Laboratory"] = value;
-        ConfigJson.Locations.MapInsurance["LaboratoryDark"] = value;
-        ConfigJson.Locations.MapInsurance["LaboratoryEvent"] = value;
+        if (!_isInitialized) return;
+        SetMapInsurance("Laboratory", value);
+        SetMapInsurance("LaboratoryDark", value);
+        SetMapInsurance("LaboratoryEvent", value);
     }
 
     partial void OnIsLighthouseEnableChanged(bool value)
     {
-        ConfigJson.Locations.MapInsurance["Lighthouse"] = value;
-        ConfigJson.Locations.MapInsurance["Lighthouse2"] = value;
+        if (!_isInitialized) return;
+        SetMapInsurance("Lighthouse", value);
+        SetMapInsurance("Lighthouse2", value);
     }
     partial void OnIsRezervBaseEnableChanged(bool value)
     {
-        ConfigJson.Locations.MapInsurance["RezervBase"] = value;
+        if (!_isInitialized) return;
+        SetMapInsurance("RezervBase", value);
     }
     partial void OnIsSandboxEnableChanged(bool value)
     {
-        ConfigJson.Locations.MapInsurance["Sandbox"] = value;
-        ConfigJson.Locations.MapInsurance["SandboxHigh"] = value;
-        ConfigJson.Locations.MapInsurance["SandboxStart"] = value;
+        if (!_isInitialized) return;
+        SetMapInsurance("Sandbox", value);
+        SetMapInsurance("SandboxHigh", value);
+        SetMapInsurance("SandboxStart", value);
     }
     partial void OnIsShorelineEnableChanged(bool value)
     {
-        ConfigJson.Locations.MapInsurance["Shoreline"] = value;
+        if (!_isInitialized) return;
+        SetMapInsurance("Shoreline", value);
     }
     partial void OnIsTarkovStreetsEnableChanged(bool value)
     {
-        ConfigJson.Locations.MapInsurance["TarkovStreets"] = value;
+        if (!_isInitialized) return;
+        SetMapInsurance("TarkovStreets", value);
     }
     partial void OnIsWoodsEnableChanged(bool value)
     {
-        ConfigJson.Locations.MapInsurance["Woods"] = value;
+        if (!_isInitialized) return;
+        SetMapInsurance("Woods", value);
     }
     partial void OnIsLabyrinthEnableChanged(bool value)
     {
-        ConfigJson.Locations.MapInsurance["Labyrinth"] = value;
+        if (!_isInitialized) return;
+        SetMapInsurance("Labyrinth", value);
     }
     partial void OnIsIcebreakerEnableChanged(bool value)
     {
-        ConfigJson.Locations.MapInsurance["Icebreaker"] = value;
+        if (!_isInitialized) return;
+        SetMapInsurance("Icebreaker", value);
     }
     partial void OnIsTerminalUiEnableChanged(bool value)
     {
-        ConfigJson.Locations.MapInsurance["TerminalUi"] = value;
+        if (!_isInitialized) return;
+        SetMapInsurance("TerminalUi", value);
     }
     
 }

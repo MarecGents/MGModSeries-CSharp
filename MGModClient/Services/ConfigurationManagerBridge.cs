@@ -18,7 +18,7 @@ public static class ConfigurationManagerBridge
             if (chainloader == null) return;
 
             object cm = null;
-            if (chainloader.Plugins.TryGetValue("BepInEx.cfg", out var info))
+            if (chainloader.Plugins.TryGetValue("com.bepis.bepinex.configurationmanager", out var info))
                 cm = info.Instance;
 
             if (cm == null)

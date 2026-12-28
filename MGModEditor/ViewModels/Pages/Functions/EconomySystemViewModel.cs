@@ -1,4 +1,4 @@
-﻿using MGEditor.Models;
+using MGEditor.Models;
 using MGEditor.Resources;
 using MGEditor.Services;
 
@@ -53,6 +53,7 @@ public partial class EconomySystemViewModel: ViewModel
 
     partial void OnUpdateTimeValueChanged(int value)
     {
+        if (!_isInitialized) return;
         if (value < 0)
         {
             ConfigJson.Config.UpdateTime.enable = false;
@@ -69,6 +70,7 @@ public partial class EconomySystemViewModel: ViewModel
 
     partial void OnInsuranceTimeValueChanged(int value)
     {
+        if (!_isInitialized) return;
         if (value < 0)
         {
             ConfigJson.Traders.InsuranceTime.enable = false;
@@ -84,6 +86,7 @@ public partial class EconomySystemViewModel: ViewModel
     private double _insuranceCostValue;
     partial void OnInsuranceCostValueChanged(double value)
     {
+        if (!_isInitialized) return;
         if (value < 0)
         {
             ConfigJson.Traders.InsuranceCost.enable = false;
@@ -99,6 +102,7 @@ public partial class EconomySystemViewModel: ViewModel
     private int _returnChanceValue;
     partial void OnReturnChanceValueChanged(int value)
     {
+        if (!_isInitialized) return;
         if(value < 0)
         {
             ConfigJson.Config.ReturnChance.enable = false;
