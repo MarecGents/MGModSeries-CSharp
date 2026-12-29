@@ -4,6 +4,8 @@
     "_name": "FG-SoftArmorRight-Enhance",
     "_parent": "65649eb40bf0ed77b8044453",
     "_props": {
+      "IsNotDeletableFromQuestStashAfterQuestComplete": false,
+      "RagfairLevelToTrade": 0,
       "AnimationVariantsNumber": 0,
       "ArmorMaterial": "Aramid",
       "ArmorType": "Light",
@@ -23,7 +25,6 @@
       "Description": "FG-SoftArmorRight-Enhance",
       "DiscardLimit": -1,
       "DiscardingBlock": false,
-      "DropSoundType": "None",
       "Durability": 52,
       "ExamineExperience": 0,
       "ExamineTime": 1,

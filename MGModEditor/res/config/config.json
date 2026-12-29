@@ -179,7 +179,6 @@
         },
         "SuperHero": false,
         "LootMultiplier": {
-            "Value": 1,
             "Global": 1
         },
         "ArmorRepairPerfect": false,

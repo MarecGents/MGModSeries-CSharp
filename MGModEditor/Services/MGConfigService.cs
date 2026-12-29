@@ -48,7 +48,7 @@ public class MGConfigService
         {
             // config.json 缺失或损坏（如上次保存中断导致半写文件）→ 先备份损坏文件再回退 defaultConfig.json，
             // 避免后续保存静默覆盖用户文件（醒目提示由服务端启动日志承担，编辑器保持轻量）。
-            if (configContent != null && fileUtils.FileExists(configPath))
+            if (fileUtils.FileExists(configPath))
             {
                 var backupPath = configPath + ".corrupt-" + DateTime.Now.ToString("yyyyMMddHHmmss", CultureInfo.InvariantCulture);
                 try { fileUtils.CopyFile(configPath, backupPath, overwrite: true); }
@@ -91,13 +91,13 @@ public class MGConfigService
         var locations = GetOrCreateObject(root, "Locations");
         MoveIfMissing(config, "USECRate", locations, "USECRate");
         MoveIfMissing(config, "AISpawnNumber", locations, "AISpawnNumber");
-        if (config["BotSystem"] is JsonObject configBotSystem &&
-            configBotSystem["BotNameAdd"] is JsonNode botNameAdd)
+        if (root["Bot"] is JsonObject bot &&
+            bot["BotSystem"] is JsonObject botSystem &&
+            botSystem["BotNameAdd"] is JsonNode botNameAdd)
         {
-            var bot = GetOrCreateObject(root, "Bot");
-            var botSystem = GetOrCreateObject(bot, "BotSystem");
-            if (botSystem["BotNameAdd"] == null)
-                botSystem["BotNameAdd"] = botNameAdd.DeepClone();
+            var configBotSystem = GetOrCreateObject(config, "BotSystem");
+            if (configBotSystem["BotNameAdd"] == null)
+                configBotSystem["BotNameAdd"] = botNameAdd.DeepClone();
         }
     }
 

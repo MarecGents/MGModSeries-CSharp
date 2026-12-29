@@ -284,12 +284,13 @@ public partial class RaidSystemViewModel: ViewModel
     {
 
         IsBigmapEnable = GetMapInsurance("Bigmap");
-        IsFactoryEnable = GetMapInsurance("Factory4Day") && GetMapInsurance("Factory4Night") && GetMapInsurance("FactoryEvent");
+        // 任一子地图已开启即视为该组合开启，兼容旧版仅有主地图键的配置。
+        IsFactoryEnable = GetMapInsurance("Factory4Day") || GetMapInsurance("Factory4Night") || GetMapInsurance("FactoryEvent");
         IsInterchangeEnable = GetMapInsurance("Interchange");
-        IsLaboratoryEnable = GetMapInsurance("Laboratory") && GetMapInsurance("LaboratoryDark") && GetMapInsurance("LaboratoryEvent");
-        IsLighthouseEnable = GetMapInsurance("Lighthouse") && GetMapInsurance("Lighthouse2");
+        IsLaboratoryEnable = GetMapInsurance("Laboratory") || GetMapInsurance("LaboratoryDark") || GetMapInsurance("LaboratoryEvent");
+        IsLighthouseEnable = GetMapInsurance("Lighthouse") || GetMapInsurance("Lighthouse2");
         IsRezervBaseEnable = GetMapInsurance("RezervBase");
-        IsSandboxEnable = GetMapInsurance("Sandbox") && GetMapInsurance("SandboxHigh") && GetMapInsurance("SandboxStart");
+        IsSandboxEnable = GetMapInsurance("Sandbox") || GetMapInsurance("SandboxHigh") || GetMapInsurance("SandboxStart");
         IsShorelineEnable = GetMapInsurance("Shoreline");
         IsTarkovStreetsEnable = GetMapInsurance("TarkovStreets");
         IsWoodsEnable = GetMapInsurance("Woods");

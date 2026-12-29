@@ -267,9 +267,9 @@ public class TemplatesServer(
         return GetTemplates().Quests;
     }
 
-    public void AddCustomItem(NewItemFromCloneDetails item)
+    public CreateItemResult AddCustomItem(NewItemFromCloneDetails item)
     {
-        customItemService.CreateItemFromClone(item);
+        return customItemService.CreateItemFromClone(item);
     }
 
     public void AddCustomItems(List<NewItemFromCloneDetails> itemList)
@@ -280,13 +280,13 @@ public class TemplatesServer(
         }
     }
 
-    public void AddMGItemsToDB(MGItem item)
+    public bool AddMGItemsToDB(MGItem item)
     {
         if (!IsItemExists(item.items.cloneId))
         {
             logger.LogWithColor($"MG独立物品id为{item.items.newId}的\"cloneId\"未能在items.json找到，无法添加到游戏中，请检查\"cloneId\"是否正确！",
                 Color.Cyan);
-            return;
+            return false;
         }
 
         /*
@@ -317,10 +317,27 @@ public class TemplatesServer(
             OverrideProperties = item.items._props,
             ParentId = FindItemParentIdById(item.items.cloneId),
         };
-        AddCustomItem(newItemDetails); //!!!!!
+        CreateItemResult? createResult;
+        try
+        {
+            createResult = AddCustomItem(newItemDetails);
+        }
+        catch (Exception ex)
+        {
+            logger.LogWithColor($"MG独立物品id为{item.items.newId}添加时发生异常：{ex.Message}",
+                Color.Red);
+            return false;
+        }
+        if (createResult is null || !createResult.Success || !IsItemExists(item.items.newId))
+        {
+            logger.LogWithColor($"MG独立物品id为{item.items.newId}未能成功加入items.json：{string.Join("；", createResult?.Errors ?? new List<string>())}",
+                Color.Cyan);
+            return false;
+        }
         var filterList = new Dictionary<string, string>()
             { { item.items.newId, item.items.cloneId } };
         AddFilters(filterList);
+        return true;
     }
 
     public bool AddCustomTraderItemsToDB(CustomTraderItems item)

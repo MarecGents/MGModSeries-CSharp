@@ -6,6 +6,7 @@ using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Spt.Config;
+using System.Globalization;
 
 namespace _MGGTmod.types.server;
 
@@ -145,11 +146,29 @@ public class ConfigsServer(
 
     public void SetWeatherPresetWeightsType1(Dictionary<string, double> presetWeights, MGModConfig_Config_Weather weatherType)
     {
+        if (presetWeights is null
+            || weatherType?.values is null
+            || weatherType?.weights is null
+            || weatherType.values.Count == 0
+            || weatherType.values.Count != weatherType.weights.Count)
+        {
+            return;
+        }
+
+        var nextWeights = new Dictionary<string, double>();
+
+        for (int ind = 0; ind < weatherType.values.Count; ind++)
+        {
+            // 固定使用 InvariantCulture，始终生成 "0.0013" 这种点号小数
+            string key = weatherType.values[ind].ToString(CultureInfo.InvariantCulture);
+            nextWeights[key] = nextWeights.GetValueOrDefault(key) + weatherType.weights[ind];
+        }
+
         presetWeights.Clear();
-		for (int ind = 0; ind < weatherType.values.Count; ind++)
-		{
-			presetWeights[weatherType.values[ind].ToString()] = weatherType.weights[ind];
-		}
+        foreach (var (key, weight) in nextWeights)
+        {
+            presetWeights[key] = weight;
+        }
 	}
     
     /// <summary>

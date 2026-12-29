@@ -187,11 +187,14 @@ public class CustomItemServices(
                 logger.LogWithColor($"MG独立物品：{it}.json的newId已存在于items.json中，请修改newId。", Color.Yellow);
                 continue;
             }
-            templatesServer.AddMGItemsToDB(item);
+            if (!templatesServer.AddMGItemsToDB(item)) continue;
             if (item.isSold ?? false)
             {
                 var newAssorts = customAssortServices.CreateCustomItemAssorts(item);
-                tradersServer.AddAssortsToTrader(newAssorts);
+                if (!tradersServer.AddAssortsToTrader(newAssorts))
+                {
+                    logger.LogWithColor($"独立物品：{it}.json 已加入物品表，但售卖配置添加失败，请检查 assort/toTraderId 配置。", Color.Yellow);
+                }
             }
             if(item.Buffs?.Keys.Count>0)
             {

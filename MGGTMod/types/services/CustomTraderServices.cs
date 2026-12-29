@@ -136,6 +136,12 @@ public class CustomTraderServices(
         traderBase.Surname = traderInfo.locales.FirstName;
         traderBase.Nickname = traderInfo.locales.Nickname;
         traderBase.Location = traderInfo.locales.Location;
+        if (traderBase.Insurance is null || traderBase.Repair is null)
+        {
+            Log($"商人{Path.GetFileName(traderPath)}的 base.json 缺少 insurance 或 repair 节点，跳过加载。",
+                Color.Red);
+            return false;
+        }
         traderBase.Insurance.Availability = traderInfo.insurance?.enable ?? traderBase.Insurance.Availability;
         traderBase.Insurance.MinPayment = traderInfo.insurance?.pay ?? traderBase.Insurance.MinPayment;
         traderBase.Insurance.MinReturnHour =  traderInfo.insurance?.minreturntime ?? traderBase.Insurance.MinReturnHour;
@@ -145,7 +151,10 @@ public class CustomTraderServices(
         traderBase.Repair.CurrencyCoefficient = traderInfo.repair?.coefficient ?? traderBase.Repair.CurrencyCoefficient;
         traderBase.Repair.Quality = traderInfo.repair?.quality ?? traderBase.Repair.Quality;
         traderBase.Medic = traderInfo.medic;
-        traderBase.LoyaltyLevels = traderInfo.loyaltyLevels?.range;
+        if (traderInfo.loyaltyLevels?.range is { Count: > 0 } loyaltyLevels)
+        {
+            traderBase.LoyaltyLevels = loyaltyLevels;
+        }
         traderBase.Discount = traderInfo.discount;
         traderBase.UnlockedByDefault = traderInfo.unlockedDefault;
         
@@ -325,12 +334,12 @@ public class CustomTraderServices(
                 continue;
             }
 
-            if (!String.IsNullOrEmpty(traderItem.origin) && mGUtils.IsMongoId(traderItem.origin))
-                filterList.TryAdd(traderItem.item.Id, traderItem.origin);
             var flag = templatesServer.AddCustomTraderItemsToDB(traderItem);
             if(!flag) Log($"【警告】独立商人物品【id:{traderItem.item.Id}】添加失败，请检查物品文件是否正确。", Color.Cyan);
             else
             {
+                if (!String.IsNullOrEmpty(traderItem.origin) && mGUtils.IsMongoId(traderItem.origin))
+                    filterList.TryAdd(traderItem.item.Id, traderItem.origin);
                 if (traderItem.plugin?.scope_allow_in_thermal is true)
                 {
                     plugins.scope_allow_in_thermal.Add(traderItem.item.Id);

@@ -162,13 +162,13 @@ public class ConfigSettingServices
         MoveJsonIfMissing(config, "USECRate", locations, "USECRate");
         MoveJsonIfMissing(config, "AISpawnNumber", locations, "AISpawnNumber");
 
-        if (config["BotSystem"] is JsonObject configBotSystem &&
-            configBotSystem["BotNameAdd"] is JsonNode botNameAdd)
+        if (root["Bot"] is JsonObject bot &&
+            bot["BotSystem"] is JsonObject botSystem &&
+            botSystem["BotNameAdd"] is JsonNode botNameAdd)
         {
-            var bot = GetOrCreateJsonObject(root, "Bot");
-            var botSystem = GetOrCreateJsonObject(bot, "BotSystem");
-            if (botSystem["BotNameAdd"] == null)
-                botSystem["BotNameAdd"] = botNameAdd.DeepClone();
+            var configBotSystem = GetOrCreateJsonObject(config, "BotSystem");
+            if (configBotSystem["BotNameAdd"] == null)
+                configBotSystem["BotNameAdd"] = botNameAdd.DeepClone();
         }
     }
 
@@ -1418,10 +1418,25 @@ public class ConfigSettingServices
         if (TemplatesSetting.ResetFree)
         {
             var RQT = templatesServer.GetTemplates().RepeatableQuests.Templates;
-            RQT.Elimination.ChangeCost[0].Count = 0;
-            RQT.Completion.ChangeCost[0].Count = 0;
-            RQT.Exploration.ChangeCost[0].Count = 0;
-            RQT.Pickup.ChangeCost[0].Count = 0;
+            if (RQT is not null)
+            {
+                foreach (var changeCost in RQT.Elimination?.ChangeCost ?? [])
+                {
+                    changeCost.Count = 0;
+                }
+                foreach (var changeCost in RQT.Completion?.ChangeCost ?? [])
+                {
+                    changeCost.Count = 0;
+                }
+                foreach (var changeCost in RQT.Exploration?.ChangeCost ?? [])
+                {
+                    changeCost.Count = 0;
+                }
+                foreach (var changeCost in RQT.Pickup?.ChangeCost ?? [])
+                {
+                    changeCost.Count = 0;
+                }
+            }
 
             var questConfig = configServices.GetQuestConfig();
             foreach (var repeatableQuest in questConfig.RepeatableQuests)
@@ -1442,7 +1457,9 @@ public class ConfigSettingServices
             {
                 // 功能：任务要求数量 QuestValue (default[enable=false], 1[value=1], 0.5*[value=0.5], 2*[value=2])
                 if (TemplatesSetting.QuestSystem.QuestValue.enable
-                    && Finish.Value != null)
+                    && Finish is { Value: > 0, ConditionType: "FindItem" or "HandoverItem"
+                        or "LeaveItemAtLocation" or "PlaceBeacon" or "SellItemToTrader"
+                    })
                 {
                     if (TemplatesSetting.QuestSystem.QuestValue.value is 1.0)
                     {
@@ -1630,7 +1647,7 @@ public class ConfigSettingServices
         {
             // if (trader == "ragfair") continue;
             var traderBase = Traders[trader].Base;
-            if (traderBase.Insurance.Availability != null && traderBase.Insurance.Availability == true) {
+            if (traderBase.Insurance?.Availability == true && traderBase.LoyaltyLevels is { } loyaltyLevels) {
                 // 功能：回保速度 InsuranceTime
                 if (TradersSetting.InsuranceTime.enable)
                 {
@@ -1640,7 +1657,7 @@ public class ConfigSettingServices
                 // 功能：投保费用 InsuranceCost
                 if (TradersSetting.InsuranceCost.enable)
                 {
-                    foreach(var index in traderBase.LoyaltyLevels)
+                    foreach(var index in loyaltyLevels)
                     {
                         index.InsurancePriceCoefficient = TradersSetting.InsuranceCost.value * 100;
                     }

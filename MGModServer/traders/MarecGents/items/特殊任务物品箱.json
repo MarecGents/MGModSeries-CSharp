@@ -15,7 +15,6 @@
       "Description": "item_special_container",
       "DiscardLimit": 0,
       "DiscardingBlock": false,
-      "DropSoundType": "None",
       "ExamineExperience": 10,
       "ExamineTime": 1,
       "ExaminedByDefault": true,
@@ -32,19 +31,26 @@
           "_name": "main",
           "_parent": "8ef5b2ef0000000000000017",
           "_props": {
-            "cellsH": 10,
+            "cellsH": 11,
             "cellsV": 10,
             "filters": [
               {
                 "ExcludedFilter": [],
                 "Filter": [
-                  "5f4f9eb969cdc30ff33f09db",
                   "544fb5454bdc2df8738b456a",
                   "5991b51486f77447b112d44f",
                   "5b4391a586f7745321235ab2",
-                  "61605e13ffa6e502ac5e7eef",
                   "5ac78a9b86f7741cca0bbd8d",
-                  "666b11055a706400b717cfa5"
+                  "62e910aaf957f2915e0a5e36",
+                  "5f4f9eb969cdc30ff33f09db",
+                  "61605e13ffa6e502ac5e7eef",
+                  "63a0b2eabea67a6d93009e52",
+                  "64d0b40fbe2eed70e254e2d4",
+                  "65ddcc9cfa85b9f17d0dfb07",
+                  "6655e35b6bc645cb7b059912",
+                  "666b11055a706400b717cfa5",
+                  "6526909b539ee574cb624991",
+                  "6a8c4c7999baf8bd5802f7fe"
                 ]
               }
             ],
@@ -61,6 +67,7 @@
       "InsuranceDisabled": false,
       "IsAlwaysAvailableForInsurance": false,
       "IsLockedafterEquip": false,
+      "IsNotDeletableFromQuestStashAfterQuestComplete": false,
       "IsSecretExitRequirement": false,
       "IsSpecialSlotOnly": false,
       "IsUnbuyable": false,
@@ -81,6 +88,7 @@
       "QuestItem": false,
       "QuestStashMaxCount": 0,
       "RagFairCommissionModifier": 1,
+      "RagfairLevelToTrade": 0,
       "RarityPvE": "Superrare",
       "RepairCost": 0,
       "RepairSpeed": 0,
@@ -100,8 +108,8 @@
       "Weight": 0.2,
       "Width": 1
     },
-    "_proto": "544fb3f34bdc2d03748b456a"
+    "_proto": "577e1c9d2459773cd707c525"
   },
-  "origin": "5991b51486f77447b112d44f",
+  "origin": "5c093e3486f77430cb02e593",
   "Type": []
 }

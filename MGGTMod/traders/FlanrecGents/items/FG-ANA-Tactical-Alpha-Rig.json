@@ -2,7 +2,7 @@
   "item": {
     "_id": "9cc236080000000000000002",
     "_name": "FG-ANA-Tactical-Alpha-Rig",
-    "_parent": "5448e5284bdc2dcb718b4567",
+    "_parent": "6ae864717886424b15086333",
     "_type": "Item",
     "_props": {
       "AnimationVariantsNumber": 0,
@@ -19,7 +19,6 @@
       "Description": "ANA Tactical",
       "DiscardLimit": -1,
       "DiscardingBlock": false,
-      "DropSoundType": "None",
       "ExamineExperience": 10,
       "ExamineTime": 1,
       "ExaminedByDefault": true,
@@ -277,6 +276,7 @@
       "InsuranceDisabled": false,
       "IsAlwaysAvailableForInsurance": false,
       "IsLockedafterEquip": false,
+      "IsNotDeletableFromQuestStashAfterQuestComplete": false,
       "IsSecretExitRequirement": false,
       "IsSpecialSlotOnly": false,
       "IsUnbuyable": false,
@@ -298,6 +298,7 @@
       "QuestItem": false,
       "QuestStashMaxCount": 0,
       "RagFairCommissionModifier": 1,
+      "RagfairLevelToTrade": 0,
       "RarityPvE": "Not_exist",
       "RepairCost": 0,
       "RepairSpeed": 0,

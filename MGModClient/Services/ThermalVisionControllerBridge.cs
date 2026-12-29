@@ -343,18 +343,15 @@ internal static class ThermalVisionControllerBridge
         ForgetOriginalMaterials();
         ForgetCollimatorOverrides();
         ThermalReticleOverlay.Clear();
-        ReticleMaterials.Clear();
-        RegisteredSights.Clear();
-        Collimators.Clear();
-        _cachedMarkTexture = null;
-        _cachedMarkLightness = -1f;
-        _loggedMarkRestore = false;
-        _mainController = null;
+        // 保留主控制器模板与已登记瞄具/分划/全息缓存：配置或白名单变化时
+        // 已加载的瞄具不会重新触发 OnEnable/Awake；若清空这些引用，下一帧
+        // 只能同步主热成像开关，无法立即重新应用模板和分划，必须重新开镜
+        // 或重进战局才能恢复。失效对象会由 PumpOpticMaterials /
+        // ApplyCollimatorOverrides 在使用时剔除。
         _opticController = null;
-        _mainTemplate = null;
         _templateAppliedTo = null;
         _templateApplied = null;
-        _mainThermalOn = false;
+        _mainThermalOn = SafeOn(_mainController);
         _opticForcedOn = false;
         _lastWanted = false;
         _hasLastWanted = false;

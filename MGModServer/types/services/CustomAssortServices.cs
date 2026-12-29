@@ -50,8 +50,10 @@ public class CustomAssortServices(
         int count = 0;
         foreach (var assort in customAssorts)
         {
-            tradersServer.AddAssortsToTrader(assort.Value);
-            count++;
+            if (tradersServer.AddAssortsToTrader(assort.Value))
+            {
+                count++;
+            }
         }
         return count;
     }
