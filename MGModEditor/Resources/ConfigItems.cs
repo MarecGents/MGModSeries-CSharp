@@ -343,15 +343,15 @@ public class ConfigItems
     public List<KeyValue> BonusTimeChance { get; } = new()
     {
         new KeyValue {Key = -1.0, ValueKey = Translations.ConfigItemBonusTimeChanceDefault},
-        new KeyValue {Key = 0.25, Value = "25%"},
-        new KeyValue {Key = 0.15, Value = "15%"},
-        new KeyValue {Key = 0.35, Value = "35%"},
-        new KeyValue {Key = 0.45, Value = "45%"},
-        new KeyValue {Key = 0.55, Value = "55%"},
-        new KeyValue {Key = 0.65, Value = "65%"},
-        new KeyValue {Key = 0.75, Value = "75%"},
-        new KeyValue {Key = 0.90, Value = "90%"},
-        new KeyValue {Key = 1.00, Value = "100%"},
+        new KeyValue {Key = 0.15, ValueKey = Translations.ConfigItemBonusTimeChance15},
+        new KeyValue {Key = 0.25, ValueKey = Translations.ConfigItemBonusTimeChance25},
+        new KeyValue {Key = 0.35, ValueKey = Translations.ConfigItemBonusTimeChance35},
+        new KeyValue {Key = 0.45, ValueKey = Translations.ConfigItemBonusTimeChance45},
+        new KeyValue {Key = 0.55, ValueKey = Translations.ConfigItemBonusTimeChance55},
+        new KeyValue {Key = 0.65, ValueKey = Translations.ConfigItemBonusTimeChance65},
+        new KeyValue {Key = 0.75, ValueKey = Translations.ConfigItemBonusTimeChance75},
+        new KeyValue {Key = 0.90, ValueKey = Translations.ConfigItemBonusTimeChance90},
+        new KeyValue {Key = 1.00, ValueKey = Translations.ConfigItemBonusTimeChance100},
     };
     
     public List<KeyValue> BonusTimeThreshold { get; } = new()
@@ -360,7 +360,7 @@ public class ConfigItems
         new KeyValue {Key = 0, ValueKey = Translations.ConfigItemBonusTimeThreshold0},
         new KeyValue {Key = 10 * 1000, ValueKey = Translations.ConfigItemBonusTimeThreshold10K},
         new KeyValue {Key = 100 * 1000, ValueKey = Translations.ConfigItemBonusTimeThreshold100K},
-        new KeyValue {Key = 400 * 1000, Value = "400K"},
+        new KeyValue {Key = 400 * 1000, ValueKey = Translations.ConfigItemBonusTimeThreshold400K},
         new KeyValue {Key = 1000 * 1000, ValueKey = Translations.ConfigItemBonusTimeThreshold1M},
     };
 

@@ -1,6 +1,27 @@
 # 发布链接
 见MGMod和MGGTMod
 
+# MGModClient v0.3.1.050001
+## 新增
+0. 【新增】[游戏内配置菜单]：接入 SPT 5.0 自带的 F1 ConfigurationManager，新增 `MGModClient` 设置分组，显示且仅显示以下三项：
+   - Language（菜单语言）；✅
+   - Chinese Names Enable（是否允许中文命名预设，默认开启）；✅
+   - ThermalScope Enable（MG 商人瞄准镜在热成像下可用，默认开启）。✅
+1. 【新增】[菜单 i18n]：菜单名称与说明支持 EN / ZH / RU / KO / FR / JP 六种语言；`Locales.cs` 补齐对应菜单 Key，切换语言后即时刷新菜单文案与设置列表。✅
+2. 【新增】[旧配置迁移]：新热成像总开关 `ThermalScope Enable` 默认继承旧 `ThermalScope Mode`：旧用户显式设置 `Mode = Off` 时保持关闭，其余旧配置默认开启。✅
+## 修复
+0. 【修复】[热成像]：`ThermalVisionControllerBridge.OnControllerUpdate` 的非 optic 分支补充同步主热成像状态；配置或白名单变化触发 Reset 后，下一帧会重新接管控件，无需手动关闭再打开热成像。✅
+1. 【修复】[菜单]：`ConfigurationManagerBridge` 优先按 `com.bepis.bepinex.configurationmanager` GUID 查找 ConfigurationManager，保留类型名兜底；切换语言后调用 `BuildSettingList()` 刷新设置列表。✅
+2. 【修复】[兼容性]：客户端 `Models/MGConfig.cs` 配置模型同步服务端字段位置调整（`AISpawnNumber`/`USECRate`/`BotNameAdd` 等），避免读取新版服务端配置时字段错位或为 null。✅
+3. 【修复】[热成像][Reset 重接管]：`ThermalVisionControllerBridge.Reset` 改为仅释放 optic 强制开启与瞬态快照，保留主控制器模板、主热成像状态、已登记瞄具/分划/全息状态及分划纹理缓存；配置或白名单变化后，主热成像保持开启时已加载的瞄具可在后续帧重新应用模板并恢复接管。✅
+## 变更
+0. 【变更】[配置编辑]：客户端不再调用旧的 ConfigMirror / SyncService 配置镜像链；服务端 `res/config/config.json` 的读取、修改与保存统一由 MGModEditor 负责。✅
+1. 【变更】[隐藏内部配置]：路径覆盖、额外目录、自动发现、字体 fallback 及热成像模式/服务端插件/白名单等排障项保留在 BepInEx 配置文件中，但通过 `ConfigurationManagerAttributes.Browsable = false` 从游戏内菜单隐藏；语言、中文命名、热成像总开关之外的配置不再暴露为可见开关。✅
+## 优化
+0. 【优化】[说明文档]：更新 `MGModClient/README.md` 的菜单项、配置职责与补丁名称说明。✅
+## 移出
+0. x
+
 # MGModClient v0.3.0.050000
 ## 新增
 0. x
@@ -74,4 +95,3 @@
 0. x
 ## 移出
 0. x
-

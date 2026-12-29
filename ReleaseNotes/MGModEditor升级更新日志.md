@@ -1,6 +1,30 @@
 # 发布链接
 见MGMod
 
+# MGModEditor v1.3.4.0
+## 新增
+0. 【新增】[容器扩容]：`ContainerExpandPage.xaml` 按配置顺序补齐为 36 个 `ContainerFrameGroup`，新增 13 个容器控件；`ContainerFrameGroup.xaml.cs` 补齐 13 个容器 ID 到界面名称常量的映射。✅
+1. 【新增】[容器扩容 i18n]：`Translations.cs` 新增 13 组容器名称与描述常量，`en-US`、`fr-FR`、`jp-JP`、`ru-RU`、`zh-CN` 五套语言文件同步补齐；容器名称“防弹插板箱”“SICC 收纳包”同步更新。✅
+2. 【新增】[地图回保]：Raid 页面新增 `Icebreaker`、`TerminalUi` 独立开关，并通过组合开关联动 `FactoryEvent`、`LaboratoryDark`、`LaboratoryEvent`、`Lighthouse2`、`SandboxStart`；五套语言文件同步新增地图名称与描述。✅
+3. 【新增】[配置选项]：补充仪式圈 `25%` 概率与 `400K` 阈值的合法下拉选项，并为概率/阈值全部下拉项补齐五语言 i18n；默认概率、默认价值标签移除多语言括号说明。
+## 修复
+0. 【修复】[页面绑定]：`RaidSystemPage.xaml` 与 `RaidSystemViewModel` 同步修正 `AISpawnNumber`、`USECRate` 到 `Locations.*` 的绑定，以及 `BotNameAdd` 到 `Config.BotSystem` 的绑定，修复页面修改后服务端读不到配置的问题。✅
+1. 【修复】[旧配置读取]：`MGConfigService.LoadConfig` 新增旧字段迁移（`Config.USECRate` → `Locations.USECRate`、`Config.AISpawnNumber` → `Locations.AISpawnNumber`、`Bot.BotSystem.BotNameAdd` → `Config.BotSystem.BotNameAdd`）。✅
+2. 【修复】[旧配置读取]：以 `defaultConfig.json` 为模板递归补齐缺失对象与缺失字段（包括 5.0 地图回保键、容器扩容项、天气配置等），保留用户已有配置值，修复缺节时 Raid 页面空引用/字典缺键和保存写回 `USECRate: null` 的问题。✅
+3. 【修复】[页面初始化]：发展、经济、Raid 页面的属性变更回调增加 `_isInitialized` 保护；打开页面时不再静默改写 Cultist 档位、LoadSpeed、天气权重、BonusesLevel、QTE 奖励倍率等配置。✅
+4. 【修复】[天气设置]：移除 `WeatherSettingInit` 中直接覆盖 `clouds/windSpeed/rain/fog.weights` 与 `rainIntensity` 的初始化写回逻辑，初始化阶段只读取配置。✅
+5. 【修复】[地图回保]：`MapInsuranceSettingInit` 改用 `GetMapInsurance` / `SetMapInsurance` 安全访问字典，修复旧配置缺地图 Key 时抛异常的问题；`Factory`、`Laboratory`、`Lighthouse`、`Sandbox` 组合开关改为任一子地图开启（OR）即选中，修复旧配置仅有主地图键时显示为关闭、点击反向开启的问题。✅
+6. 【修复】[容器控件]：容器扩容的启用、宽度、高度、过滤、无负重等依赖属性回调增加空值、空字典、缺失 ID 与类型匹配保护，避免旧配置或缺项导致界面崩溃。✅
+7. 【修复】[配置保存]：`JsonReader` 使用 `UnsafeRelaxedJsonEscaping` 保留中文原文，保存不再转成 `\uXXXX`；缩进保持四空格。✅
+8. 【修复】[配置加载][损坏备份]：只要 `config.json` 文件存在，读取失败或解析失败回退默认模板时均尝试生成 `.corrupt-*` 备份，不再因读取结果为 null 而跳过备份。✅
+## 变更
+0. 【变更】[贵重物品物资倍率]：暂时注释 `RaidSystemPage.xaml` 的“贵重物品物资倍率”入口并从配置模型移除 `Globals.LootMultiplier.Value`，避免 5.0 中仍写入无效的 `GlobalItemPriceModifier` 造成误导；保留全局、容器、地面物资倍率。✅
+1. 【变更】[配置模型]：`ConfigSettingType` 相关模型与服务端同步调整字段位置和类型，保持编辑器保存的 JSON 与服务端模型一致。✅
+## 优化
+0. x
+## 移出
+0. x
+
 # MGModEditor v1.3.3.2
 ## 新增
 0. x

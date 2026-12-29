@@ -8,6 +8,77 @@ Github链接：https://github.com/MarecGents/MG-Mod/releases/latest
 夸克网盘链接：https://pan.quark.cn/s/565b1b8cea2d?pwd=Q1A8 提取码：Q1A8
 123网盘链接：https://1827650002.share.123pan.cn/123pan/txrKjv-E6Gy3?pwd=MGYY# 提取码：MGYY
 
+# MG-Mod v1.1.7.050001
+## 新增
+0. 【新增】[容器扩容]：容器扩容配置补齐至 36 项，新增 13 个 5.0 容器条目。✅
+1. 【新增】[特色功能][独立预设]：新增默认预设AK-50、ASVAL-MOD4、AVT-40、AXMC、Howa Type 20、PKP、QBZ191、RPDN、SPEAR、TKPD、TRG-M10 共 11 个预设 Assort 文件，更新 MK47 预设；✅
+2. 【新增】[战局系统][地图回保]：地图回保配置与服务端读取补齐 5.0 新地图键：`FactoryEvent`、`LaboratoryDark`、`LaboratoryEvent`、`Lighthouse2`、`SandboxStart`、`Icebreaker`、`TerminalUi`。✅
+3. 【新增】[配置兼容]：`config.json` 增加自动升级逻辑，缺少 5.0 新配置节/新字段时以 `defaultConfig.json` 递归补齐，并迁移旧版字段位置。✅
+
+## 修复
+0. 【修复】[战局系统][AI刷新数量]：改为直接在当前 5.0 地图数据上为 `Base.BotMax` 和 `Base.BotMaxPvE` 增加配置值（结果不小于 0），不再依赖 5.0 已清空的 `bot.MaxBotCap` 字典。✅
+1. 【修复】[战局系统][USEC比例]：改为遍历各地图 `BossLocationSpawn` 中 `pmcUSEC`/`pmcBEAR` 波次，按配置比例重新设置 `BossName` 与 `BossEscortType`，不再依赖 5.0 普通 PMC 不读取的 `pmcConfig.IsUsec`。✅
+2. 【修复】[战局系统][AI名字池]：改为向 5.0 `configs/pmc.json` 的 `pmcNames`（USEC/BEAR）名字池追加自定义名字，修复旧版向 `bots/types` 的 `FirstNames` 追加后不生效的问题。
+3. 【修复】[战局系统][AI血量]：`SetBotsHealth` 改为遍历每个 bot 类型的全部 `Health.BodyParts` 套组，修复 5.0 多套血量 bot 只缩放第一套、随机选中其他套组时倍率失效的问题。✅
+4. 【修复】[战局系统][BOSS刷新率]：BOSS 白名单补齐 5.0 新角色（`bossWedge`、`bossBullyBlackDiv`、`bossWedgeLab`、`bossTagillaAgro`、`bossKillaAgro`、`tagillaHelperAgro`、`bossScourgeEventLab`、`infectedTagilla` 等），只修改 BOSS 波次，不误改普通 PMC/Scav。✅
+5. 【修复】[战局系统][战局时长]：同时写入 `EscapeTimeLimit`、`EscapeTimeLimitCoop`、`EscapeTimeLimitPVE`，修复 5.0 中 PvE/Coop 时长不跟随配置的问题。✅
+6. 【修复】[战局系统][100%可拉闸/100%可撤离]：同时写入出口的 `Chance` 与 `ChancePVE`；拉闸仍仅作用于 `PassageRequirement == WorldEvent` 的出口，撤离对所有出口生效，覆盖 PvE 模式。✅
+7. 【修复】[战局系统][地图回保]：服务端按完整 5.0 地图键写入 `Base.Insurance`/`Base.IsSecret`；配合编辑器的联动开关，使 Laboratory、LaboratoryDark、LaboratoryEvent、Factory、Lighthouse 等新老地图可正确开启/关闭回保。✅
+8. 【修复】[战局系统][全局天气与雨量]：按 SPT 5.0 的 `weatherPresetWeight` 机制把天气模式映射到 `SUNNY`/`CLOUDY`/`RAINY`，并遍历所有季节的预设权重写入目标天气；新增雨量范围 `rainIntensity` 写入；当雨量权重全为 0 时禁止选中 `RAINY` 预设，避免 5.0 权重为 0 时固定返回第一项而下雨。✅
+9. 【修复】[战局系统][地图刷新参数与地图AI难度]：补充 5.0 新地图 `LaboratoryDark`、`LaboratoryEvent`、`Icebreaker`、`TerminalUi` 等至小图/高难度分类名单，减少新地图落入默认参数档位的问题。✅
+10. 【修复】[经济系统][跳蚤交易单倍数]：`SellNumber` 现在同时乘算 `MaxActiveOfferCount[].Count` 与 5.0 新增的 `CountForSpecialEditions`，修复特殊版账号挂单上限漏乘的问题。✅
+11. 【修复】[经济系统][禁用跳蚤黑名单]：开启时同时关闭 `EnableBsgList`、`EnableQuestList`、`DamagedAmmoPacks`、`EnableCustomItemCategoryList`，并清空 `Blacklist.Custom`，覆盖 5.0 的全部主要可售性拦截规则。✅
+12. 【修复】[养成系统][弹挂护甲]：兼容 5.0 的 `Armor`、`ChestRig`、`PlateCarrier` 新中间节点，使“兼容护甲 / 去除负面BUFF / 无负重”覆盖全部弹挂护甲，不再只作用于旧的 49 件 Armor。✅
+13. 【修复】[养成系统][插板内衬]：按 5.0 新的内衬/插板父节点处理，修复耐久倍率、去除负面BUFF、无负重对内置内衬和 5.0 插板物品漏生效的问题。✅
+14. 【修复】[养成系统][头盔与面罩]：改用 5.0 `Helmet` 新中间节点，修复兼容头戴式装备、去除负面BUFF、无负重；面罩视野遮蔽改为按 `FaceShieldComponent` 属性判断，覆盖头盔与独立面罩。
+15. 【修复】[养成系统][子弹堆叠]：弹药父级判定加入 5.0 新增的 `Rocket` 子类（`677ae5df4be46b83620bf055`），并保留爆炸物弹药黑名单的单独堆叠随机范围处理。✅
+16. 【修复】[养成系统][弹匣容量]：弹匣父级判定覆盖 5.0 新增的转轮/弹簧驱动弹匣中间节点，弹容量倍率不再漏改相关弹匣。✅
+17. 【修复】[养成系统][100%护甲/武器附魔]：同步设置 SPT 5.0 `SkillsSettings` 的护甲/武器 Buff 几率、耐久损耗与维修阈值；新增 Harmony 补丁修改 `RepairService.ShouldBuffItem` 的进度阈值，使修复后附魔触发条件与 5.0 匹配（依赖 `HarmonyX 2.16.1`）。✅
+18. 【修复】[任务系统][任务免费重置]：在清零任务模板 `ChangeCost` 与 `ChangeCostPercent` 的基础上，新增清零 `StandingChangeCost`，避免周常/Scav 日常刷新仍扣商人声望。✅
+19. 【修复】[任务系统][3X4任务标记]：新增 `Quest3X4PrerequisiteCalculator`，按 5.0 任务数据动态计算 Collector/3X4 任务链及前置任务；对起始条件要求商人等级/声望的任务，同时覆盖相关商人的全部非剧情、非隐藏任务（`IncludeAllTraderQuests = true`），在全部语言的任务名称后追加标记；动态结果为空时回退旧静态表。✅
+20. 【修复】[任务系统][任务条件]：`QuestValue` 处理增加空值保护；任务冷却时长、击杀无视区域/无视 AI 种类、上交物品无需带勾、任务要求数量等逻辑适配 5.0 条件结构。✅
+21. 【修复】[藏身处][升级无限制]：清理阶段 `Requirements`、`Improvements[].Requirements` 以及区域级别 `Requirements`，修复 5.0 新改善项仍要求等级/材料的问题。✅
+22. 【修复】[藏身处][区域加成等级]：`SetBonusesLevel` 同时处理 `stage.Bonuses` 与 SPT 5.0 新增的 `stage.Improvements[].Bonuses`；数值型加成按倍率放大，解锁类/文本类/AdditionalSlots 保持原值；本轮进一步限制为只放大正向增益，避免 x5/x10 把负向减益一起放大。✅
+23. 【修复】[藏身处][仪式圈返回时间]：覆盖 `CraftTimeThresholds`、全部 `DirectRewards` 与藏身处任务奖励时间 `HideoutTaskRewardTimeSeconds`；配置为 `-1` 时保留默认时间，不再硬编码 30 秒。✅
+24. 【修复】[战局默认选项]：`RaidDefault` 补齐 `enablePve`、`randomWeather`、`randomTime` 三个开关向 `inRaid.raidMenuSettings` 的写入。✅
+25. 【修复】[子弹数据]：AmmoInfo 的弹药判定覆盖 `Rocket` 子类；描述文本改为通过 `LocalesServer.PrependInfo` 在各语言原有描述前追加前缀，保留原文并为缺失 Key 的语言自动创建描述，不再把中文描述覆盖到所有语言。✅
+26. 【修复】[实时跳蚤]：`LoadPrice` 改为遍历价格数据中的所有正价条目并写入服务端价格表（已有价格覆盖、缺失 ID 补充，`price <= 0` 跳过）。✅
+27. 【修复】[配置加载]：`config.json` 解析改为先合并 `defaultConfig.json` 并执行旧字段迁移，再交给 SPT `JsonUtil` 反序列化；缺少嵌套配置节时不再因空引用中止加载。✅
+28. 【修复】[物品字段对齐]：MGModServer 的 17 个 `traders/MarecGents/items/*.json` 逐个与 `origin` 指向的 SPT 5.0 原版物品比对 `_props` Key 集合，补齐 `IsNotDeletableFromQuestStashAfterQuestComplete`、`RagfairLevelToTrade`、`CategoryAnimationModId` 等缺失 Key，清理 `DropSoundType` 等原版不存在的 Key；最终 17 个文件缺失 0、多余 0。✅
+29. 【修复】[自定义物品][特殊任务物品箱]：`origin` 修正为 `5c093e3486f77430cb02e593`（`item_container_dogtag`），顶层 `_proto` 同步修正为 `577e1c9d2459773cd707c525`，与新的 `origin` 一致；允许过滤列表更新为 14 种特殊物品，与模板内 14 种各 5 个的配置对应。✅
+30. 【修复】[自定义物品][弹挂父级]：`MG-RigVelocitySystems-Enhance.json` 顶层 `_parent` 修正为 `6ae864717886424b15086333`（ChestRig），与 `origin` 一致，确保 5.0 弹挂护甲相关逻辑可正确识别。✅
+31. 【修复】[战局系统][天气预设权重]：`SetWeatherPresetWeightsType1` 改用 `CultureInfo.InvariantCulture` 生成数值键，避免非点号小数点区域设置下权重键不匹配；新增 `presetWeights`、`values`、`weights` 空值及长度校验，重复数值键改为累加权重而非覆盖。✅
+32. 【修复】[任务系统][任务数量条件]：`QuestValue` 仅对 `FindItem`、`HandoverItem`、`LeaveItemAtLocation`、`PlaceBeacon`、`SellItemToTrader` 且 `Value > 0` 的数量型条件生效，避免误改商人声望、技能、藏身处等级等非数量条件。✅
+33. 【修复】[任务系统][任务免费重置]：四类可重复任务的 `ChangeCost` 清零由固定处理第一项改为遍历全部条目，兼容空列表及多项费用配置，并在重复任务模板或任务类型为空时跳过。✅
+34. 【修复】[独立物品][加载校验]：`TemplatesServer.AddMGItemsToDB` 改为返回 `bool`，`cloneId` 不存在、`CreateItemResult.Success` 为 false、添加异常或 `newId` 未进入物品表时返回 `false` 并输出失败原因；`CustomItemServices` 据此跳过该物品的 Assort/Buff 后续注册，避免半加载。✅
+35. 【修复】[自定义商人][模板保护]：`CustomTraderServices` 在商人 `base.json` 缺少 `Insurance` 或 `Repair` 节点时记录日志并跳过加载，避免空引用；`LoyaltyLevels` 为空时保留原模板等级，不再用 null/空数组覆盖；物品成功加入后才登记过滤映射。✅
+36. 【修复】[自定义商人][Assort 保护]：`TradersServer.AddAssortsToTrader` 在方法入口检查 `assorts` 为空，写入前检查 Assort 列表为空或缺少 `hideout/hideout` 主物品并跳过，返回 `bool` 表示是否成功；`CustomAssortServices` 仅在成功时计数，`CustomItemServices` 对售卖配置添加失败记录警告，日志前缀修正为 `TradersServer`。✅
+37. 【修复】[配置迁移][BotNameAdd]：修正 `MigrateLegacyConfig` 的迁移方向，改为从 `Bot.BotSystem.BotNameAdd` 复制到 `Config.BotSystem.BotNameAdd`，仅在新位置缺失时写入，避免旧版设置为 `true` 时被默认值覆盖丢失。✅
+
+## 变更
+
+0. 【变更】[配置模型]：`USECRate`、`AISpawnNumber` 迁移到 `Locations` 节点，`BotNameAdd` 迁移到 `Config.BotSystem`；旧版 `config.json` 在加载时自动迁移，不覆盖已有新字段。✅
+1. 【变更】[配置模型]：移除 5.0 中没有消费点的 `Globals.LootMultiplier.Value` 字段（贵重物品物资倍率）；保留 `Globals.LootMultiplier.Global` 全局物资倍率。✅
+2. 【变更】[配置同步]：`res/config/config.json`、`res/config/defaultConfig.json` 与编辑器配置同步更新；容器扩容默认项扩展至 36 项，地图回保默认键补齐 5.0 新地图。✅
+3. 【变更】[存档模板][MG Easy Start]：重构为“20 级中后期启程版”，并同步更新模板描述。✅
+   - 等级与剧情：玩家等级 20；补齐 Bear/USEC 各 12 个 SPT 5 新字段（基线取自原版 `Unheard` 模板）；`Quests`、`Achievements`、`TaskConditionCounters`、`TradersInfo`、`ReadQuestData`、`UnlockedLocations` 清空，`setQuestsAvailableForStart`、`setQuestsAvailableForFinish` 均为 `false`，任务、成就与剧情推进从零开始。✅
+   - 商人：Prapor、Therapist、Skier、Peacekeeper、Mechanic、Ragman、Jaeger、Ref 的 `initialLoyaltyLevel = 3`，Fence 为 2，Lightkeeper 为 1 且不提前解锁；`initialStanding` 默认 3.0、Fence 6.5，`initialSalesSum = 8,000,000`，`jaegerUnlocked = true`，`lockedByDefaultOverride` 包含 9 个主力/中后期商人。受 SPT 5 等级门槛重算，20 级时 Therapist、Peacekeeper、Jaeger 保持 3 级，Prapor、Skier、Mechanic、Ragman、Ref 为 2 级。✅
+   - 藏身处：仓库 4 级；通风、安保、卫生间、发电机、供暖、集水器、医疗站、营养部、休息区、工作台、情报中心、靶场、照明为 3 级；图书馆、Scav 宝箱、健身区、仪式圈为 1 级；比特币矿场 2 级并预装 10 张显卡，发电机 3 级 6 个燃料槽均装入 100% 金属燃料桶（`Resource.Value = 100`、`UnitsConsumed = 0`）；其余区域保持 0 级。✅
+   - 技能：50 个通用技能为 15 级（`Progress = 1500`），耐力、力量为 20 级（`Progress = 2000`）；Bear 侧保留 5 个 Bear 专属技能、USEC 侧使用 5 个 USEC 专属技能（`UsecArsystems`、`UsecDeepweaponmodding`、`UsecLongrangeoptics`、`UsecNegotiations`、`UsecTactics`），Bot 专用 2 项及各自阵营专属项均为 0 进度，没有精英技能。✅
+   - 仓库与物资：✅
+     - 外层仓库 10 个根容器：4 个 THICC 物品箱（2 个满配、2 个空）、2 个空 THICC 武器箱、2 个空 Scav 垃圾箱、1 个空防弹插板箱、1 个特殊物品箱。
+     - THICC1：24 个满弹药箱（SPT 5 全部穿甲 40～49 的 24 种弹药，每箱 7×7 按最大堆叠放满，共约 67,865 发）、1 个满食品箱（32 应急用水、16 军用饼干、16 大号炖牛肉罐头）、1 个装满 64 个 MG-Propital 的医疗箱、13 个空弹匣箱，网格占用 192/196。
+     - THICC2：4 个防弹衣维修套件（资源 1500）、4 个武器维修套件（资源 1200）、4 个钱箱（2,000 万卢布、50 万美元、50 万欧元、1 万 GP、5,000 TarCoin，按原版堆叠上限共 190 叠）、14 个地图/类别分组文件包与 7 个溢出 SICC、1 个空备用文件包、1 个空备用 SICC、装满 25 张实验室白卡的 SICC、装满 25 张迷宫入门卡的 SICC、1 个空狗牌包、2 个空注射器收纳盒，网格占用 125/196。
+     - 地图钥匙/门卡共 266 种模板、316 件实体：264 种普通钥匙各 1 把，实验室白卡与迷宫入门卡各 26 张（地图文件包内各 1 张 + 专用 SICC 各 25 张）。
+     - 特殊物品箱装入 14 种许可物品各 5 个，共 70 件；因 THICC 原版过滤器不包含该自定义容器，该箱作为独立根容器放在外层仓库。
+4. 【变更】[自定义物品][特殊任务物品箱]：内部网格由 10×10 调整为 11×10，以容纳 14 种许可物品各 5 个（共 70 件）；其余属性保持不变。✅
+
+## 优化
+0. 【优化】[配置应用]：将分散在 `ConfigsServer`、`GlobalsServer`、`TemplatesServer` 等类中的大量 5.0 配置应用逻辑集中到 `ConfigSettingServices`，统一按配置最终值执行并减少重复处理。✅
+1. 【优化】[数据兼容]：`MGUtils` 新增原始 JSON 文本读取与 `JsonUtil` 反序列化辅助方法，配合默认配置合并和旧字段迁移使用。✅
+## 移出
+0. x
+
 # MG-Mod v1.1.6.050000
 ## 新增
 0. 
@@ -328,7 +399,6 @@ Github链接：https://github.com/MarecGents/MG-Mod/releases/latest
 
 
 ## 移出
-
 
 
 

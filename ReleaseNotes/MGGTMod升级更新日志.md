@@ -8,6 +8,26 @@ Github链接：https://github.com/MarecGents/MG-GT-Mod/releases/latest
 夸克网盘链接：https://pan.quark.cn/s/47cd989d2a57?pwd=MzAt 提取码：MzAt
 123 网盘链接：https://1827650002.share.123pan.cn/123pan/txrKjv-Q6Gy3?pwd=MGYY# 提取码：MGYY
 
+# MG-GT-Mod v0.5.6.050001
+## 新增
+0. x
+## 修复
+0. 【修复】[物品字段对齐]：MGGTMod 的 14 个 `traders/FlanrecGents/items/*.json` 逐个与 `origin` 指向的 SPT 5.0 原版物品比对 `_props` Key 集合；补齐 `IsNotDeletableFromQuestStashAfterQuestComplete`、`RagfairLevelToTrade`、`BodyPartPriority`、`IsSecretExitRequirement`、`LeftHandItem`、`MetascoreGroup`、`RarityPvE` 等缺失 Key，清理 `DropSoundType` 等原版不存在的 Key；最终 14 个文件缺失 0、多余 0。✅
+1. 【修复】[共享代码]：`HideoutServer` 同步 MGModServer 的 5.0 修复，包括藏身处升级无限制清理完整需求链、区域加成倍率覆盖阶段与改善项、QTE 奖励/惩罚逻辑适配等。✅
+2. 【修复】[共享代码]：`BotsServer.SetBotsHealth` 改为遍历所有 `BodyParts` 套组；`ConfigsServer` 同步天气预设权重、雨量范围和全季节权重处理。✅
+3. 【修复】[模型一致性]：`MGProfile` 的 3 个公共字段改为与 MGModServer 一致的属性；`ConfigSettingType`、`CustomProduction` 等共享模型同步 5.0 字段结构。✅
+4. 【修复】[自定义物品][弹挂父级]：`FG-ANA-Tactical-Alpha-Rig.json` 顶层 `_parent` 修正为 `6ae864717886424b15086333`（ChestRig）；`FG-RigRBAV-Enhance.json` 顶层 `_parent` 修正为 `6ae864769f8be12373086334`（PlateCarrier），均与各自 `origin` 一致。✅
+5. 【修复】[自定义商人]：`CustomTraderServices` 增加 `base.json` 的 `Insurance`/`Repair` 节点判空保护，缺失时记录日志并跳过加载；`LoyaltyLevels` 为空时保留原模板等级；独立商人物品成功加入后才登记过滤映射。✅
+6. 【修复】[共享代码]：同步 MGModServer 的健壮性修复：`TradersServer.AddAssortsToTrader` 增加 `assorts`/空列表/缺少主物品检查并返回 `bool`，日志前缀修正；`TemplatesServer.AddCustomItem`/`AddMGItemsToDB` 返回创建结果/`bool` 并校验 `CreateItemResult.Success`、异常和 `newId`；`ConfigsServer.SetWeatherPresetWeightsType1` 改用 `InvariantCulture`、累加重复键并校验空值与长度。✅
+## 变更
+0. 【变更】[配置模型]：同步服务端 5.0 配置模型调整，包含 `AISpawnNumber`/`USECRate`/`BotNameAdd` 新位置、藏身处与任务相关配置类型、共享 `EnableValueAny<T>` 等；独立商人版本仍只启用商人相关链路，其余共享代码仅为与 MGModServer 保持一致。✅
+## 优化
+0. 【优化】[工具方法]：`MGUtils` 新增 `GetInt` 随机整数辅助方法，供共享服务层使用；清理未使用的 using 与构造函数依赖。✅
+## 移出
+0. x
+
+
+
 # MG-GT-Mod v0.5.5.050000
 ## 新增
 0. x
