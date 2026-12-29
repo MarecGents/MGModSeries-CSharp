@@ -7,7 +7,7 @@
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey)](LICENSE)
 
 > **当前发布：SPT 5.0.1 服务端（SPTushonka 5.0.0 包，.NET 10.0）｜版本线 `v5.0.x`**
-> MG-Mod v1.1.7.050001 ｜ MG-GT-Mod v0.5.6.050001 ｜ MGModClient v0.3.1.050001 ｜ MGModEditor v1.3.4.0
+> MG-Mod v1.1.8.050001 ｜ MG-GT-Mod v0.5.6.050001 ｜ MGModClient v0.3.1.050001 ｜ MGModEditor v1.3.4.0
 
 ---
 
@@ -160,7 +160,7 @@ powershell -ExecutionPolicy Bypass -File scripts/build-menu.ps1 -Run mgclient
 
 | 项目 | 当前版本 | 更新日志 |
 |---|---|---|
-| MG-Mod（MGModServer） | v1.1.7.050001 | [MGMod升级更新日志](ReleaseNotes/MGMod升级更新日志.md) |
+| MG-Mod（MGModServer） | v1.1.8.050001 | [MGMod升级更新日志](ReleaseNotes/MGMod升级更新日志.md) |
 | MG-GT-Mod（MGGTMod） | v0.5.6.050001 | [MGGTMod升级更新日志](ReleaseNotes/MGGTMod升级更新日志.md) |
 | MGModClient | v0.3.1.050001 | [MGModClient升级更新日志](ReleaseNotes/MGModClient升级更新日志.md) |
 | MGModEditor | v1.3.4.0 | [MGModEditor升级更新日志](ReleaseNotes/MGModEditor升级更新日志.md) |

@@ -612,7 +612,7 @@
 								"completeTime": 0,
 								"constructing": false,
 								"lastRecipe": "",
-								"level": 3,
+								"level": 0,
 								"passiveBonusesEnabled": true,
 								"slots": [],
 								"type": 11
@@ -24777,18 +24777,6 @@
 								}
 							},
 							{
-								"_id": "2222b7449bd3a0cf12092dba",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "bd32c09a46d69196bb4fe2cf",
-								"slotId": "main",
-								"location": {
-									"x": 0,
-									"y": 1,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
 								"_id": "cc59910676647379bf7b4b10",
 								"_tpl": "5c1d0f4986f7744bb01837fa",
 								"parentId": "bd32c09a46d69196bb4fe2cf",
@@ -27225,18 +27213,6 @@
 								}
 							},
 							{
-								"_id": "ad36dbeb829138e44891e8cd",
-								"_tpl": "67c031b79320f644db06f456",
-								"parentId": "4c9f1985c97259d2c567252e",
-								"slotId": "main",
-								"location": {
-									"x": 1,
-									"y": 2,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
 								"_id": "d2725dd99b21b09b3268c7c1",
 								"_tpl": "67c04a6f9152fbdfa306cc66",
 								"parentId": "4c9f1985c97259d2c567252e",
@@ -27267,30 +27243,6 @@
 								"slotId": "main",
 								"location": {
 									"x": 0,
-									"y": 3,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "c47b54a30b7ac212a7a20b6f",
-								"_tpl": "67bdea8667098e658f064695",
-								"parentId": "4c9f1985c97259d2c567252e",
-								"slotId": "main",
-								"location": {
-									"x": 1,
-									"y": 3,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "9ce8c5af85bb59511c19ff1b",
-								"_tpl": "67bdf04d66ca1d79a2024637",
-								"parentId": "4c9f1985c97259d2c567252e",
-								"slotId": "main",
-								"location": {
-									"x": 2,
 									"y": 3,
 									"r": 0,
 									"isSearched": true
@@ -27400,318 +27352,6 @@
 								"location": {
 									"x": 6,
 									"y": 6,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "8c1e4b920af854e179d560ed",
-								"_tpl": "5d235bb686f77443f4331278",
-								"parentId": "8245009222eb667480fe77a4",
-								"slotId": "main",
-								"location": {
-									"x": 8,
-									"y": 6,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "1dd61f78c47a8c44fbbf4960",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 0,
-									"y": 0,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "d490c70708d03cf4536d7ff9",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 1,
-									"y": 0,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "3be965112ed133439831ed91",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 2,
-									"y": 0,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "6674d8f6d0de605cd37d7e84",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 3,
-									"y": 0,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "babd72528906aad44a4665a8",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 4,
-									"y": 0,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "7151bb057274ffa1ec003c5c",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 0,
-									"y": 1,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "ab7613416b459282d41ec3e2",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 1,
-									"y": 1,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "dfe9df2911c086a176ed19d8",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 2,
-									"y": 1,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "7d53b033a02edd719525c27b",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 3,
-									"y": 1,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "c57556af9026beccd424cc60",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 4,
-									"y": 1,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "8183f0ded0b0621cb43ed905",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 0,
-									"y": 2,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "bbc8c6477ff9d6de64d1fa72",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 1,
-									"y": 2,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "098f0e21ba7daf48cde616a5",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 2,
-									"y": 2,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "7d80b7a1baa1c92f313d2dfa",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 3,
-									"y": 2,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "7dbd829bfafea70f3f8062ff",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 4,
-									"y": 2,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "9cc858b2c0309e3793b37469",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 0,
-									"y": 3,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "9ff537ba506d60881f834086",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 1,
-									"y": 3,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "20af020d001b33fa9940490f",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 2,
-									"y": 3,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "d6b0f3cb81f2fc45956b811b",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 3,
-									"y": 3,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "bef194a6d41b617843f051e2",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 4,
-									"y": 3,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "bfe40ad6f214a020cef99bbb",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 0,
-									"y": 4,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "95bf6a0890a3ea01dc54e40f",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 1,
-									"y": 4,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "ae5a0154a03affd67ad5ac68",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 2,
-									"y": 4,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "5462f1afc3a0f7fcba6233a0",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 3,
-									"y": 4,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "d60e34178723d90c52555b33",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "8c1e4b920af854e179d560ed",
-								"slotId": "main",
-								"location": {
-									"x": 4,
-									"y": 4,
 									"r": 0,
 									"isSearched": true
 								}
@@ -29610,8 +29250,16 @@
 						"638f541a29ffd1183d187f57": 1
 					},
 					"initialStanding": {
-						"default": 3.0,
-						"579dc571d53a0658a154fbec": 6.5
+						"default": 0.2,
+						"54cb50c76803fa8b248b4571": 3.0,
+						"54cb57776803fa99248b456e": 3.0,
+						"579dc571d53a0658a154fbec": 6.5,
+						"58330581ace78e27b8b10cee": 3.0,
+						"5935c25fb3acc3127c3d8cd9": 3.0,
+						"5a7c2eca46aef81a7ca2145d": 3.0,
+						"5ac3b934156ae10c4430e83c": 3.0,
+						"5c0647fdd443bc2504c2d371": 3.0,
+						"6617beeaa9cfa777ca915b7c": 3.0
 					},
 					"initialSalesSum": 8000000,
 					"jaegerUnlocked": true,
@@ -30239,7 +29887,7 @@
 								"completeTime": 0,
 								"constructing": false,
 								"lastRecipe": "",
-								"level": 3,
+								"level": 0,
 								"passiveBonusesEnabled": true,
 								"slots": [],
 								"type": 11
@@ -54405,18 +54053,6 @@
 								}
 							},
 							{
-								"_id": "4a456a629056fa047bda31df",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d0346d28b9f25584193c8c84",
-								"slotId": "main",
-								"location": {
-									"x": 0,
-									"y": 1,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
 								"_id": "c66fdc01129bfeabf18f3726",
 								"_tpl": "5c1d0f4986f7744bb01837fa",
 								"parentId": "d0346d28b9f25584193c8c84",
@@ -56853,18 +56489,6 @@
 								}
 							},
 							{
-								"_id": "788497fb5b66f02a03778bd9",
-								"_tpl": "67c031b79320f644db06f456",
-								"parentId": "59e28b0c958fc487c9dd19bd",
-								"slotId": "main",
-								"location": {
-									"x": 1,
-									"y": 2,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
 								"_id": "a6aa024945abf451d598a096",
 								"_tpl": "67c04a6f9152fbdfa306cc66",
 								"parentId": "59e28b0c958fc487c9dd19bd",
@@ -56895,30 +56519,6 @@
 								"slotId": "main",
 								"location": {
 									"x": 0,
-									"y": 3,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "016a57b4fe651fd22f49896b",
-								"_tpl": "67bdea8667098e658f064695",
-								"parentId": "59e28b0c958fc487c9dd19bd",
-								"slotId": "main",
-								"location": {
-									"x": 1,
-									"y": 3,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "0479c76ac5ab1f236089ba07",
-								"_tpl": "67bdf04d66ca1d79a2024637",
-								"parentId": "59e28b0c958fc487c9dd19bd",
-								"slotId": "main",
-								"location": {
-									"x": 2,
 									"y": 3,
 									"r": 0,
 									"isSearched": true
@@ -57028,318 +56628,6 @@
 								"location": {
 									"x": 6,
 									"y": 6,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "d5da68a8c22ce309ca782c8c",
-								"_tpl": "5d235bb686f77443f4331278",
-								"parentId": "20a77be1c711fe75e1ab1bed",
-								"slotId": "main",
-								"location": {
-									"x": 8,
-									"y": 6,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "125a9d738bfe6cb4bd2ac04f",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 0,
-									"y": 0,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "0f5caf444ebe73275b07587a",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 1,
-									"y": 0,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "328714b9790602fa93d7f703",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 2,
-									"y": 0,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "be51e52bd2c670ea5858c919",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 3,
-									"y": 0,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "57713d2f43dd238df3bfda93",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 4,
-									"y": 0,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "37ef2a8e8415218e6025985b",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 0,
-									"y": 1,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "91cce4cdafa8cb7d6704b595",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 1,
-									"y": 1,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "80240340b797457475514d26",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 2,
-									"y": 1,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "6f6cd73a636e625275fae411",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 3,
-									"y": 1,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "d578aab3c9b7126796019350",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 4,
-									"y": 1,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "0adeef49462ecf36df50f405",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 0,
-									"y": 2,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "3b64513c18e897e05e1964c2",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 1,
-									"y": 2,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "f72b0c02d3b99cdf68b1db02",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 2,
-									"y": 2,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "3ab81c29637dfdbf6dcd19c5",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 3,
-									"y": 2,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "ff2cd1081318e76d0f336410",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 4,
-									"y": 2,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "3dfb56a1cc4906f2fadffeae",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 0,
-									"y": 3,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "001be6c97f8b8d55adbd58be",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 1,
-									"y": 3,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "18b9fa24e40ca1e7d15ae7ff",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 2,
-									"y": 3,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "3d8d6858e22648238bff167b",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 3,
-									"y": 3,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "3df39b8cd9632f0889396a47",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 4,
-									"y": 3,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "56423131959a453d2182abd3",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 0,
-									"y": 4,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "61cc3646fd4d3a01c377f3c3",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 1,
-									"y": 4,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "005d9dcb49511ed113f8e8be",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 2,
-									"y": 4,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "c5dc8faee3a9e758a918e9c7",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 3,
-									"y": 4,
-									"r": 0,
-									"isSearched": true
-								}
-							},
-							{
-								"_id": "ca0d109ee076564ff63a5199",
-								"_tpl": "5c94bbff86f7747ee735c08f",
-								"parentId": "d5da68a8c22ce309ca782c8c",
-								"slotId": "main",
-								"location": {
-									"x": 4,
-									"y": 4,
 									"r": 0,
 									"isSearched": true
 								}
@@ -59238,8 +58526,16 @@
 						"638f541a29ffd1183d187f57": 1
 					},
 					"initialStanding": {
-						"default": 3.0,
-						"579dc571d53a0658a154fbec": 6.5
+						"default": 0.2,
+						"54cb50c76803fa8b248b4571": 3.0,
+						"54cb57776803fa99248b456e": 3.0,
+						"579dc571d53a0658a154fbec": 6.5,
+						"58330581ace78e27b8b10cee": 3.0,
+						"5935c25fb3acc3127c3d8cd9": 3.0,
+						"5a7c2eca46aef81a7ca2145d": 3.0,
+						"5ac3b934156ae10c4430e83c": 3.0,
+						"5c0647fdd443bc2504c2d371": 3.0,
+						"6617beeaa9cfa777ca915b7c": 3.0
 					},
 					"initialSalesSum": 8000000,
 					"jaegerUnlocked": true,
@@ -59261,6 +58557,6 @@
 			},
 			"customFlags": {}
 		},
-		"description": "MG Easy Start（20级中后期启程版）：任务/成就/剧情从零开始，主力商人初始3级与中后期好感，藏身处基本设施3级、比特币矿场2级并安装10张显卡、发电机6槽装满100%金属燃料桶；仓库配置4个THICC物品箱（THICC1：24个满弹药箱+满食品箱+满MG-Propital医疗箱+13个空弹匣箱；THICC2：8个维修套件、4个钱箱、14个地图/特殊钥匙文件包及溢出SICC包、备用文件包与SICC、满实验室白卡SICC与满迷宫入门卡SICC、1个狗牌包、2个注射器盒；THICC3/4空）、2个空THICC武器箱、2个空Scav垃圾箱、1个空防弹插板箱、外层仓库特殊物品箱（14种许可物品各5个）；现金2000万卢布、50万美元、50万欧元、1万GP、5000 TarCoin（4个钱箱按原版堆叠上限存放）；通用技能15级，耐力与力量20级。"
+		"description": "MG Easy Start（20级中后期启程版）：任务/成就/剧情从零开始，主力商人初始3级与中后期好感（剧情商人保持初始好感），藏身处基本设施3级（情报中心不预建，随主线升级）、比特币矿场2级并安装10张显卡、发电机6槽装满100%金属燃料桶；仓库配置4个THICC物品箱（THICC1：24个满弹药箱+满食品箱+满MG-Propital医疗箱+13个空弹匣箱；THICC2：8个维修套件、4个钱箱、14个地图/特殊钥匙文件包及溢出SICC包、备用文件包与SICC、满迷宫入门卡SICC、1个狗牌包、2个注射器盒；THICC3/4空）、2个空THICC武器箱、2个空Scav垃圾箱、1个空防弹插板箱、外层仓库特殊物品箱（14种许可物品各5个）；现金2000万卢布、50万美元、50万欧元、1万GP、5000 TarCoin（4个钱箱按原版堆叠上限存放）；通用技能15级，耐力与力量20级。为保留完整主线体验：不预置实验室白卡，以及“门票”章节的克鲁格洛夫钥匙卡、空白RFID钥匙卡、已激活克鲁格洛夫钥匙卡。"
 	}
 ]

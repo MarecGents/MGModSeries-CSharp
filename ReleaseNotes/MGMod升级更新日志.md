@@ -8,6 +8,17 @@ Github链接：https://github.com/MarecGents/MG-Mod/releases/latest
 夸克网盘链接：https://pan.quark.cn/s/565b1b8cea2d?pwd=Q1A8 提取码：Q1A8
 123网盘链接：https://1827650002.share.123pan.cn/123pan/txrKjv-E6Gy3?pwd=MGYY# 提取码：MGYY
 
+# MG-Mod v1.1.8.050001
+## 修复
+0. 【修复】[存档模板][MG Easy Start]：移除预置的实验室白卡及专用 SICC，修复完成“和 Therapist 交谈”后隐藏任务 `6909e9db9ce51fc8cd014c6e` 立即完成，进而通过隐藏门控直接解锁“前往 TerraGroup 秘密设施”的问题。✅
+1. 【修复】[存档模板][MG Easy Start]：情报中心由预建 3 级改为 0 级，避免隐藏任务 `69d3a645472b60329903b737` 立即完成并通过 `69a961df27397b6c1e098689` 提前开启 Boreas 章节；同时保留“门票”章节建立/升级情报中心的剧情任务（如 `68e19fee596a40531902e73c`）。✅
+2. 【修复】[存档模板][MG Easy Start]：`initialStanding` 改为仅主力商人（Prapor、Therapist、Skier、Peacekeeper、Mechanic、Ragman、Jaeger、Ref）为 3.0、Fence 为 6.5，其他剧情商人使用 0.2；避免 BTR 司机等剧情商人初始 3.0 好感导致相关剧情任务自动完成。✅
+3. 【修复】[存档模板][MG Easy Start]：移除预置的克鲁格洛夫钥匙卡、空白 RFID 钥匙卡、已激活克鲁格洛夫钥匙卡，避免“门票”章节“获得逃离塔科夫的门票”等任务被初始物品直接完成；玩家需按剧情获取/制作这些钥匙卡。✅
+4. 【修复】[存档模板][MG Easy Start]：同步更新模板描述；保留 14 个文件包与 9 个 SICC（含满迷宫入门卡 SICC），钥匙卡调整为 262 种模板 / 287 件实体。✅
+
+## 变更
+0. 【版本】MG-Mod 版本号更新至 v1.1.8.050001（SPT 5.0.1 适配补丁）；其余项目版本保持不变。✅
+
 # MG-Mod v1.1.7.050001
 ## 新增
 0. 【新增】[容器扩容]：容器扩容配置补齐至 36 项，新增 13 个 5.0 容器条目。✅
@@ -399,7 +410,6 @@ Github链接：https://github.com/MarecGents/MG-Mod/releases/latest
 
 
 ## 移出
-
 
 
 
