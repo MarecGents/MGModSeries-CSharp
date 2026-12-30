@@ -29238,41 +29238,27 @@
 				],
 				"trader": {
 					"initialLoyaltyLevel": {
-						"54cb50c76803fa8b248b4571": 3,
-						"54cb57776803fa99248b456e": 3,
-						"58330581ace78e27b8b10cee": 3,
-						"5935c25fb3acc3127c3d8cd9": 3,
-						"5a7c2eca46aef81a7ca2145d": 3,
-						"5ac3b934156ae10c4430e83c": 3,
-						"5c0647fdd443bc2504c2d371": 3,
-						"6617beeaa9cfa777ca915b7c": 3,
-						"579dc571d53a0658a154fbec": 2,
+						"54cb50c76803fa8b248b4571": 1,
+						"54cb57776803fa99248b456e": 1,
+						"58330581ace78e27b8b10cee": 1,
+						"5935c25fb3acc3127c3d8cd9": 1,
+						"5a7c2eca46aef81a7ca2145d": 1,
+						"5ac3b934156ae10c4430e83c": 1,
+						"5c0647fdd443bc2504c2d371": 1,
+						"6617beeaa9cfa777ca915b7c": 1,
+						"579dc571d53a0658a154fbec": 1,
 						"638f541a29ffd1183d187f57": 1
 					},
 					"initialStanding": {
-						"default": 0.2,
-						"54cb50c76803fa8b248b4571": 3.0,
-						"54cb57776803fa99248b456e": 3.0,
-						"579dc571d53a0658a154fbec": 6.5,
-						"58330581ace78e27b8b10cee": 3.0,
-						"5935c25fb3acc3127c3d8cd9": 3.0,
-						"5a7c2eca46aef81a7ca2145d": 3.0,
-						"5ac3b934156ae10c4430e83c": 3.0,
-						"5c0647fdd443bc2504c2d371": 3.0,
-						"6617beeaa9cfa777ca915b7c": 3.0
+						"default": 1.0,
+						"656f0f98d80a697f855d34b1": 0.2
 					},
-					"initialSalesSum": 8000000,
-					"jaegerUnlocked": true,
+					"initialSalesSum": 0,
+					"jaegerUnlocked": false,
 					"lockedByDefaultOverride": [
-						"54cb50c76803fa8b248b4571",
 						"54cb57776803fa99248b456e",
 						"579dc571d53a0658a154fbec",
-						"58330581ace78e27b8b10cee",
-						"5935c25fb3acc3127c3d8cd9",
-						"5a7c2eca46aef81a7ca2145d",
-						"5ac3b934156ae10c4430e83c",
-						"5c0647fdd443bc2504c2d371",
-						"6617beeaa9cfa777ca915b7c"
+						"5ac3b934156ae10c4430e83c"
 					],
 					"setQuestsAvailableForStart": false,
 					"setQuestsAvailableForFinish": false
@@ -58514,41 +58500,27 @@
 				],
 				"trader": {
 					"initialLoyaltyLevel": {
-						"54cb50c76803fa8b248b4571": 3,
-						"54cb57776803fa99248b456e": 3,
-						"58330581ace78e27b8b10cee": 3,
-						"5935c25fb3acc3127c3d8cd9": 3,
-						"5a7c2eca46aef81a7ca2145d": 3,
-						"5ac3b934156ae10c4430e83c": 3,
-						"5c0647fdd443bc2504c2d371": 3,
-						"6617beeaa9cfa777ca915b7c": 3,
-						"579dc571d53a0658a154fbec": 2,
+						"54cb50c76803fa8b248b4571": 1,
+						"54cb57776803fa99248b456e": 1,
+						"58330581ace78e27b8b10cee": 1,
+						"5935c25fb3acc3127c3d8cd9": 1,
+						"5a7c2eca46aef81a7ca2145d": 1,
+						"5ac3b934156ae10c4430e83c": 1,
+						"5c0647fdd443bc2504c2d371": 1,
+						"6617beeaa9cfa777ca915b7c": 1,
+						"579dc571d53a0658a154fbec": 1,
 						"638f541a29ffd1183d187f57": 1
 					},
 					"initialStanding": {
-						"default": 0.2,
-						"54cb50c76803fa8b248b4571": 3.0,
-						"54cb57776803fa99248b456e": 3.0,
-						"579dc571d53a0658a154fbec": 6.5,
-						"58330581ace78e27b8b10cee": 3.0,
-						"5935c25fb3acc3127c3d8cd9": 3.0,
-						"5a7c2eca46aef81a7ca2145d": 3.0,
-						"5ac3b934156ae10c4430e83c": 3.0,
-						"5c0647fdd443bc2504c2d371": 3.0,
-						"6617beeaa9cfa777ca915b7c": 3.0
+						"default": 1.0,
+						"656f0f98d80a697f855d34b1": 0.2
 					},
-					"initialSalesSum": 8000000,
-					"jaegerUnlocked": true,
+					"initialSalesSum": 0,
+					"jaegerUnlocked": false,
 					"lockedByDefaultOverride": [
-						"54cb50c76803fa8b248b4571",
 						"54cb57776803fa99248b456e",
 						"579dc571d53a0658a154fbec",
-						"58330581ace78e27b8b10cee",
-						"5935c25fb3acc3127c3d8cd9",
-						"5a7c2eca46aef81a7ca2145d",
-						"5ac3b934156ae10c4430e83c",
-						"5c0647fdd443bc2504c2d371",
-						"6617beeaa9cfa777ca915b7c"
+						"5ac3b934156ae10c4430e83c"
 					],
 					"setQuestsAvailableForStart": false,
 					"setQuestsAvailableForFinish": false
@@ -58557,6 +58529,6 @@
 			},
 			"customFlags": {}
 		},
-		"description": "MG Easy Start（20级中后期启程版）：任务/成就/剧情从零开始，主力商人初始3级与中后期好感（剧情商人保持初始好感），藏身处基本设施3级（情报中心不预建，随主线升级）、比特币矿场2级并安装10张显卡、发电机6槽装满100%金属燃料桶；仓库配置4个THICC物品箱（THICC1：24个满弹药箱+满食品箱+满MG-Propital医疗箱+13个空弹匣箱；THICC2：8个维修套件、4个钱箱、14个地图/特殊钥匙文件包及溢出SICC包、备用文件包与SICC、满迷宫入门卡SICC、1个狗牌包、2个注射器盒；THICC3/4空）、2个空THICC武器箱、2个空Scav垃圾箱、1个空防弹插板箱、外层仓库特殊物品箱（14种许可物品各5个）；现金2000万卢布、50万美元、50万欧元、1万GP、5000 TarCoin（4个钱箱按原版堆叠上限存放）；通用技能15级，耐力与力量20级。为保留完整主线体验：不预置实验室白卡，以及“门票”章节的克鲁格洛夫钥匙卡、空白RFID钥匙卡、已激活克鲁格洛夫钥匙卡。"
+		"description": "MG Easy Start（20级中后期启程版）：任务/成就/剧情从零开始，商人初始仅 Therapist（医生）、Ragman（服装商）、Fence（黑商）解锁，其余随主线/任务推进解锁，独立商人保持默认解锁；初始好感 1.0（BTR 司机保持 0.2 以避免自动完成剧情任务；消费额 0、初始信任等级 1，随后按等级与好感正常重算），藏身处基本设施3级（情报中心不预建，随主线升级）、比特币矿场2级并安装10张显卡、发电机6槽装满100%金属燃料桶；仓库配置4个THICC物品箱（THICC1：24个满弹药箱+满食品箱+满MG-Propital医疗箱+13个空弹匣箱；THICC2：8个维修套件、4个钱箱、14个地图/特殊钥匙文件包及溢出SICC包、备用文件包与SICC、满迷宫入门卡SICC、1个狗牌包、2个注射器盒；THICC3/4空）、2个空THICC武器箱、2个空Scav垃圾箱、1个空防弹插板箱、外层仓库特殊物品箱（14种许可物品各5个）；现金2000万卢布、50万美元、50万欧元、1万GP、5000 TarCoin（4个钱箱按原版堆叠上限存放）；通用技能15级，耐力与力量20级。为保留完整主线体验：不预置实验室白卡，以及“门票”章节的克鲁格洛夫钥匙卡、空白RFID钥匙卡、已激活克鲁格洛夫钥匙卡。"
 	}
 ]

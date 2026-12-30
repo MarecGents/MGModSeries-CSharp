@@ -8,17 +8,6 @@ Github链接：https://github.com/MarecGents/MG-Mod/releases/latest
 夸克网盘链接：https://pan.quark.cn/s/565b1b8cea2d?pwd=Q1A8 提取码：Q1A8
 123网盘链接：https://1827650002.share.123pan.cn/123pan/txrKjv-E6Gy3?pwd=MGYY# 提取码：MGYY
 
-# MG-Mod v1.1.8.050001
-## 修复
-0. 【修复】[存档模板][MG Easy Start]：移除预置的实验室白卡及专用 SICC，修复完成“和 Therapist 交谈”后隐藏任务 `6909e9db9ce51fc8cd014c6e` 立即完成，进而通过隐藏门控直接解锁“前往 TerraGroup 秘密设施”的问题。✅
-1. 【修复】[存档模板][MG Easy Start]：情报中心由预建 3 级改为 0 级，避免隐藏任务 `69d3a645472b60329903b737` 立即完成并通过 `69a961df27397b6c1e098689` 提前开启 Boreas 章节；同时保留“门票”章节建立/升级情报中心的剧情任务（如 `68e19fee596a40531902e73c`）。✅
-2. 【修复】[存档模板][MG Easy Start]：`initialStanding` 改为仅主力商人（Prapor、Therapist、Skier、Peacekeeper、Mechanic、Ragman、Jaeger、Ref）为 3.0、Fence 为 6.5，其他剧情商人使用 0.2；避免 BTR 司机等剧情商人初始 3.0 好感导致相关剧情任务自动完成。✅
-3. 【修复】[存档模板][MG Easy Start]：移除预置的克鲁格洛夫钥匙卡、空白 RFID 钥匙卡、已激活克鲁格洛夫钥匙卡，避免“门票”章节“获得逃离塔科夫的门票”等任务被初始物品直接完成；玩家需按剧情获取/制作这些钥匙卡。✅
-4. 【修复】[存档模板][MG Easy Start]：同步更新模板描述；保留 14 个文件包与 9 个 SICC（含满迷宫入门卡 SICC），钥匙卡调整为 262 种模板 / 287 件实体。✅
-
-## 变更
-0. 【版本】MG-Mod 版本号更新至 v1.1.8.050001（SPT 5.0.1 适配补丁）；其余项目版本保持不变。✅
-
 # MG-Mod v1.1.7.050001
 ## 新增
 0. 【新增】[容器扩容]：容器扩容配置补齐至 36 项，新增 13 个 5.0 容器条目。✅
@@ -65,6 +54,11 @@ Github链接：https://github.com/MarecGents/MG-Mod/releases/latest
 35. 【修复】[自定义商人][模板保护]：`CustomTraderServices` 在商人 `base.json` 缺少 `Insurance` 或 `Repair` 节点时记录日志并跳过加载，避免空引用；`LoyaltyLevels` 为空时保留原模板等级，不再用 null/空数组覆盖；物品成功加入后才登记过滤映射。✅
 36. 【修复】[自定义商人][Assort 保护]：`TradersServer.AddAssortsToTrader` 在方法入口检查 `assorts` 为空，写入前检查 Assort 列表为空或缺少 `hideout/hideout` 主物品并跳过，返回 `bool` 表示是否成功；`CustomAssortServices` 仅在成功时计数，`CustomItemServices` 对售卖配置添加失败记录警告，日志前缀修正为 `TradersServer`。✅
 37. 【修复】[配置迁移][BotNameAdd]：修正 `MigrateLegacyConfig` 的迁移方向，改为从 `Bot.BotSystem.BotNameAdd` 复制到 `Config.BotSystem.BotNameAdd`，仅在新位置缺失时写入，避免旧版设置为 `true` 时被默认值覆盖丢失。✅
+38. 【修复】[存档模板][MG Easy Start]：移除预置的实验室白卡及专用 SICC，修复完成“和 Therapist 交谈”后隐藏任务 `6909e9db9ce51fc8cd014c6e` 立即完成，进而通过隐藏门控直接解锁“前往 TerraGroup 秘密设施”的问题。✅
+39. 【修复】[存档模板][MG Easy Start]：情报中心由预建 3 级改为 0 级，避免隐藏任务 `69d3a645472b60329903b737` 立即完成并通过 `69a961df27397b6c1e098689` 提前开启 Boreas 章节；同时保留“门票”章节建立/升级情报中心的剧情任务（如 `68e19fee596a40531902e73c`）。✅
+40. 【修复】[存档模板][MG Easy Start]：移除预置的克鲁格洛夫钥匙卡、空白 RFID 钥匙卡、已激活克鲁格洛夫钥匙卡，避免“门票”章节“获得逃离塔科夫的门票”等任务被初始物品直接完成；玩家需按剧情获取/制作这些钥匙卡。✅
+41. 【修复】[存档模板][MG Easy Start]：商人初始仅解锁 Therapist（医生）、Ragman（服装商）、Fence（黑商），其余商人恢复为按正常主线/任务解锁；独立商人保持各自 `unlockedDefault = true` 默认解锁。初始信任等级恢复为 1、消费额归 0、`jaegerUnlocked = false`，常规商人初始好感统一为 1.0，BTR 司机保持 0.2（避免剧情任务 `68e91563` 因 BTR 好感 ≥0.4 自动满足）。✅
+42. 【修复】[存档模板][MG Easy Start]：同步更新模板描述；保留 14 个文件包与 9 个 SICC（含满迷宫入门卡 SICC），钥匙卡调整为 262 种模板 / 287 件实体。✅
 
 ## 变更
 
@@ -73,14 +67,14 @@ Github链接：https://github.com/MarecGents/MG-Mod/releases/latest
 2. 【变更】[配置同步]：`res/config/config.json`、`res/config/defaultConfig.json` 与编辑器配置同步更新；容器扩容默认项扩展至 36 项，地图回保默认键补齐 5.0 新地图。✅
 3. 【变更】[存档模板][MG Easy Start]：重构为“20 级中后期启程版”，并同步更新模板描述。✅
    - 等级与剧情：玩家等级 20；补齐 Bear/USEC 各 12 个 SPT 5 新字段（基线取自原版 `Unheard` 模板）；`Quests`、`Achievements`、`TaskConditionCounters`、`TradersInfo`、`ReadQuestData`、`UnlockedLocations` 清空，`setQuestsAvailableForStart`、`setQuestsAvailableForFinish` 均为 `false`，任务、成就与剧情推进从零开始。✅
-   - 商人：Prapor、Therapist、Skier、Peacekeeper、Mechanic、Ragman、Jaeger、Ref 的 `initialLoyaltyLevel = 3`，Fence 为 2，Lightkeeper 为 1 且不提前解锁；`initialStanding` 默认 3.0、Fence 6.5，`initialSalesSum = 8,000,000`，`jaegerUnlocked = true`，`lockedByDefaultOverride` 包含 9 个主力/中后期商人。受 SPT 5 等级门槛重算，20 级时 Therapist、Peacekeeper、Jaeger 保持 3 级，Prapor、Skier、Mechanic、Ragman、Ref 为 2 级。✅
-   - 藏身处：仓库 4 级；通风、安保、卫生间、发电机、供暖、集水器、医疗站、营养部、休息区、工作台、情报中心、靶场、照明为 3 级；图书馆、Scav 宝箱、健身区、仪式圈为 1 级；比特币矿场 2 级并预装 10 张显卡，发电机 3 级 6 个燃料槽均装入 100% 金属燃料桶（`Resource.Value = 100`、`UnitsConsumed = 0`）；其余区域保持 0 级。✅
+   - 商人：`initialLoyaltyLevel` 全部为 1，`initialStanding` 为 `default = 1.0` 且 BTR 司机为 0.2，`initialSalesSum = 0`，`jaegerUnlocked = false`；`lockedByDefaultOverride` 仅包含 Therapist、Ragman、Fence，使初始仅医生、服装商与黑商解锁，其余商人按正常主线/任务奖励解锁；独立商人（MG 商人、FG 商人）保持各自 `unlockedDefault = true` 默认解锁。`setQuestsAvailableForStart`、`setQuestsAvailableForFinish` 均为 `false`；20 级时常规商人按等级与好感门槛重算信任等级（多数为 2 级、Fence 为 1 级）。✅
+   - 藏身处：仓库 4 级；通风、安保、卫生间、发电机、供暖、集水器、医疗站、营养部、休息区、工作台、靶场、照明为 3 级；情报中心保持 0 级（不预建，随“门票”等主线任务升级）；图书馆、Scav 宝箱、健身区、仪式圈为 1 级；比特币矿场 2 级并预装 10 张显卡，发电机 3 级 6 个燃料槽均装入 100% 金属燃料桶（`Resource.Value = 100`、`UnitsConsumed = 0`）；其余区域保持 0 级。✅
    - 技能：50 个通用技能为 15 级（`Progress = 1500`），耐力、力量为 20 级（`Progress = 2000`）；Bear 侧保留 5 个 Bear 专属技能、USEC 侧使用 5 个 USEC 专属技能（`UsecArsystems`、`UsecDeepweaponmodding`、`UsecLongrangeoptics`、`UsecNegotiations`、`UsecTactics`），Bot 专用 2 项及各自阵营专属项均为 0 进度，没有精英技能。✅
    - 仓库与物资：✅
      - 外层仓库 10 个根容器：4 个 THICC 物品箱（2 个满配、2 个空）、2 个空 THICC 武器箱、2 个空 Scav 垃圾箱、1 个空防弹插板箱、1 个特殊物品箱。
      - THICC1：24 个满弹药箱（SPT 5 全部穿甲 40～49 的 24 种弹药，每箱 7×7 按最大堆叠放满，共约 67,865 发）、1 个满食品箱（32 应急用水、16 军用饼干、16 大号炖牛肉罐头）、1 个装满 64 个 MG-Propital 的医疗箱、13 个空弹匣箱，网格占用 192/196。
-     - THICC2：4 个防弹衣维修套件（资源 1500）、4 个武器维修套件（资源 1200）、4 个钱箱（2,000 万卢布、50 万美元、50 万欧元、1 万 GP、5,000 TarCoin，按原版堆叠上限共 190 叠）、14 个地图/类别分组文件包与 7 个溢出 SICC、1 个空备用文件包、1 个空备用 SICC、装满 25 张实验室白卡的 SICC、装满 25 张迷宫入门卡的 SICC、1 个空狗牌包、2 个空注射器收纳盒，网格占用 125/196。
-     - 地图钥匙/门卡共 266 种模板、316 件实体：264 种普通钥匙各 1 把，实验室白卡与迷宫入门卡各 26 张（地图文件包内各 1 张 + 专用 SICC 各 25 张）。
+     - THICC2：4 个防弹衣维修套件（资源 1500）、4 个武器维修套件（资源 1200）、4 个钱箱（2,000 万卢布、50 万美元、50 万欧元、1 万 GP、5,000 TarCoin，按原版堆叠上限共 190 叠）、14 个地图/类别分组文件包与 7 个溢出 SICC、1 个空备用文件包、1 个空备用 SICC、装满 25 张迷宫入门卡的 SICC、1 个空狗牌包、2 个空注射器收纳盒，网格占用 123/196。
+     - 地图钥匙/门卡共 262 种模板、287 件实体：261 种普通钥匙各 1 把，迷宫入门卡 26 张（地图文件包内 1 张 + 专用 SICC 25 张）；不预置实验室白卡，以及“门票”章节的克鲁格洛夫钥匙卡、空白 RFID 钥匙卡、已激活克鲁格洛夫钥匙卡。✅
      - 特殊物品箱装入 14 种许可物品各 5 个，共 70 件；因 THICC 原版过滤器不包含该自定义容器，该箱作为独立根容器放在外层仓库。
 4. 【变更】[自定义物品][特殊任务物品箱]：内部网格由 10×10 调整为 11×10，以容纳 14 种许可物品各 5 个（共 70 件）；其余属性保持不变。✅
 
